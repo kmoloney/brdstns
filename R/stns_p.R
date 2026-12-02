@@ -1,0 +1,85 @@
+## Cleared second pass - rework examples
+
+#' Create a list of arguments for database management and downloads
+#'
+#' Constructs a list of parameters to pass to brdstns routines for managing the stations' database file and downloading data.
+#'
+#'
+#' @param mystnkey A `character` vector providing a short name for a specific physical bird listening station. Used as a KEY value for database searches.
+#' @param mysrc A short `character` vector of the data source type being used. *Possible values are:*
+#' - `"pi"`:  Data from a BirdNET-PI station obtained from its on-board SQLite database file by using the SQLite functions in this package.
+#' - `"puc"`: Data from a PUC device obtained by download using the GraphQL API functions in this package.
+#' - `"bw"`:  Data from a BirdNET-PI station obtained by download using the GraphQL API code functions in this package.
+#' @param myid An `integer` that is a unique id number for a specific physical bird listening station.
+#' @param myyr An `integer` that selects a year of data to processs. The default is `0` which selects all years. Several functions in the package require a specific year to be entered.
+#' @param mymo An `integer` that selects a month of data to process. The default is `0` which selects all months. Several functions in the package require a specific month to be entered
+#' @param brdfrm Parameter holding a data frame to pass on to subsequent function calls. The default is `NULL`. Generally to be set internally by package functions.
+#' @param myroot A `character` vector providing the root location for data storage. The default is `Aviary`.
+#' @param mystnsf A `character` vector of the path to the stations' database. The default is "Aviary/brddat/stations.csv". See [stns_db()] for more information.
+#' @param mssgs A `boolean` variable determining if function messages are printed to the console. The default value is FALSE.
+#'
+#' @importFrom utils str
+#'
+#' @details
+#'
+#' #### Parameters in list not set directly through function arguments
+#' - *bbdat:* A `boolean` variable set to `FALSE` by default indicating any dataframe pointed to by brdfrm is raw download data
+#' - *ltype:* A `character` vector indicating the type of parameter list, in this case one used by the brdstns package and set to a value of *"stns"*.  It is used purely for informational value.
+#'
+#' @seealso
+#' - [stns_db()] for information on the parameter list arguments in relationship to the structure of the stations' database file *'stations.csv'*
+# #' - [bb_db_mo_add()]
+# #' - [bw_dwn_mo()]
+# #' - [bw_dwn_to_arch_mo()]
+# #' - [bw_sqlite_dtcts_dwn_mo()]
+# #' - [bw_grphql_dtcts_dwn_mo()]
+#'
+#'
+#'
+#'
+#' @returns List containing parameters for brdstns routines
+#' @export
+#'
+#' @examples
+#' mystns=system.file("extdata/stations.csv", package = "brdstns")
+#' #-----------
+#' #-- Don't print messages
+#' #-----------
+#' myparms<-stns_p("Munn","pi",mystnsf=mystns)
+#' #-----------
+#' #-- Print messages
+#' #-----------
+#' myparms<-stns_p("Munn","pi",mystnsf=mystns,mssgs=TRUE)
+#' #-----------
+#' #-- Change various parameters from their defaults
+#' #-----------
+#' myparms<-stns_p("Munn","pi",myyr=2026,mymo=9,mystnsf=mystns,mssgs=TRUE)
+#' myparms<-stns_p("Munn","pi",myyr=2026,mymo=9,mystnsf=mystns,mssgs=TRUE)
+#' myparms<-stns_p("Munn","pi",myyr=2026,mymo=9,myroot="data",mssgs=TRUE)
+#' myparms<-stns_p("Munn","bw",myyr=2026,mymo=9,myroot="data",mssgs=TRUE)
+stns_p<-function(mystnkey,
+                     mysrc,
+                     myid=0,
+                     myyr=0,
+                     mymo=0,
+                     brdfrm=NULL,
+                     myroot="",
+                     mystnsf="",
+                     mssgs=FALSE){
+ if(myroot=="")myroot=stnsroot
+ if(myid==0){
+   myid=stn_id(mystnkey,mysrc,mssgs=FALSE)
+ }
+  mydat=list(mystnkey = mystnkey,
+             mysrc =mysrc,
+             myid=myid,
+             myyr=myyr,
+             mymo=mymo,
+             brdfrm=brdfrm,
+             myroot=myroot,
+             mystnsf=stns_fp(stnsf=mystnsf,myroot),
+             bbdat=FALSE,
+             ltype="stns")
+if(mssgs)utils::str(mydat)
+  mydat=mydat
+}

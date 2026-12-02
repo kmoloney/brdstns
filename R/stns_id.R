@@ -1,4 +1,4 @@
-#' Get unique station id value
+#' Get station id value
 #'
 #' `stns_id()` returns a unique station ID number for a specific station and station source combination.
 #' Station ids are stored locally in "data/brddat/stations.csv" which must be in the current working directory. It is a user maintained file.

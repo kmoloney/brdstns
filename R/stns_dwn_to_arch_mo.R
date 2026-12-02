@@ -8,12 +8,12 @@
 #'
 #' @returns Parameter list as pass through
 #'
-#' @seealso [stns_plst_set()]
+#' @seealso [stns_p()]
 #'
 #' @export
 #'
 #' @examples
-#'myparms=stns_plst_set("Munn","bw",myyr=2026,mymo=03)
+#'myparms=stns_p("Munn","bw",myyr=2026,mymo=03)
 stns_dwn_to_arch_mo <-function(myparms){
   myBirds=myparms$brdfrm
   ##---save download as ".csv"

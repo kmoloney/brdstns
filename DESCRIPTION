@@ -1,9 +1,10 @@
 Package: brdstns
-Title: What the Package Does (One Line, Title Case)
+Title: Downloads Bird Listening Station Detection Data for BirdNET-PI and PUC
 Version: 0.1.0
 Authors@R: 
-    person("First", "Last", , "first.last@example.com", role = c("aut", "cre"))
-Description: What the package does (one paragraph).
+   person("Kirk A.", "Moloney", , "kirquito@gmail.com", role = c("aut", "cre"),
+           comment = c(ORCID = "0000-0003-1406-9757"))
+Description: Produces a local database of listening stations and databases for detection data downloaded from registered stations. Stations can be either BirdNET-PI or PUC devices. Data for BirdNET-PI devices can be obtained from the onboard database in the Raspberry-PI device or from databases maintained by the Birdweather.com administrators.  PUC data comes from databases maintained by the Birdweather.com administrators files for either 
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
@@ -16,7 +17,8 @@ Imports:
  lutz,
  fs,
  DBI,
- tidygeocoder
+ tidygeocoder,
+ withr
 URL: https://github.com/kmoloney/brdstns
 BugReports: https://github.com/kmoloney/brdstns/issues
 Suggests: 

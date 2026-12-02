@@ -22,11 +22,11 @@ The default root of the path is 'data'. A subfolder can be added to the folder p
 }
 \examples{
 mystns=system.file("extdata/stations.csv", package = "brdstns")
-myparm=stns_plst_set("Munn","pi",2026,3)
+myparm=stns_p("Munn","pi",2026,3)
 }
 \seealso{
 \itemize{
-\item \code{\link[=stns_plst_set]{stns_plst_set()}}
+\item \code{\link[=stns_p]{stns_p()}}
 \item \code{\link[=fnmp]{fnmp()}}
 \item \code{\link[=stns_db]{stns_db()}}
 }

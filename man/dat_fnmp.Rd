@@ -26,7 +26,7 @@ Creates a file name based on a list containing parameters describing the data to
 }
 }
 \examples{
-myparms=stns_plst_set("Cedar","puc",2026,9)
+myparms=stns_p("Cedar","puc",2026,9)
 dat_fnmp(myparms)
 mystns=system.file("extdata/stations.csv", package = "brdstns")
 dat_fnmp(myparms,extn=".rds",stnf=mystns)
@@ -34,7 +34,7 @@ dat_fnmp(myparms,mypath="data/subfldr",extn=".rds",stnf=mystns)
 }
 \seealso{
 \itemize{
-\item \code{\link[=stns_plst_set]{stns_plst_set()}}
+\item \code{\link[=stns_p]{stns_p()}}
 \item \code{\link[=stns_db]{stns_db()}} - for information on the stations database structure
 }
 }

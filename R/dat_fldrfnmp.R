@@ -13,10 +13,10 @@
 #' @seealso
 #' - [dat_fldrp()]
 #' - [dat_fnmp()]
-#' - [stns_plst_set()]
+#' - [stns_p()]
 #'
 #' @examples
-#' myparms=stns_plst_set("Cedar_Cottage","puc",myyr=2026,mymo=9)
+#' myparms=stns_p("Cedar_Cottage","puc",myyr=2026,mymo=9)
 #' mystns=system.file("extdata/stations.csv", package = "brdstns")
 #' dat_fldrfnmp(myparms,sbfldr="archives",stnf=mystns)
 dat_fldrfnmp<-function(myparms,sbfldr="",root="data",extn=".csv",stnf=""){

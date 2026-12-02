@@ -25,7 +25,7 @@ File name with its relative path
 Set filename with path
 }
 \examples{
-myparms=stns_plst_set("Cedar_Cottage","puc",myyr=2026,mymo=9)
+myparms=stns_p("Cedar_Cottage","puc",myyr=2026,mymo=9)
 mystns=system.file("extdata/stations.csv", package = "brdstns")
 dat_fldrfnmp(myparms,sbfldr="archives",stnf=mystns)
 }
@@ -33,6 +33,6 @@ dat_fldrfnmp(myparms,sbfldr="archives",stnf=mystns)
 \itemize{
 \item \code{\link[=dat_fldrp]{dat_fldrp()}}
 \item \code{\link[=dat_fnmp]{dat_fnmp()}}
-\item \code{\link[=stns_plst_set]{stns_plst_set()}}
+\item \code{\link[=stns_p]{stns_p()}}
 }
 }

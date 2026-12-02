@@ -37,8 +37,10 @@ gql_stn_dwn<-function(stnid){
   myQ <- Query$new()$query('link', theq)
   try({mycon$exec(myQ$link, variables =q_vars)->result},silent=TRUE)->errorm
 if(inherits(errorm, "try-error")){
-  stop(paste("Birdweather does not recognize station ID: \"",stnid,"\" as a legitimate station id number",sep=""))
-}
+ # stop(paste("Birdweather does not recognize station ID: \"",stnid,"\" as a legitimate station id number",sep=""))
+  paste("Birdweather does not recognize station ID: \"",stnid,"\" as a legitimate station id number",sep="")
+return(0)
+  }
   fromJSON(result,flatten = F)->result
   #result |> #%>%
   #  fromJSON(flatten = F)
@@ -46,6 +48,9 @@ if(inherits(errorm, "try-error")){
     result$data$station$minConfidence=NA
     result$data$station$minProbability =NA
   }
+  if(is.null(result$data$station$minConfidence))result$data$station$minConfidence=NA
+  if(is.null(result$data$station$minProbability))result$data$station$minProbability=NA
+
   newframe<- as.data.frame(result$data$station)
 #  gql_stn_dfset(newframe)
 }

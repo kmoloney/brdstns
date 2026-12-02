@@ -20,8 +20,8 @@ Downloaded data attached to the 'myparms' list argument is saved in subfolders t
 }
 }
 \examples{
-myparms=stns_plst_set("Munn","bw",myyr=2026,mymo=03)
+myparms=stns_p("Munn","bw",myyr=2026,mymo=03)
 }
 \seealso{
-\code{\link[=stns_plst_set]{stns_plst_set()}}
+\code{\link[=stns_p]{stns_p()}}
 }

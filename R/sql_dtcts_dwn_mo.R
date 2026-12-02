@@ -6,7 +6,7 @@
 #'
 #'
 #' @param myparms List of parameter values to determine station, src and timeframe of data to download.
-#' @seealso [stns_plst_set()] for parameter list structure
+#' @seealso [stns_p()] for parameter list structure
 #'
 #' @returns Parameter list including retrieved month of Birdnet-PI detections stored as 'myparms$brdfrm'
 #'

@@ -14,17 +14,17 @@
 #' @export
 #'
 #' @seealso
-#' - [stns_plst_set()]
+#' - [stns_p()]
 #' - [stns_db()] - for information on the stations database structure
 #'
 #' @examples
-#' myparms=stns_plst_set("Cedar","puc",2026,9)
+#' myparms=stns_p("Cedar","puc",2026,9)
 #' dat_fnmp(myparms)
 #' mystns=system.file("extdata/stations.csv", package = "brdstns")
 #' dat_fnmp(myparms,extn=".rds",stnf=mystns)
 #' dat_fnmp(myparms,mypath="data/subfldr",extn=".rds",stnf=mystns)
 dat_fnmp<-function(myparms,mypath="",extn=".csv",stnf=""){
-  thestn=stns_stnm_p(myparms,stnsf=stnf)
+  thestn=stn_station_p(myparms,stnsf=stnf)
   thehdr=paste (paste(myparms$myyr,"-",sep=""),moStr(myparms$mymo),"-detections",sep = "")
   mysfx=myparms$mysrc
   if(myparms$bbdat)mysfx="bb"

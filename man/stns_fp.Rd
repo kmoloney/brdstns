@@ -7,7 +7,7 @@
 stns_fp(stnsf = "", root = "")
 }
 \arguments{
-\item{stnsf}{User chosen path to stations database file. The default file path is \emph{"Aviary/brddat/staions.csv"}. See 'stns_plst_set()' for more information}
+\item{stnsf}{User chosen path to stations database file. The default file path is \emph{"Aviary/brddat/staions.csv"}. See 'stns_p()' for more information}
 
 \item{root}{User chosen root for the stations database file.  It produces the path path \emph{'\strong{root}/brddat/staions.csv'}}
 }
@@ -23,5 +23,5 @@ stns_fp(root="data")
 stns_fp(stnsf="newdata/brddat/stations.csv")
 }
 \seealso{
-\code{\link[=stns_plst_set]{stns_plst_set()}}
+\code{\link[=stns_p]{stns_p()}}
 }

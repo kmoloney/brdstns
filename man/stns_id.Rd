@@ -2,7 +2,7 @@
 % Please edit documentation in R/stns_id.R
 \name{stns_id}
 \alias{stns_id}
-\title{Get unique station id value}
+\title{Get station id value}
 \usage{
 stns_id(stn_key, stn_src, stnf = "")
 }

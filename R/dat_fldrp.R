@@ -13,7 +13,7 @@
 #' @export
 #'
 #' @seealso
-#' - [stns_plst_set()]
+#' - [stns_p()]
 #' - [fnmp()]
 # #' - [fldrfnmp()]
 #' - [stns_db()]
@@ -21,12 +21,12 @@
 #'
 #' @examples
 #' mystns=system.file("extdata/stations.csv", package = "brdstns")
-#' myparm=stns_plst_set("Munn","pi",2026,3)
+#' myparm=stns_p("Munn","pi",2026,3)
 # dat_fldrp(myparm,stnf=mystns)
 # fldrp(myparm,"archives",stnf=mystns)
 # fldrp(myparm,"archives",root="data",stnf=mystns)
 dat_fldrp<-function(parmlst, sbfldr="",root="data",stnf=""){
-  thestn=stns_stnm_p(parmlst,stnsf=stnf)
+  thestn=stn_station_p(parmlst,stnsf=stnf)
 #  thepath=  fldrp(myroot = root,stn =thestn, sbfldr =sbfldr, sfx =parmlst$mysrc)
   thepath=  fldrp(myroot = parmlst$myroot,stn =thestn, sbfldr =sbfldr, sfx =parmlst$mysrc)
   if(!file.exists(thepath)){

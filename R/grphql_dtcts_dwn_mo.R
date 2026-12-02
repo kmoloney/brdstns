@@ -7,14 +7,14 @@
 #'
 #'
 #'@seealso
-#' -  [stns_plst_set()]
+#' -  [stns_p()]
 #'
 #' @return  Dataframe with retreived monthly data
 #' @export
 #'
 #' @examples
 #'
-#' myparms=stns_plst_set(mystnkey = "Munn", mysrc ="pi",myyr=2026,mymo=11)
+#' myparms=stns_p(mystnkey = "Munn", mysrc ="pi",myyr=2026,mymo=11)
 #'
 #'
 grphql_dtcts_dwn_mo<-function(myparms){

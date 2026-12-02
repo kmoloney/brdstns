@@ -5,6 +5,11 @@
 #' @returns Station dataframe for one station
 #' @noRd
 gql_stn_dfset<-function(mydwn){
+  if(!is.data.frame(mydwn)){
+
+#    print("YES")
+    return(0)
+    }
   if(mydwn$type=="birdnetpi"){
     mydwn$type="bw"
     theStation=sub("BirdNET-Pi - ", "", mydwn$name)
@@ -13,6 +18,11 @@ gql_stn_dfset<-function(mydwn){
   if(mydwn$type=="puc"){
     theStation=gsub(" ", "_", mydwn$name, fixed = TRUE)
   }
+  if(mydwn$type!="birdnetpi" & mydwn$type!="puc" & mydwn$type!="bw") {
+ #  return(0)
+  #   print("Yes")
+    theStation=gsub(" ", "_", mydwn$name, fixed = TRUE)
+    }
   myStationOut<- data.frame(
     Stn_key = NA,
     Station = theStation,
@@ -30,5 +40,10 @@ gql_stn_dfset<-function(mydwn){
     continent=mydwn$continent,
     Bw_name=mydwn$name
   )
+  if(mydwn$type!="bw" & mydwn$type!="puc"){
+    myStationOut$id = -999
+     theStation=gsub(" ", "_", mydwn$name, fixed = TRUE)
+  }
+ myStationOut
 }
 

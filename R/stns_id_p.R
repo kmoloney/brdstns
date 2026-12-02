@@ -17,7 +17,7 @@
 #'
 #' @examples
 #' myfile <- system.file("extdata/stations.csv", package = "brdstns")
-#' myparms<-stns_plst_set("Cedar","puc")
+#' myparms<-stns_p("Cedar","puc")
 #' str(myparms)
 #' ##-----------------------
 #' # get id for PUC station database downloaded from birdweather.com

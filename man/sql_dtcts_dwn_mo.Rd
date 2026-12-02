@@ -17,5 +17,5 @@ A file dialog is presented to open an SQLite database downloaded from a Birdnet-
 A monthly subset of observation data for the timeframe specified is extracted and returned via the parameter list.
 }
 \seealso{
-\code{\link[=stns_plst_set]{stns_plst_set()}} for parameter list structure
+\code{\link[=stns_p]{stns_p()}} for parameter list structure
 }
