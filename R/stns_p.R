@@ -1,11 +1,11 @@
-## Cleared second pass - rework examples
+## Cleared second pass should be close to ready
 
 #' Create a list of arguments for database management and downloads
 #'
 #' Constructs a list of parameters to pass to brdstns routines for managing the stations' database file and downloading data.
 #'
 #'
-#' @param mystnkey A `character` vector providing a short name for a specific physical bird listening station. Used as a KEY value for database searches.
+#' @param mykey A `character` vector providing a short name for a specific physical bird listening station. Used as a KEY value for database searches.
 #' @param mysrc A short `character` vector of the data source type being used. *Possible values are:*
 #' - `"pi"`:  Data from a BirdNET-PI station obtained from its on-board SQLite database file by using the SQLite functions in this package.
 #' - `"puc"`: Data from a PUC device obtained by download using the GraphQL API functions in this package.
@@ -57,20 +57,22 @@
 #' myparms<-stns_p("Munn","pi",myyr=2026,mymo=9,mystnsf=mystns,mssgs=TRUE)
 #' myparms<-stns_p("Munn","pi",myyr=2026,mymo=9,myroot="data",mssgs=TRUE)
 #' myparms<-stns_p("Munn","bw",myyr=2026,mymo=9,myroot="data",mssgs=TRUE)
-stns_p<-function(mystnkey,
-                     mysrc,
-                     myid=0,
-                     myyr=0,
-                     mymo=0,
-                     brdfrm=NULL,
-                     myroot="",
-                     mystnsf="",
-                     mssgs=FALSE){
- if(myroot=="")myroot=stnsroot
- if(myid==0){
-   myid=stn_id(mystnkey,mysrc,mssgs=FALSE)
- }
-  mydat=list(mystnkey = mystnkey,
+stns_p<-function(
+    mykey,
+    mysrc,
+    myid=0,
+    myyr=0,
+    mymo=0,
+    brdfrm=NULL,
+    myroot="",
+    mystnsf="",
+    mssgs=FALSE
+    ) {
+  if(myroot=="")myroot=stnsroot
+  if(myid==0){
+      myid=stn_id(mykey,mysrc,mssgs=FALSE)
+      }
+  mydat=list(mykey = mykey,
              mysrc =mysrc,
              myid=myid,
              myyr=myyr,
@@ -80,6 +82,6 @@ stns_p<-function(mystnkey,
              mystnsf=stns_fp(stnsf=mystnsf,myroot),
              bbdat=FALSE,
              ltype="stns")
-if(mssgs)utils::str(mydat)
+  if(mssgs)utils::str(mydat)
   mydat=mydat
 }

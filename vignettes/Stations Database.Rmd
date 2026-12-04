@@ -1,0 +1,59 @@
+---
+title: "Stations database"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Stations}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+
+```
+
+```{r setup, echo=FALSE}
+library(brdstns)
+```
+ <style>
+body {
+  font-size: 10px;
+}
+</style>
+<body>
+The stations database file is used to register bird listening stations whose data will be made available for download and analysis. It is 
+</body>
+
+### Stations database example
+
+```{r , echo=FALSE}
+
+mystns=system.file("extdata/stations.csv", package = "brdstns")
+mystat<-stns_db(mystns)
+knitr::kable(mystat)
+
+```
+### The database contains the following information:\n
+ <style>
+body {
+  font-size: 16px;
+}
+</style>
+ -**Stn_key**: a `character` vector providing a short name for a specific physical bird listening station, which is used as a KEY value for database searches.<p>
+-**Station**: a `character` vector providing the full name of the station (spaces are indicated by underscores). This value is used to name a subfolder under the stations root containing data for the station, in combination with the `Src` value, i.e., `'stnsroot/Station-src'`.<p>
+-**Src**: a short `character` vector of the data source type being used. There are three available sources of data for adding stations to the database file:<p>
+   - *"puc"*: Data from a PUC device obtained by download using the GraphQL API functions in this package.<p>
+ - *"pi"*:  Data from a BirdNET-PI station obtained from its on-board SQLite database file by using the SQLite functions in this package.<p>
+ - *"bw"*:  Data from a BirdNET-PI station obtained by download using the GraphQL API code functions in this package.<p>
+
+
+
+*The example below results from calling 'stns_p("Munn","pi",2026,9)'*
+
+```{r , echo=FALSE}
+myparms<-stns_p("Munn","puc",myyr=2026,mymo = 6)
+str(myparms)
+```

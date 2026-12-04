@@ -1,4 +1,4 @@
-## Cleared second pass
+## Cleared second pass seems like should be ready
 
 ###--- Index for stations utility files
 # 1) SET DUMMY DATAFRAME
@@ -26,7 +26,7 @@ stns_dfdummy<-function(){
     Lat= NA,
     Lon= NA,
     GeoF=NA,
-    substat=NA,
+    Sublocs=NA,
     TZone=NA,
     dtFirst=NA,
     dtLast=NA,

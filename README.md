@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# brdstns
+# brdstns try
 
 <!-- badges: start -->
 
@@ -28,6 +28,10 @@ This is a basic example which shows you how to solve a common problem:
 ``` r
 library(brdstns)
 ## basic example code
+stnsroot
+#> [1] "Aviary"
+print(stnsroot)
+#> [1] "Aviary"
 ```
 
 What is special about using `README.Rmd` instead of just `README.md`?

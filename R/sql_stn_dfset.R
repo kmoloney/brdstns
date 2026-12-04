@@ -15,7 +15,7 @@ sql_stn_dfset<-function(mydwn){
     Lat= mydwn$Lat,
     Lon= mydwn$Lon,
     GeoF=0.1,
-    substat=FALSE,
+    Sublocs=FALSE,
     TZone=NA,
  #   dtFirst=lubridate::date(mydwn$Date),
     dtFirst=mydwn$Date,

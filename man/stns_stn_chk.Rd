@@ -4,10 +4,10 @@
 \alias{stns_stn_chk}
 \title{Station entry exists in stations' database}
 \usage{
-stns_stn_chk(mystnkey, mysrc, stnsf = "")
+stns_stn_chk(mykey, mysrc, stnsf = "")
 }
 \arguments{
-\item{mystnkey}{station key which is a short name used to identify a specific bird song listening station.}
+\item{mykey}{station key which is a short name used to identify a specific bird song listening station.}
 
 \item{mysrc}{station source which is source providing a bird listening station's downloaded data. This can be "puc","bw" or "pi".}
 
@@ -17,7 +17,7 @@ stns_stn_chk(mystnkey, mysrc, stnsf = "")
 Logical TRUE if entry exists in 'stations.csv' database and FALSE if doesn't.
 }
 \description{
-Tests for station's existence in \emph{'stations.csv'} based on a specific combination of a station's key \emph{'mystnkey'} and source \emph{'mysrc'} values.
+Tests for station's existence in \emph{'stations.csv'} based on a specific combination of a station's key \emph{'mykey'} and source \emph{'mysrc'} values.
 }
 \examples{
 myfile <- system.file("extdata/stations.csv", package = "brdstns")

@@ -7,7 +7,7 @@
 stns_stn_chk_p(myparms, stnsf = "")
 }
 \arguments{
-\item{myparms}{List of parameter values to determine if a specific station is in \emph{'stations.csv'} the stations database file. Necessary parameter values are a station's key value \emph{'mystnkey'} and source \emph{'mysrc'}.}
+\item{myparms}{List of parameter values to determine if a specific station is in \emph{'stations.csv'} the stations database file. Necessary parameter values are a station's key value \emph{'mykey'} and source \emph{'mysrc'}.}
 
 \item{stnsf}{Path to file holding listening station information. Setting this changes the path from the default file path. See 'stns_p()' for more information}
 }
@@ -15,14 +15,14 @@ stns_stn_chk_p(myparms, stnsf = "")
 Logical TRUE if entry exists in 'stations.csv' database and FALSE if doesn't.
 }
 \description{
-Tests for station's existence in \emph{'stations.csv'} based on a specific combination of a station's key \emph{'mystnkey'} and source \emph{'mysrc'} values. It is a wrapper for the \emph{'stns_stn_chk()'} fucntion that doesn't use a parmeter list as an argument.
+Tests for station's existence in \emph{'stations.csv'} based on a specific combination of a station's key \emph{'mykey'} and source \emph{'mysrc'} values. It is a wrapper for the \emph{'stns_stn_chk()'} fucntion that doesn't use a parmeter list as an argument.
 }
 \examples{
 myfile <- system.file("extdata/stations.csv", package = "brdstns")
 myparms<-stns_p("Cedar","puc")
 str(myparms)
 stns_stn_chk_p(myparms,stnsf=myfile)
-myparms$mystnkey="XXX"
+myparms$mykey="XXX"
 stns_stn_chk_p(myparms,stnsf=myfile)
 }
 \seealso{

@@ -5,7 +5,7 @@
 \title{Create a list of arguments for database management and downloads}
 \usage{
 stns_p(
-  mystnkey,
+  mykey,
   mysrc,
   myid = 0,
   myyr = 0,
@@ -17,7 +17,7 @@ stns_p(
 )
 }
 \arguments{
-\item{mystnkey}{A \code{character} vector providing a short name for a specific physical bird listening station. Used as a KEY value for database searches.}
+\item{mykey}{A \code{character} vector providing a short name for a specific physical bird listening station. Used as a KEY value for database searches.}
 
 \item{mysrc}{A short \code{character} vector of the data source type being used. \emph{Possible values are:}
 \itemize{

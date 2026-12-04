@@ -15,7 +15,7 @@ stn_id_p(myparms, mssgs = TRUE)
 Station ID
 }
 \description{
-A station's ID is pulled from \emph{'stations.csv'}, the stations database file, using a parameter list as the argument.  Required parameters in the list for this function are the stations KEY value \emph{'mystnkey'} and its SOURCE \emph{'mysrc'}
+A station's ID is pulled from \emph{'stations.csv'}, the stations database file, using a parameter list as the argument.  Required parameters in the list for this function are the stations KEY value \emph{'mykey'} and its SOURCE \emph{'mysrc'}
 }
 \seealso{
 \itemize{

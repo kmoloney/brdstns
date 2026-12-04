@@ -31,7 +31,7 @@ gql_stn_dfset<-function(mydwn){
     Lat= mydwn$coords.lat,
     Lon= mydwn$coords.lon,
     GeoF=0.1,
-    substat=FALSE,
+    Sublocs=FALSE,
     TZone=mydwn$timezone,
     dtFirst=as.character(lubridate::date(mydwn$earliestDetectionAt)),
     dtLast=as.character(lubridate::date(mydwn$latestDetectionAt)),

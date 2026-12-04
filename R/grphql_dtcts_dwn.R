@@ -14,7 +14,7 @@
 #'
 #' @seealso
 #' - [grphql_qvars_set()]
-#' - [stns_id()] - for more info on station ids
+#' - [stn_id()] - for more info on station ids
 #' @export
 #'
 #' @examples

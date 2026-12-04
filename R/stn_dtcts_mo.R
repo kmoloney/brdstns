@@ -15,8 +15,8 @@
 #'
 #' @examples
 #'
-#' myparms=stns_p(mystnkey = "Munn", mysrc ="bw",myyr=2026,mymo=11)
-stns_dtct_dwn_mo<-function(myparms){
+#' myparms=stns_p(mykey = "Munn", mysrc ="bw",myyr=2026,mymo=11)
+stn_dtcts_mo<-function(myparms){
   if(myparms$mysrc=="pi"){
     sql_dtcts_dwn_mo(myparms) ->myparms
   }

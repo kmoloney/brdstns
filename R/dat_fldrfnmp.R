@@ -21,5 +21,5 @@
 #' dat_fldrfnmp(myparms,sbfldr="archives",stnf=mystns)
 dat_fldrfnmp<-function(myparms,sbfldr="",root="data",extn=".csv",stnf=""){
   thepath= dat_fldrp(parmlst=myparms,sbfldr=sbfldr,root=root,stnf=stnf)
-  return(dat_fnmp(myparms,mypath = thepath,extn=extn,stnf=stnf))
+  return(dat_fnmp(myparms,mypath = thepath,extn=extn,stnsf=stnf))
 }

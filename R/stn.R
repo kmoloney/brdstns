@@ -45,7 +45,7 @@ stn_dirset<-function(mystns,root=""){
 
 #' Get ID value for a bird listening station
 #'
-#'  A station's ID is pulled from *'stations.csv'*, the stations database file, using a parameter list as the argument.  Required parameters in the list for this function are the stations KEY value *'mystnkey'* and its SOURCE *'mysrc'*
+#'  A station's ID is pulled from *'stations.csv'*, the stations database file, using a parameter list as the argument.  Required parameters in the list for this function are the stations KEY value *'mykey'* and its SOURCE *'mysrc'*
 #'
 #' @param myparms Parameters setting station and source for other functions using a parameter list as an argument
 #' @param mssgs Boolean determining if station information is printed to the console. The default, when set to *TRUE*, produces a printout, when *False* it does not.
@@ -59,7 +59,7 @@ stn_dirset<-function(mystns,root=""){
 #'
 #' @examples
 stn_id_p<-function(myparms,mssgs=TRUE){
-  stn_id(myparms$mystnkey,myparms$mysrc,stnsf=myparms$mystnsf,mssgs=TRUE)
+  stn_id(myparms$mykey,myparms$mysrc,stnsf=myparms$mystnsf,mssgs=mssgs)
 }
 
 #' Get ID value for a bird listening station
@@ -146,7 +146,7 @@ stn_id_newpi<-function(stnsf=""){
 #'
 #' @examples
 stn_stn_p<-function(myparms,mssgs=TRUE){
-  stn_stn(mykey=myparms$mystnkey,mysrc=myparms$mysrc,stnsf=myparms$mystnsf,mssgs=mssgs)
+  stn_stn(mykey=myparms$mykey,mysrc=myparms$mysrc,stnsf=myparms$mystnsf,mssgs=mssgs)
 }
 
 #' Retrieves a stations database entry for a bird listening station
@@ -234,18 +234,18 @@ stn_station_p <- function(myparms,stnsf=""){
   if(file.exists(stnsf)){
     if(stns_stn_chk_p(myparms,stnsf)){
       tmpStns<-stns_db_p(myparms,stnsf)
-      thestation=tmpStns$Station[tmpStns$Stn_key==myparms$mystnkey & tmpStns$Src==myparms$mysrc]
+      thestation=tmpStns$Station[tmpStns$Stn_key==myparms$mykey & tmpStns$Src==myparms$mysrc]
     } else {
-      thestation=myparms$mystnkey
+      thestation=myparms$mykey
       print(paste("Station not found in stations file \'",stnsf,"\'",sep=""))
-      print(paste("Setting station name to \"" ,myparms$mystnkey , "\" using 'myparms$Stn_key' ",sep=""), quote = FALSE)
+      print(paste("Setting station name to \"" ,myparms$mykey , "\" using 'myparms$Stn_key' ",sep=""), quote = FALSE)
       return(thestation)
     }
     return(thestation[1])
   } else {
     print(paste("Station file \'",stnsf, "\' not found. ",sep=""), quote = FALSE)
-    print(paste("Setting station name to \"",myparms$mystnkey, "\" using the station key value 'myparms$mystnkey' ",sep=""), quote = FALSE)
-    return(myparms$mystnkey)
+    print(paste("Setting station name to \"",myparms$mykey, "\" using the station key value 'myparms$mykey' ",sep=""), quote = FALSE)
+    return(myparms$mykey)
   }
 }
 
@@ -258,7 +258,7 @@ stn_station_p <- function(myparms,stnsf=""){
 #' Extracts a full station name from a locally stored "station.csv" database file using values for the key ('*Stn_key*') and src ('*Src*') associated with the unique station
 #'
 #'
-#' @param mystnkey Short station name ('Stn_key' in stations database)
+#' @param mykey Short station name ('Stn_key' in stations database)
 #' @param mysrc Station src which can be "puc", "bw" or "pi"
 #' @param myroot Root directory below which all output is stored. The default value is "Aviary"
 #' @param stnsf Path to file holding listening station information. Setting this changes the path from the default file path. See 'stns_p()' for more information
@@ -275,8 +275,8 @@ stn_station_p <- function(myparms,stnsf=""){
 #' stn_station("Cedar","puc",stnsf=mystns)
 #' stn_station("XX","puc",stnsf=mystns)
 #' stn_station("Cedar","bw",stnsf=mystns)
-stn_station<-function(mystnkey,mysrc,myroot="",stnsf=""){
-  myparms=stns_p(mystnkey = mystnkey,mysrc = mysrc,myroot = myroot,mystnsf = stnsf)
+stn_station<-function(mykey,mysrc,myroot="",stnsf=""){
+  myparms=stns_p(mykey = mykey,mysrc = mysrc,myroot = myroot,mystnsf = stnsf)
   stn_station_p(myparms)
 }
 

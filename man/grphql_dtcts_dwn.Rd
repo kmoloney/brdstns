@@ -20,6 +20,6 @@ Detections are downloaded over a series of dates determined by the 'vars' passed
 \seealso{
 \itemize{
 \item \code{\link[=grphql_qvars_set]{grphql_qvars_set()}}
-\item \code{\link[=stns_id]{stns_id()}} - for more info on station ids
+\item \code{\link[=stn_id]{stn_id()}} - for more info on station ids
 }
 }

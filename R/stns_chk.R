@@ -138,9 +138,9 @@ stns_src_chk<-function(mysrc){
 
 #' Station entry exists in stations' database
 #'
-#' Tests for station's existence in *'stations.csv'* based on a specific combination of a station's key *'mystnkey'* and source *'mysrc'* values. It is a wrapper for the *'stns_stn_chk()'* fucntion that doesn't use a parmeter list as an argument.
+#' Tests for station's existence in *'stations.csv'* based on a specific combination of a station's key *'mykey'* and source *'mysrc'* values. It is a wrapper for the *'stns_stn_chk()'* fucntion that doesn't use a parmeter list as an argument.
 #'
-#' @param myparms List of parameter values to determine if a specific station is in *'stations.csv'* the stations database file. Necessary parameter values are a station's key value *'mystnkey'* and source *'mysrc'*.
+#' @param myparms List of parameter values to determine if a specific station is in *'stations.csv'* the stations database file. Necessary parameter values are a station's key value *'mykey'* and source *'mysrc'*.
 #' @param stnsf Path to file holding listening station information. Setting this changes the path from the default file path. See 'stns_p()' for more information
 #'
 #'@seealso
@@ -156,10 +156,10 @@ stns_src_chk<-function(mysrc){
 #' myparms<-stns_p("Cedar","puc")
 #' str(myparms)
 #' stns_stn_chk_p(myparms,stnsf=myfile)
-#' myparms$mystnkey="XXX"
+#' myparms$mykey="XXX"
 #' stns_stn_chk_p(myparms,stnsf=myfile)
 stns_stn_chk_p<-function(myparms,stnsf=""){
-  stns_stn_chk(myparms$mystnkey,myparms$mysrc,stnsf=stnsf)
+  stns_stn_chk(myparms$mykey,myparms$mysrc,stnsf=stnsf)
 }
 
   #---------
@@ -169,9 +169,9 @@ stns_stn_chk_p<-function(myparms,stnsf=""){
 
 #' Station entry exists in stations' database
 #'
-#' Tests for station's existence in *'stations.csv'* based on a specific combination of a station's key *'mystnkey'* and source *'mysrc'* values.
+#' Tests for station's existence in *'stations.csv'* based on a specific combination of a station's key *'mykey'* and source *'mysrc'* values.
 #'
-#' @param mystnkey station key which is a short name used to identify a specific bird song listening station.
+#' @param mykey station key which is a short name used to identify a specific bird song listening station.
 #' @param mysrc station source which is source providing a bird listening station's downloaded data. This can be "puc","bw" or "pi".
 #' @param stnsf Path to file holding listening station information. Setting this changes the path from the default file path. See 'stns_p()' for more information
 #'
@@ -189,10 +189,10 @@ stns_stn_chk_p<-function(myparms,stnsf=""){
 #' stns_stn_chk("Cedar","XXX",stnsf=myfile)
 #' stns_stn_chk("Cedar","puc",stnsf="XXX")
 #'
-stns_stn_chk<-function(mystnkey,mysrc,stnsf=""){
+stns_stn_chk<-function(mykey,mysrc,stnsf=""){
   if(stns_db_chk(stnsf=stnsf)){
     tmpStns<-stns_db(stnsf=stnsf)
-    if(nrow(tmpStns[tmpStns$Stn_key==mystnkey & tmpStns$Src==mysrc,])){
+    if(nrow(tmpStns[tmpStns$Stn_key==mykey & tmpStns$Src==mysrc,])){
        return(TRUE)
     }
   }

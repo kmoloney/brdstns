@@ -14,20 +14,19 @@
 #'
 #' @examples
 #'myparms=stns_p("Munn","bw",myyr=2026,mymo=03)
-stns_dwn_to_arch_mo <-function(myparms){
+stn_dtcts_to_arch_mo <-function(myparms){
   myBirds=myparms$brdfrm
-  ##---save download as ".csv"
+    ##---------------------
+    ##---save download as ".csv"
+    ##---------------------
   svpath=dat_fldrp(myparms,sbfldr="archives-csv",root=myparms$myroot)
   svfilenm=dat_fldrfnmp(myparms,sbfldr = "archives-csv",extn=".csv")
-  #if(!(dir.exists(svpath))){
-  #  dir.create(file.path(svfilenm),recursive = TRUE,showWarnings = FALSE)
-  #  print(paste("New data directory created: ",svfilenm,sep=""))
-  #}
   utils::write.csv(myBirds,svfilenm, row.names = FALSE)
   print(paste("Archive file saved to: ",svfilenm, sep=""))
-  ##---save download as ".rds"
+  ##---------------------
+  ##---save download as ".csv"
+  ##---------------------
   svpathRDS=dat_fldrp(myparms,sbfldr="archives",root=myparms$myroot)
-
   svfilenmRDS=dat_fldrfnmp(myparms,sbfldr = "archives",extn=".rds")
   saveRDS(myBirds, svfilenmRDS)
   print(paste("Archive file saved to: ",svfilenmRDS, sep=""))

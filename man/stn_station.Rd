@@ -4,10 +4,10 @@
 \alias{stn_station}
 \title{Get full station name}
 \usage{
-stn_station(mystnkey, mysrc, myroot = "", stnsf = "")
+stn_station(mykey, mysrc, myroot = "", stnsf = "")
 }
 \arguments{
-\item{mystnkey}{Short station name ('Stn_key' in stations database)}
+\item{mykey}{Short station name ('Stn_key' in stations database)}
 
 \item{mysrc}{Station src which can be "puc", "bw" or "pi"}
 

@@ -14,12 +14,11 @@
 #'
 #' @examples
 #'
-#' myparms=stns_p(mystnkey = "Munn", mysrc ="pi",myyr=2026,mymo=11)
+#' myparms=stns_p(mykey = "Trailridge", mysrc ="bw",myyr=2026,mymo=11)
 #'
 #'
 grphql_dtcts_dwn_mo<-function(myparms){
-  #myStations=c(stns_id(myparms$mystnkey,myparms$mysrc)[1])
-  myStations=c(stns_id_p(myparms)[1])
+  myStations=c(stn_id_p(myparms,mssgs=FALSE)[1])
   q_vars=grphql_qvars_set_mo(myparms$myyr,myparms$mymo,myStations)
   print("Downloading data from Birdweather...")
   grphql_dtcts_dwn(vars=q_vars) -> myBirds

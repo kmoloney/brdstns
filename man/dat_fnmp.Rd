@@ -4,7 +4,7 @@
 \alias{dat_fnmp}
 \title{Constructs the name for a brdbrain database file}
 \usage{
-dat_fnmp(myparms, mypath = "", extn = ".csv", stnf = "")
+dat_fnmp(myparms, mypath = "", extn = ".csv", stnsf = "")
 }
 \arguments{
 \item{myparms}{Parameter list defining brdbrain data to save or load}
@@ -13,7 +13,7 @@ dat_fnmp(myparms, mypath = "", extn = ".csv", stnf = "")
 
 \item{extn}{File extension for the file containing the data (default of ".csv")}
 
-\item{stnf}{File name and relative path to the staions database with default being 'data/brddat/stations.csv'.
+\item{stnsf}{File name and relative path to the staions database with default being 'data/brddat/stations.csv'.
 The default is changed by entering a different file name path.}
 }
 \value{
@@ -22,15 +22,15 @@ Filename with the option of including the relative path to the file the path arg
 \description{
 Creates a file name based on a list containing parameters describing the data to obtain.  See help for 'bw_plst_set()' for more details.
 \itemize{
-\item Required variables in myparms to create a file name are short station name ('mystnkey'), source of the station data ('mysrc'), the year of the data ('myyr') and the month of the data ('mymo').
+\item Required variables in myparms to create a file name are short station name ('mykey'), source of the station data ('mysrc'), the year of the data ('myyr') and the month of the data ('mymo').
 }
 }
 \examples{
-myparms=stns_p("Cedar","puc",2026,9)
+myparms=stns_p("Cedar","puc",myyr=2026,mymo=9)
 dat_fnmp(myparms)
 mystns=system.file("extdata/stations.csv", package = "brdstns")
-dat_fnmp(myparms,extn=".rds",stnf=mystns)
-dat_fnmp(myparms,mypath="data/subfldr",extn=".rds",stnf=mystns)
+dat_fnmp(myparms,extn=".rds",stnsf=mystns)
+dat_fnmp(myparms,mypath="data/subfldr",extn=".rds",stnsf=mystns)
 }
 \seealso{
 \itemize{
