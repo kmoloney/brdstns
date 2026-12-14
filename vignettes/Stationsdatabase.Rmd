@@ -174,7 +174,7 @@ knitr::kable(mystns)
  unlink("Aviary", recursive = TRUE)
  setwd(old_wd)
  unlink(tmp_dir, recursive = TRUE)
- utils::read.csv("local/stations.csv")->tmpStations
+# utils::read.csv("local/stations.csv")->tmpStations
  #knitr::kable(tmpStations)
 ```
 <p>
