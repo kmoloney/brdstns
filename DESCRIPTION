@@ -18,12 +18,15 @@ Imports:
  fs,
  DBI,
  tidygeocoder,
- withr
+ withr,
+ knitr,
+ tools, 
+ utils
 URL: https://github.com/kmoloney/brdstns
 BugReports: https://github.com/kmoloney/brdstns/issues
 Suggests: 
-    knitr,
-    rmarkdown
+    rmarkdown, 
+    sf
 VignetteBuilder: knitr
 Config/roxygen2/version: 8.1.1
 Depends: 

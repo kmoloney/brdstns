@@ -4,7 +4,7 @@
 \alias{stns_add_p}
 \title{Add station to stations' database using parameter list as argument}
 \usage{
-stns_add_p(myparms, myStation = "", myquery = TRUE)
+stns_add_p(myparms, mystation = "", myquery = TRUE)
 }
 \arguments{
 \item{myparms}{Parameter list containing information to interact with data from a specific physical bird listening station.  See help for '\code{\link[=stns_p]{stns_p()}}' for information on the contents of the parameter list.
@@ -32,7 +32,7 @@ The number can be found either in the Birdweather.app on a phone or tablet or on
 \item \code{mystnsf}: The default value is \emph{'myroot'"/brddat/stations.csv"}. This can be changed if a different location for storing the 'stations.csv' file is being used.
 }}
 
-\item{myStation}{A \code{character} vector providing a full name for the station if it differs from '\code{myparms$mykey}'}
+\item{mystation}{A \code{character} vector providing a full name for the station if it differs from '\code{myparms$mykey}'}
 
 \item{myquery}{A \code{boolean} with a default of '\code{TRUE}'. When the value is '\code{TRUE}' the function will prompt for permission to create a new '\emph{stations.csv}' file if one doesn't currently exist.
 A value of '\code{FALSE}' should only be used when creating examples in the source code.}
@@ -55,13 +55,13 @@ setwd(tmp_dir)
 ##---- Add new station when no stations database file exists yet
 ##---------------------
 myparms<-stns_p(mykey="Trailridge",mysrc="bw",myid=19977)
-stns_add_p(myparms,myStation="Munn" ,myquery=FALSE)
+stns_add_p(myparms,mystation="Munn" ,myquery=FALSE)
 fs::dir_tree()
 ##---------------------
 ##---- Add a second station when stations database file already exists
 ##---------------------
 myparms<-stns_p(mykey="Munn",mysrc="bw",myid=6886)
-stns_add_p(myparms,myStation="Munn",myquery=FALSE)
+stns_add_p(myparms,mystation="Munn",myquery=FALSE)
 fs::dir_tree()
 ##---------------------
 ##---- Show the contents of the resulting stations.csv file
@@ -73,6 +73,7 @@ print("Secondary data:")
 print(head(df[,12:15]), row.names = FALSE, right = FALSE)
 
 \dontshow{
+unlink("Aviary")
 setwd(old_wd)
 unlink(tmp_dir, recursive = TRUE)
 }

@@ -4,10 +4,12 @@
 \alias{sql_dtcts_dwn_mo}
 \title{Extract month of detection data from a Birdnet-PI SQLite database}
 \usage{
-sql_dtcts_dwn_mo(myparms)
+sql_dtcts_dwn_mo(myparms, myfile = "")
 }
 \arguments{
 \item{myparms}{List of parameter values to determine station, src and timeframe of data to download.}
+
+\item{myfile}{File path of database to load.}
 }
 \value{
 Parameter list including retrieved month of Birdnet-PI detections stored as 'myparms$brdfrm'

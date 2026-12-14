@@ -45,10 +45,6 @@ Loads information for the bird listening stations that have been added to the "s
 \item Only relevant for stations that report from multiple locations (primarily PUCs). If Subloc is TRUE then there should be an entry in a "locations.csv" file for each separate location to be analyzed with appropriate geofencing. Locations functionality will be implemented in a package not yet released.
 }
 \item \code{TZone}: a \code{character} vector giving the time zone of the station. This is set automatically from the Lat/Lon coordinates when the station is added to the stations database file.
-\itemize{
-\item Names for PUC stations are simple names set by the station owner. If the owner doesn't specify a name it is simply the station ID number.
-\item Names for BirdNET-PI stations are given by station owner and a prefix of "BirdNET-Pi - " is added as a prefix by the Birdweather site for "bw" data.
-}
 \item \code{dtFirst}: a \code{character} variable with the ISO 8610 date (YYYY-MM-DD) of the first reported observation.
 \item \code{dtLast}: a \code{character} variable with the ISO 8610 date (YYYY-MM-DD) of the last reported observation at the time station was added to the database.
 }
@@ -59,6 +55,10 @@ Loads information for the bird listening stations that have been added to the "s
 \item \code{country}: a \code{character} variable giving the country where the station is located.
 \item \code{continent}: a \code{character} variable giving the continent where the station is located (when available).
 \item \code{Bw_name}: a \code{character} vector with the name for the station in the Birdweather database.
+\itemize{
+\item Bw_names for PUC stations are simple names set by the station owner. If the owner doesn't specify a name it is simply the station ID number.
+\item Bw_names  for BirdNET-PI stations are given by station owner and a prefix of "BirdNET-Pi - " is added as a prefix by the Birdweather site for "bw" data.
+}
 }
 }
 \examples{

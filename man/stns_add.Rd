@@ -65,6 +65,7 @@ print(head(df[,1:11]), row.names = FALSE, right = FALSE)
 print("Secondary data:")
 print(head(df[,12:15]), row.names = FALSE, right = FALSE)
 \dontshow{
+unlink("Aviary")
 setwd(old_wd)
 unlink(tmp_dir, recursive = TRUE)
 }

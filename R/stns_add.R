@@ -62,6 +62,7 @@
 #' print("Secondary data:")
 #' print(head(df[,12:15]), row.names = FALSE, right = FALSE)
 #' \dontshow{
+#' unlink("Aviary")
 #' setwd(old_wd)
 #' unlink(tmp_dir, recursive = TRUE)
 #' }
@@ -78,13 +79,23 @@ stns_add<-function(mykey,mysrc,myid=0,mystation="",mystnsf="",root="",myquery=TR
      print("Station KEY and SRC combination already exists in database")
      }
  }
+ ##-------
+ ##-- check to see if station src is acceptable
+ ##-------
  if(!stns_src_chk(mysrc)) newOK=FALSE
+ ##-------
+ ##-- check to see if id value included for a "puc" or "bw" station
+ ##-------
+if(mysrc=="puc" || mysrc=="bw") {
+ if(myid<1) {cat('Stations with a source of "puc" or "bw" require an ID number to be registered in the database')
+   newOK=FALSE}
+}
  if(!newOK)return(0)
  ##-------
  ##-- create new station entries
  ##-------
   if(mysrc=="puc" || mysrc=="bw") {
-   gql_stn_add(mykey,mysrc,myid,mystation,stnsf=mystnsf)->newstation
+   stn_new_gql(mykey,mysrc,myid,mystation,stnsf=mystnsf)->newstation
     if(!is.data.frame(newstation)){
       cat(paste0('Warning: Station with an id of "', myid, '" is not a "puc" or "bw" station.\n'))
       cat(paste0("Warning: Station not saved.\n"))
@@ -92,7 +103,7 @@ stns_add<-function(mykey,mysrc,myid=0,mystation="",mystnsf="",root="",myquery=TR
       }
  }
   if(mysrc=="pi"){
-    sql_stn_add(mykey,mysrc,myid,mystation,stnsf=mystnsf)->newstation
+    stn_new_sql(mykey,mysrc,mystation,stnsf=mystnsf)->newstation
   }
  ##-------
  ##-- add new stations to stations.csv database
@@ -158,7 +169,7 @@ savestation=newstation
 #' - `myroot`:  `character` vector providing the root location for data storage. The default is `Aviary`.
 #' -  `mystnsf`: The default value is *'myroot'"/brddat/stations.csv"*. This can be changed if a different location for storing the 'stations.csv' file is being used.
 #'
-#' @param myStation A `character` vector providing a full name for the station if it differs from '`myparms$mykey`'
+#' @param mystation A `character` vector providing a full name for the station if it differs from '`myparms$mykey`'
 #' @param myquery A `boolean` with a default of '`TRUE`'. When the value is '`TRUE`' the function will prompt for permission to create a new '*stations.csv*' file if one doesn't currently exist.
 #' A value of '`FALSE`' should only be used when creating examples in the source code.
 #'
@@ -184,13 +195,13 @@ savestation=newstation
 #'##---- Add new station when no stations database file exists yet
 #'##---------------------
 #' myparms<-stns_p(mykey="Trailridge",mysrc="bw",myid=19977)
-#' stns_add_p(myparms,myStation="Munn" ,myquery=FALSE)
+#' stns_add_p(myparms,mystation="Munn" ,myquery=FALSE)
 #' fs::dir_tree()
 #'##---------------------
 #'##---- Add a second station when stations database file already exists
 #'##---------------------
 #' myparms<-stns_p(mykey="Munn",mysrc="bw",myid=6886)
-#' stns_add_p(myparms,myStation="Munn",myquery=FALSE)
+#' stns_add_p(myparms,mystation="Munn",myquery=FALSE)
 #' fs::dir_tree()
 #'##---------------------
 #'##---- Show the contents of the resulting stations.csv file
@@ -202,11 +213,12 @@ savestation=newstation
 #' print(head(df[,12:15]), row.names = FALSE, right = FALSE)
 #'
 #' \dontshow{
+#' unlink("Aviary")
 #' setwd(old_wd)
 #' unlink(tmp_dir, recursive = TRUE)
 #' }
 #'
 
-stns_add_p<-function(myparms,myStation="",myquery=TRUE){
-stns_add(myparms$mykey,myparms$mysrc,myparms$myid,mystation=myStation,mystnsf=myparms$mystnsf,root=myparms$myroot,myquery=myquery)
+stns_add_p<-function(myparms,mystation="",myquery=TRUE){
+stns_add(myparms$mykey,myparms$mysrc,myparms$myid,mystation=mystation,mystnsf=myparms$mystnsf,root=myparms$myroot,myquery=myquery)
   }

@@ -1,11 +1,13 @@
 #### Pass number 2: seems complete
 
-
 ###--- Index for functions to load stations database file
-# 1) STNS_DB: individual arguments version
+# 1) STNS_DB: individual and arguments version
 # 2) STNS_DB_P: parameter list version
 ###---
 
+###--------------------
+###-- STATION DB: Load 'stations.csv' the stations database file "stations.csv"
+###--------------------
 
 ###-----------------------
 ###-- Stns_db: individual arguments version for loading stations database file
@@ -33,8 +35,6 @@
 #' - `Sublocs`: Boolean set to `TRUE` or `FALSE`. `FALSE` is the default.
 #'    - Only relevant for stations that report from multiple locations (primarily PUCs). If Subloc is TRUE then there should be an entry in a "locations.csv" file for each separate location to be analyzed with appropriate geofencing. Locations functionality will be implemented in a package not yet released.
 #' - `TZone`: a `character` vector giving the time zone of the station. This is set automatically from the Lat/Lon coordinates when the station is added to the stations database file.
-#'   - Names for PUC stations are simple names set by the station owner. If the owner doesn't specify a name it is simply the station ID number.
-#'   - Names for BirdNET-PI stations are given by station owner and a prefix of "BirdNET-Pi - " is added as a prefix by the Birdweather site for "bw" data.
 #' - `dtFirst`: a `character` variable with the ISO 8610 date (YYYY-MM-DD) of the first reported observation.
 #' - `dtLast`: a `character` variable with the ISO 8610 date (YYYY-MM-DD) of the last reported observation at the time station was added to the database.
 #'
@@ -43,6 +43,8 @@
 #' - `country`: a `character` variable giving the country where the station is located.
 #' - `continent`: a `character` variable giving the continent where the station is located (when available).
 #' - `Bw_name`: a `character` vector with the name for the station in the Birdweather database.
+#'   - Bw_names for PUC stations are simple names set by the station owner. If the owner doesn't specify a name it is simply the station ID number.
+#'   - Bw_names  for BirdNET-PI stations are given by station owner and a prefix of "BirdNET-Pi - " is added as a prefix by the Birdweather site for "bw" data.
 #'
 # **Example 'stations.csv' data table**
 # \tabular{cccccccccccccc}{

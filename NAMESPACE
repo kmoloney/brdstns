@@ -5,25 +5,31 @@ export(dat_fldrp)
 export(dat_fnmp)
 export(fldrp)
 export(fnmp)
-export(gql_stn_add)
-export(gql_stn_dwn)
 export(grphql_dtcts_dwn)
 export(grphql_dtcts_dwn_mo)
 export(grphql_dtcts_mod)
 export(grphql_qvars_set)
 export(slct_dts)
 export(sql_dtcts_dwn_mo)
-export(sql_stn_add)
+export(stn_coord)
 export(stn_coord_set)
+export(stn_dfentry)
+export(stn_dfrow)
+export(stn_dtFirst)
+export(stn_dtLast)
 export(stn_dtcts_mo)
 export(stn_dtcts_to_arch_mo)
+export(stn_dwn_gql)
+export(stn_geof)
+export(stn_geof_set)
 export(stn_id)
 export(stn_id_p)
-export(stn_row)
+export(stn_new_gql)
+export(stn_new_sql)
 export(stn_station)
 export(stn_station_p)
-export(stn_stn)
-export(stn_stn_p)
+export(stn_sublocs)
+export(stn_sublocs_p)
 export(stns_add)
 export(stns_add_p)
 export(stns_db)
@@ -36,7 +42,11 @@ export(stns_stn_chk)
 export(stns_stn_chk_p)
 export(stns_stnkey_chk)
 export(stnsroot)
-importFrom(DBI,dbGetQuery)
+importFrom(DBI,
+  dbConnect,
+  dbDisconnect,
+  dbGetQuery
+)
 importFrom(RSQLite,
   SQLite,
   dbConnect,
@@ -49,6 +59,7 @@ importFrom(ghql,
   Query
 )
 importFrom(jsonlite,fromJSON)
+importFrom(knitr,kable)
 importFrom(lubridate,
   date,
   day,
@@ -60,9 +71,15 @@ importFrom(lubridate,
 importFrom(lutz,tz_lookup_coords)
 importFrom(tibble,as_tibble)
 importFrom(tidygeocoder,reverse_geocode)
+importFrom(tools,
+  file_ext,
+  file_path_sans_ext
+)
 importFrom(utils,
+  flush.console,
   menu,
   read.csv,
-  str
+  str,
+  write.csv
 )
 importFrom(withr,with_tempdir)

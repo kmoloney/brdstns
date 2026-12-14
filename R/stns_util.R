@@ -1,13 +1,15 @@
 ## Cleared second pass seems like should be ready
 
 ###--- Index for stations utility files
-# 1) SET DUMMY DATAFRAME
-# 2) CHANGE MONTH AS INTEGER TO A TWO-CHARACTER STRING
-# 3) GET STATIONS DATAFRAME PATH
+# 1) STNS_DFDUMMY: Creates a dummy dataframe
+# 2) MoSTR:   Converts a month represented by an integer to a month as a two character string
+# 3) STNS_FP: Returns path to stations.csv
+# 4) STNS_SV: Save an updated "stations.csv" file
+# 5) STNS_SV_REP: Report changes in column data values to be saved
 ###---
 
 ###-----------------------
-###-- Stns_dfdummy: Creates a dummy dataframe
+###-- STNS_DFDUMMY: Creates a dummy dataframe
 ###-----------------------
 
 #' Creates a dummy dataframe
@@ -16,7 +18,6 @@
 #' Not exported
 #' @returns dummy database
 #' @noRd
-#'
 stns_dfdummy<-function(){
   newstation<- data.frame(
     Stn_key = NA,
@@ -36,9 +37,8 @@ stns_dfdummy<-function(){
     Bw_name=NA
   )
 }
-
 ###-----------------------
-###-- MoStr: Converts a month represented by an integer to a month as a two character string
+###-- MoSTR: Converts a month represented by an integer to a month as a two character string
 ###-----------------------
 
 #-- returns string representing month for file name construction
@@ -63,7 +63,7 @@ moStr <- function(num_mo){
 
 
 ###-----------------------
-###-- Stns_fp: Returns path to stations.csv
+###-- STNS_FP: Returns path to stations.csv
 ###-----------------------
 
 #' Path to stations database file
@@ -90,4 +90,64 @@ stns_fp<-function(stnsf="",root=""){
   return(stnsf)
 }
 
+###--------------------
+###-- STNS_SV: Save an updated "stations.csv" file
+###--------------------
 
+#' Save updated "stations.csv" file
+#'
+#' @param mystns A `data.frame` containing an updated copy of the `stations.csv` database file.
+#' @param mychoice An `integer` used to set an *a priori* response to the function's YES/NO menu regarding whether the current station's Lat/Lon values should be overwritten on disk.
+#'  A value of `0` will trigger the console menu. A value of `1` will give the response of YES to the menu dialogue and will save the updated Lat/Lon values to the listening stations' database file "stations.csv". Any other value will prevent the original "stations.csv" file from being overwritten.
+#' @param mssg A `character` vector containing a message indicating an update "XX" was not saved.
+#' @param stnsf A `character` vector of the path to the stations' database. The default is "Aviary/brddat/stations.csv". See [stns_db()] for more information.
+#'
+#' @returns Only a notification to the console if a file was not saved.
+#'
+#' @noRd
+stns_sv<-function(mystns,mychoice,mssg="Updated XX not saved",stnsf=""){
+  if(stnsf=="")stnsf=stns_fp()
+  if (!mychoice) {
+    choice <-  menu(c("Yes", "No"), title = paste("Overwrite stations.csv with new coords?"))
+  } else {
+    choice<- 1L # Default choice for non-interactive mode
+  }
+  if(mychoice)choice=mychoice
+  if(choice==1){
+    backup<-paste0(file_path_sans_ext(stnsf), "_backup.", file_ext(stnsf))
+    cat('Original "stations.csv" file saved as "stations_backup.csv"')
+    file.copy(from = stnsf, to = backup, overwrite = TRUE)
+    write.csv(mystns,stnsf, row.names = FALSE)
+  }
+  if(choice!=1){
+    print(mssg)
+    return(0)
+  }
+}
+
+###--------------------
+###-- STNS_SV_REP: Report changes in column data values to be saved
+###--------------------
+
+#' Report changes in data column values
+#'
+#' @param orig A 'dataframe' with the original data values.
+#' @param new A 'dataframe' with the new data values.
+#' @param mykey A `character` vector providing a short name for a specific physical bird listening station. Used as a KEY value for the '*stations.csv*' database file in conjunction with the '*mysrc*' value.
+#' @param mysrc A `character` vector providing a station type for data, i.e., "puc", "bw" or "pi". Used as a KEY value for the '*stations.csv*' database file in conjunction with the '*mykey*' value.
+#' @param mycolmn A `character` vector with the name of the data column(s) being changed.
+#'
+#' @returns Report
+#'
+#' @examples
+stns_sv_rep<-function(orig,new,mykey,mysrc,mycolmn=""){
+
+  myrep=rbind(orig,new)
+  myhdr=data.frame(Status=c("Before","After"))
+  myrep=cbind(myhdr,myrep)
+    cat('\nUpdated ',mycolmn, ' for "',mykey,'" with a data source of "',mysrc,'"', sep="")
+    print(kable(myrep, format = "simple"))
+    cat("\n")
+    flush.console()
+myrep=myrep
+}

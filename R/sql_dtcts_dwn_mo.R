@@ -6,6 +6,7 @@
 #'
 #'
 #' @param myparms List of parameter values to determine station, src and timeframe of data to download.
+#' @param myfile File path of database to load.
 #' @seealso [stns_p()] for parameter list structure
 #'
 #' @returns Parameter list including retrieved month of Birdnet-PI detections stored as 'myparms$brdfrm'
@@ -15,9 +16,17 @@
 #' @export
 #'
 #' @examples
-sql_dtcts_dwn_mo<-function(myparms){
+sql_dtcts_dwn_mo<-function(myparms,myfile=""){
   # 1. Connect to the SQLite database
-  con <- dbConnect(SQLite(), file.choose() )
+  if(myfile==""){
+    myfile=file.choose()
+ # con <- dbConnect(SQLite(), file.choose() )
+  }
+  if(!file.exists(myfile)){
+    print("Database file not found!")
+    return(0)
+  }
+  con <- dbConnect(SQLite(),myfile)
   # 2. Read the entire table into a data frame
   myBirds <- dbReadTable(con, "detections")
   dbDisconnect(con)

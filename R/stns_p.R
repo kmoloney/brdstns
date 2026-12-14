@@ -70,8 +70,15 @@ stns_p<-function(
     ) {
   if(myroot=="")myroot=stnsroot
   if(myid==0){
-      myid=stn_id(mykey,mysrc,mssgs=FALSE)
+    if(stns_db_chk(mystnsf)){
+      if(!is.numeric(stn_dfentry(mykey,mysrc,stnsf=mystnsf,mssgs=FALSE))){
+        myid=stn_id(mykey,mysrc,stnsf=mystnsf,mssgs=FALSE)
+        }
       }
+  }
+  if(mystnsf==""){
+    mystnsf=stns_fp(stnsf=mystnsf,myroot)
+  }
   mydat=list(mykey = mykey,
              mysrc =mysrc,
              myid=myid,
@@ -79,7 +86,7 @@ stns_p<-function(
              mymo=mymo,
              brdfrm=brdfrm,
              myroot=myroot,
-             mystnsf=stns_fp(stnsf=mystnsf,myroot),
+             mystnsf=mystnsf,
              bbdat=FALSE,
              ltype="stns")
   if(mssgs)utils::str(mydat)
