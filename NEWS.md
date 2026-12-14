@@ -1,4 +1,6 @@
-# brdstns 0.2.0
+# brdstns 0.7.0
+
+# brdstns 0.6.0
 
 # brdstns 0.1.0
 
