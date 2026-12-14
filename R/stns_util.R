@@ -4,8 +4,9 @@
 # 1) STNS_DFDUMMY: Creates a dummy dataframe
 # 2) MoSTR:   Converts a month represented by an integer to a month as a two character string
 # 3) STNS_FP: Returns path to stations.csv
-# 4) STNS_SV: Save an updated "stations.csv" file
-# 5) STNS_SV_REP: Report changes in column data values to be saved
+# 4) STNS_ISO_DATE: Determines if a date character vector is in proper ISO 8601 format and is a legitimate date
+# 5) STNS_SV: Save an updated "stations.csv" file
+# 6) STNS_SV_REP: Report changes in column data values to be saved
 ###---
 
 ###-----------------------
@@ -88,6 +89,32 @@ stns_fp<-function(stnsf="",root=""){
    if(root!="")stnsf=paste(root,"brddat/stations.csv",sep="/")
   }
   return(stnsf)
+}
+
+###--------------------
+###-- STNS_ISO_DATE: Determines if a date character vector is in proper ISO 8601 format and is a legitimate date
+###--------------------
+
+#' Check if character vector is in proper date format
+#'
+#' The character vector is checked to determine if it is in ISO 8601 date format and is an acceptable date
+#'
+#' @param x A `charcter` vector
+#' @param mssgs A `boolean` to deterimine if an error message is printed to the console. TRUE prints and FALSE does not.
+#'
+#' @returns A `boolean` which is `FALSE` if date is incorrect due to string format or allowable date.
+#' @export
+#'
+#' @examples
+#' stns_iso_date("2026-12-12")
+#' stns_iso_date("2026-12-41")
+#' stns_iso_date("26-12-12")
+stns_iso_date <- function(x,mssgs=TRUE) {
+  myStatus=grepl("^\\d{4}-\\d{2}-\\d{2}$", x) & !is.na(as.Date(x, format = "%Y-%m-%d", optional = TRUE))
+  if(!myStatus & mssgs){
+    print("Date is not a proper ISO 8601 date")
+  }
+  myStatus=myStatus
 }
 
 ###--------------------

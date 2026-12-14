@@ -17,7 +17,9 @@
 #'
 #' @examples
 sql_dtcts_dwn_mo<-function(myparms,myfile=""){
-  # 1. Connect to the SQLite database
+ #----------------------------
+ # 1. Set up file path to load SQLite database for station
+ #----------------------------
   if(myfile==""){
     myfile=file.choose()
  # con <- dbConnect(SQLite(), file.choose() )
@@ -26,14 +28,21 @@ sql_dtcts_dwn_mo<-function(myparms,myfile=""){
     print("Database file not found!")
     return(0)
   }
+  #----------------------------
+  # 2. Connect to the SQLite database
+  #----------------------------
   con <- dbConnect(SQLite(),myfile)
-  # 2. Read the entire table into a data frame
+  #----------------------------
+  # 3. Read the entire table into a data frame
+  #----------------------------
   myBirds <- dbReadTable(con, "detections")
   dbDisconnect(con)
-  # 3. Process the data frame
+  #----------------------------
+  # 4. Process the data frame
+  #----------------------------
   myYr=myparms$myyr
   myMo=myparms$mymo
-  ##--- set start and end dates
+  ##--- set start and end dates accounting for different dates months end on.
   strtDate=paste(myYr,moStr(myMo),"01",sep="-")
   if(myMo<12){
     endDate=paste(myYr,moStr(myMo+1),"01",sep="-")

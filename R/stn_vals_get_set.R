@@ -8,7 +8,8 @@
 #      1b) STN_COORD_SET: Set LAT/LON Coordinates for a station
 # 2) dtFIRST: get first observation date for a station's detection data from the "stations.csv" database
 # 3) dtLAST:  get last observation date for a station's detection data from the "stations.csv" database
-#      3b) CREATE SET
+#      3a) STN_dtLAST: function to get latest detection date for a station in "stations.csv".
+#.     3b) STN_dtLAST_SET: function to set latest detection date for a station in "stations.csv".
 # 4) ID:  get ID number for station
 #     4a) STN_ID_P: parameterized function to retrieve a station's ID entry from 'stations.csv'
 #     4b) STN_ID: individual argument function to retrieve a station's ID entry in 'stations.csv'
@@ -213,6 +214,90 @@ stn_dtLast<-function(mykey,mysrc,stnsf="",mssgs=FALSE){
     cat('"',myInfo$dtLast,'" is the last detection date for the station "',mykey,'" with a data source of "',mysrc,'"\n',sep="")
   }
   dtLast=myInfo$dtLast
+}
+
+###--------------------
+###-- STN_dtLAST_SET: function to set latest detection date for a station in "stations.csv".
+##----------------
+
+#' Change the last date recorded for a station
+#'
+#' Changes the last date available for a listening station in the "stations.csv" stations' database and saves the results to disk. See [stns_db] for more information.
+#'
+#' @param mykey A `character` vector providing a short name for a specific physical bird listening station. Used as a KEY value for the '*stations.csv*' database file in conjunction with the '*mysrc*' value.
+#' @param mysrc A `character` vector providing a station type for data, i.e., "puc", "bw" or "pi". Used as a KEY value for the '*stations.csv*' database file in conjunction with the '*mykey*' value.
+#' @param mydtLast A `date` that is the latest date in the "stations.csv" file for the station.
+#' @param stnsf A `character` vector of the path to the stations' database. The default is "Aviary/brddat/stations.csv". See [stns_db()] for more information.
+#' @param mssgs  A `boolean` variable determining if function messages are printed to the console. The default value is `TRUE`.
+#' @param mychoice An `integer` used to set an *a priori* response to the function's YES/NO menu regarding whether the current station's GeoF value should be overwritten on disk.
+#'  A value of `0` will trigger the console menu. A value of `1` will give the response of YES to the menu dialogue and will save the updated Lat/Lon values to the listening stations' database file "stations.csv". Any other value will prevent the original "stations.csv" file from being overwritten.
+#'
+#' @returns Report of GeoF change as a dataframe
+#' @export
+#'
+#' @examples
+#' \dontshow{
+#' mystns=system.file("extdata/stations.csv", package = "brdstns")
+#'
+#' old_wd <- getwd()
+#' tmp_dir <- tempfile("example_")
+#' dir.create(tmp_dir)
+#' setwd(tmp_dir)
+#'  dir.create("Aviary/brddat",recursive=TRUE)
+#' file.copy(from = mystns, to = "Aviary/brddat/stations.csv", overwrite = TRUE)
+#' }
+#' stn_dtLast_set("Munn","pi",mydtLast="2026-12-14",mychoice=1)
+#' stn_dtLast_set("Munn","pi",mydtLast="2026-12-14",mychoice=2)
+#' stn_dtLast_set("Munn","pi",mydtLast="1926-12-14",mychoice=1)
+#' \dontshow{
+#' unlink("Aviary",recursive=TRUE)
+#' setwd(old_wd)
+#' unlink(tmp_dir, recursive = TRUE)
+#' }
+#'
+stn_dtLast_set<-function(mykey,mysrc,mydtLast,stnsf="",mssgs=TRUE,mychoice=0){
+  if(!stns_iso_date(mydtLast)) return(0)
+  #------------------------
+  #--- Get stations database
+  #------------------------
+  mystns=stns_db(stnsf)
+  #------------------------
+  #--- Get row with stations info
+  #------------------------
+  therow=stn_dfrow(mykey,mysrc,stnsf=stnsf )
+  if(therow==0){
+    return(0)
+  }
+  #------------------------
+  #--- Set new stLast
+  #------------------------
+  frstDt=orig=mystns[therow,]
+  orig <- orig[c("dtLast")]
+  frstDt<-frstDt[c("dtFirst")]
+ # mydtLast=format(date(mydtLast), format = "%Y-%m-%d")
+ if(as.Date(frstDt$dtFirst)<as.Date(mydtLast)){
+   mystns$dtLast[therow]=mydtLast
+    #print("YES")
+  } else {
+   cat('\n"The last date to be entered into the stations\' database \nis not greater than the first date recorded by the station."\n')
+    return(0)
+  }
+
+  new=mystns[therow,]
+  new <- new[c("dtLast")]
+  #------------------------
+  #--- Report changes
+  #------------------------
+  myrep=""
+  if(mssgs)myrep=stns_sv_rep(orig,new,mykey,mysrc,"geofence")
+  #------------------------
+  #--- Save results? (and make backup)
+  #------------------------
+  stns_sv(mystns,mychoice=mychoice,mssg="Updated last date not saved.",stnsf=stnsf)
+  #------------------------
+  #--- Return report
+  #------------------------
+  #  myrep=myrep
 }
 
 
