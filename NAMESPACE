@@ -3,6 +3,9 @@
 export(dat_fldrfnmp)
 export(dat_fldrp)
 export(dat_fnmp)
+export(dtcts_sql)
+export(dtcts_sql_mo)
+export(dtcts_sql_mo_p)
 export(fldrp)
 export(fnmp)
 export(grphql_dtcts_dwn)
@@ -10,7 +13,6 @@ export(grphql_dtcts_dwn_mo)
 export(grphql_dtcts_mod)
 export(grphql_qvars_set)
 export(slct_dts)
-export(sql_dtcts_dwn_mo)
 export(stn_coord)
 export(stn_coord_set)
 export(stn_dfentry)
@@ -53,6 +55,7 @@ importFrom(RSQLite,
   SQLite,
   dbConnect,
   dbDisconnect,
+  dbExistsTable,
   dbReadTable
 )
 importFrom(fs,dir_tree)

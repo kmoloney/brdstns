@@ -22,7 +22,7 @@ myparms=stns_p(mykey = "Munn", mysrc ="bw",myyr=2026,mymo=11)
 \seealso{
 \itemize{
 \item \code{\link[=stns_p]{stns_p()}} for information on list structure and how to set 'myparms'
-\item \code{\link[=sql_dtcts_dwn_mo]{sql_dtcts_dwn_mo()}} for downloading a month of data from native BirdNET-Pi databases
+\item \code{\link[=dtcts_sql_mo_p]{dtcts_sql_mo_p()}} for downloading a month of data from native BirdNET-Pi databases
 \item \code{\link[=grphql_dtcts_dwn_mo]{grphql_dtcts_dwn_mo()}} for downloading a month of data from \href{https://birdweather.com}{Birdweather.com} databases
 }
 }

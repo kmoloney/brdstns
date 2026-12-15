@@ -21,7 +21,7 @@ grphql_qvars_set_mo<-function(yr,mo,stns){
 
 
   first_d=paste(yr,moStr(mo),"01",sep="-")
-  last_d=paste(yr,moStr(mo+1),"01",sep="-")
+#  last_d=paste(yr,moStr(mo+1),"01",sep="-")
   if(mo==12){
     last_d= date(paste(yr,moStr(mo),"31",sep="-"))+1
   } else {

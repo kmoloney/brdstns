@@ -9,7 +9,7 @@
 #'
 #' @seealso
 #' - [stns_p()] for information on list structure and how to set 'myparms'
-#' - [sql_dtcts_dwn_mo()] for downloading a month of data from native BirdNET-Pi databases
+#' - [dtcts_sql_mo_p()] for downloading a month of data from native BirdNET-Pi databases
 #' - [grphql_dtcts_dwn_mo()] for downloading a month of data from [Birdweather.com](https://birdweather.com) databases
 #' @export
 #'
@@ -18,7 +18,7 @@
 #' myparms=stns_p(mykey = "Munn", mysrc ="bw",myyr=2026,mymo=11)
 stn_dtcts_mo<-function(myparms){
   if(myparms$mysrc=="pi"){
-    sql_dtcts_dwn_mo(myparms) ->myparms
+    dtcts_sql_mo_p(myparms) ->myparms
   }
   if(myparms$mysrc=="bw" || myparms$mysrc=="puc") {
     grphql_dtcts_dwn_mo(myparms) ->myparms

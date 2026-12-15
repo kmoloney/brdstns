@@ -19,79 +19,6 @@
 #'
 #' @examples
 grphql_dtcts_dwn<-function(vars=""){
-  ####-- queries
-  ###----
-  q_detects_first<-'query Detections($stationIds: [ID!], $startd: ISO8601Date, $endd: ISO8601Date
-) {
-   detections(
-     stationIds: $stationIds
-     period: { from: $startd, to: $endd, timezone: "UTC" }
-     classifications: "avian"
-   ) {
-     speciesCount
-     totalCount
-     nodes {
-      timestamp
-      species {
-         commonName
-         scientificName
-         }
-       coords {
-         lat
-         lon
-         }
-       station {
-         id
-         name
-         }
-       score
-       confidence
-       probability
-       mode
-     }
-     pageInfo {
-       endCursor
-       hasNextPage
-     }
-   }
- }
-'
-  q_detects_iter<-'query Detections($stationIds: [ID!], $startd: ISO8601Date, $endd: ISO8601Date,$cafter: String
-) {
-   detections(
-     stationIds: $stationIds
-     period: { from: $startd, to: $endd, timezone: "UTC" }
-     after: $cafter
-      classifications: "avian"
-   ) {
-     speciesCount
-     totalCount
-     nodes {
-      timestamp
-      species {
-         commonName
-         scientificName
-         }
-       coords {
-         lat
-         lon
-         }
-       station {
-         id
-         name
-         }
-       score
-       confidence
-       probability
-       mode
-     }
-     pageInfo {
-       endCursor
-       hasNextPage
-     }
-   }
- }
-'
   ###----
   ###---- Intiate connection
   ###----
@@ -101,14 +28,15 @@ grphql_dtcts_dwn<-function(vars=""){
   ###----
   ###--- Grab first page of data and setup to grab following pages
   ###----
-  myQ <- Query$new()$query('link', q_detects_first)
+#  myQ <- Query$new()$query('link', q_detects_first)
+  myQ <- Query$new()$query('link', dtcts_gql_q)
   result <- mycon$exec(myQ$link, variables =q_vars) |> #%>%
     fromJSON(flatten = F)
   result$data$detections$nodes  |> #%>%
     as_tibble() ->testT
   ###----Get ready for loop to read all pages for date range
   nwPage=result$data$detection$pageInfo$hasNextPage
-  myQ<- Query$new()$query('link', q_detects_iter)
+#  myQ<- Query$new()$query('link', q_detects_iter)
   pgnm=1
   ###----
   ###---- Loop through pages
