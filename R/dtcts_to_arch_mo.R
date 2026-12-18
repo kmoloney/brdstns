@@ -14,20 +14,20 @@
 #'
 #' @examples
 #'myparms=stns_p("Munn","bw",myyr=2026,mymo=03)
-stn_dtcts_to_arch_mo <-function(myparms){
+dtcts_to_arch_mo <-function(myparms){
   myBirds=myparms$brdfrm
     ##---------------------
     ##---save download as ".csv"
     ##---------------------
-  svpath=dat_fldrp(myparms,sbfldr="archives-csv",root=myparms$myroot)
-  svfilenm=dat_fldrfnmp(myparms,sbfldr = "archives-csv",extn=".csv")
+  svpath=dtcts_fldr(myparms,sbfldr="archives-csv",root=myparms$myroot)
+  svfilenm=dtcts_fldr_fnm(myparms,sbfldr = "archives-csv",extn=".csv")
   utils::write.csv(myBirds,svfilenm, row.names = FALSE)
   print(paste("Archive file saved to: ",svfilenm, sep=""))
   ##---------------------
   ##---save download as ".csv"
   ##---------------------
-  svpathRDS=dat_fldrp(myparms,sbfldr="archives",root=myparms$myroot)
-  svfilenmRDS=dat_fldrfnmp(myparms,sbfldr = "archives",extn=".rds")
+  svpathRDS=dtcts_fldr(myparms,sbfldr="archives",root=myparms$myroot)
+  svfilenmRDS=dtcts_fldr_fnm(myparms,sbfldr = "archives",extn=".rds")
   saveRDS(myBirds, svfilenmRDS)
   print(paste("Archive file saved to: ",svfilenmRDS, sep=""))
   return(myparms)

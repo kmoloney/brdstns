@@ -22,13 +22,13 @@ Imports:
  knitr,
  tools, 
  utils
-URL: https://github.com/kmoloney/brdstns
+URL: https://github.com/kmoloney/brdstns, https://kmoloney.github.io/brdstns/
 BugReports: https://github.com/kmoloney/brdstns/issues
 Suggests: 
     rmarkdown, 
     sf
-VignetteBuilder: knitr
 Config/roxygen2/version: 8.1.1
 Depends: 
-    R (>= 3.5)
+    R (>= 4.1.0)
 LazyData: true
+Config/Needs/website: rmarkdown

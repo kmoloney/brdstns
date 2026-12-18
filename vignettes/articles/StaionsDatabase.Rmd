@@ -1,0 +1,220 @@
+---
+title: "Stations Database"
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup, echo=FALSE, results='hide'}
+library(brdstns)
+
+# Create a unique temporary directory and set it as root.dir for all chunks
+vignette_dir <- tempfile("vignette_")
+dir.create(vignette_dir)
+knitr::opts_knit$set(root.dir = vignette_dir)
+# Automatically delete vignette_dir when the vignette build session finishes
+reg.finalizer(environment(), function(e) {
+  unlink(vignette_dir, recursive = TRUE)
+}, onexit = TRUE)
+print("")
+```
+
+<div style="font-size: 16px; text-indent: 30px;">
+The stations database file is used to register bird listening stations whose data will be made available for download and analysis. By default the information is stored in the comma delimited file "Aviary/brddat/stations.csv" under the working directory. This file can be modified by a suitable editor or by the functions provided in this package. The default file location can also be changed if desired, using the `'stnsf'` argument for individual functions or through the parameter list created by the function 'stns_p()'. (See the "Parameter list" article for more information.) 
+</div>
+
+### Stations database example
+<hr style="border: 3px solid #777; margin: 20px 0;"></hr>
+```{r , echo=FALSE}
+mystns=system.file("extdata/stations.csv", package = "brdstns")
+mystat<-stns_db(mystns)
+knitr::kable(mystat)
+```
+<hr style="border: 3px solid #777; margin: 20px 0;"></hr>
+
+### The database contains the following information:\n
+
+- **Stn_key**: a `character` vector providing a short name for a specific physical bird listening station, which is used as a KEY value for database searches.
+
+- **Station**: a `character` vector providing the full name of the station (spaces are indicated by underscores). This value is used to name a subfolder under the stations root containing data for the station, in combination with the `Src` value, i.e., `'stnsroot/Station-src'`.
+
+- **Src**: a short `character` vector of the data source type being used. There are three available sources of data for adding stations to the database file:
+
+  - *"puc"*: Data from a PUC device obtained by download using the GraphQL API functions in this package.
+
+  - *"pi"*:Data from a BirdNET-PI station obtained from its on-board SQLite database file by using the SQLite functions in this package.
+
+  - *"bw"*:Data from a BirdNET-PI station obtained by download using the GraphQL API code functions in this package.
+ 
+- **id**: An `integer` that is a unique id number for a specific physical bird listening station.
+
+<div style="background-color: #f2f2f2; padding: 12px 16px; border-radius: 4px; margin: 1em 0;">
+
+**Note**: <br>
+ \* *"puc"* and *"bw" station ids are set by the maintainers of Birdweather.com and obtained from the birdweather phone/tablet app, [map](https://app.birdweather.com) or [database](https://app.birdweather.com/data).<br>
+ \* *"pi"* station ids are set automatically by either [stns_add()] or [stns_add_p()] when adding a pi station to *'stations.csv'", the stations database file.
+
+</div>
+ 
+-**Lat**: a `number` providing the latitude for the station. 
+
+-**Lon**: a `number` providing the longitude for the station. 
+
+<div style="background-color: #f2f2f2; padding: 12px 16px; border-radius: 4px; margin: 1em 0;">
+
+**Note**: `Lat` and `Lon` coordinates for BirdNET-PI stations are initially obtained from settings in BirdNET-PI on the Raspberry-PI host device. Coordinates for PUC stations are reported by the onboard GPS. Coordinates in the "stations.csv" file can be changed to more appropriate values when needed using `stn_coord_set()`.
+
+</div>
+
+-**GeoF**: a `number` that defines a rectangular geofence around the (Lat,Lon) pair for a station. Any (Lat+-`Geof`,Lon+-`Geof`) is considered to be located at the (Lat,Lon) associated with the station. 
+
+-**Sublocs**: Boolean set to `TRUE` or `FALSE`. `FALSE` is the default.
+
+<div style="background-color: #f2f2f2; padding: 12px 16px; border-radius: 4px; margin: 1em 0;">
+
+**Note**: Only relevant for stations that report from multiple locations (primarily PUCs). If Subloc is TRUE then there should be an entry in a "locations.csv" file for each separate location to be analyzed with appropriate geofencing. Locations functionality will be implemented in a package not yet released.
+
+</div>
+
+-**TZone**: a `character` vector giving the time zone of the station. This is set automatically from the Lat/Lon coordinates when the station is added to the stations database file.
+
+-**dtFirst**: a `character` variable with the ISO 8610 date (YYYY-MM-DD) of the first reported observation.
+
+-**dtLast**: a `character` variable with the ISO 8610 date (YYYY-MM-DD) of the last reported observation at the time station was added to the database. It may be given a `NA` value if it is a "pi" station.
+
+-**State**: a `character` variable giving the state where the station is located.
+
+-**Country**: a `character` variable giving the country where the station is located.
+
+-**Continent**: a `character` variable giving the continent where the station is located (when available).
+
+-**Bw_name**: a `character` vector with the name for the station in the Birdweather database.
+
+<div style="background-color: #f2f2f2; padding: 12px 16px; border-radius: 4px; margin: 1em 0;">
+
+**Note**: `Bw_name`'s for PUC stations are simple names set by the station owner. If the owner doesn't specify a name it is simply the station ID number.
+ `Bw_name`s for BirdNET-PI stations are given by station owner and a prefix of "BirdNET-Pi - " is added as >a prefix by the Birdweather site for "bw" data.
+
+</div>
+
+### <strong>Creating a stations database from scratch</strong>
+
+- ### Step 1: set up a parameter list
+\> myparms<-stns_p(mykey="Cedar",mysrc="puc",myid=3471)<br>
+\> str(myparms)
+
+
+```{r,echo=FALSE }
+myparms<-stns_p(mykey="Cedar",mysrc="puc",myid=3471)
+str(myparms)
+```
+- ### Step 2: add the first station
+  - **A) Add the station**
+ 
+\> stns_add_p(myparms)<br>
+\> fs::dir_tree("Aviary")
+
+```{r,echo=FALSE }
+dir.create("Aviary")
+stns_add_p(myparms,myquery=FALSE)
+fs::dir_tree("Aviary")
+
+```
+<div style="background-color: #f2f2f2; padding: 12px 16px; border-radius: 4px; margin: 1em 0;">
+
+**Note**: In an interactive session you will prompted by the console to give permission to add a new directory.  
+
+</div>
+
+
+  - **B) Inspect the output**
+
+\> mystns<-stns_db()<br>
+\> knitr::kable(mystns)
+
+<hr style="border: 1px solid #ccc; margin: 20px 0;"></hr>
+
+```{r , echo=FALSE}
+mystns<-stns_db()
+knitr::kable(mystns)
+
+```
+
+- ### Step 3: add additional stations
+  - **A) Add the stations**<br>
+ 
+\>  myparms<-stns_p(mykey="Munn",mysrc="bw",myid=3327)<br>
+\> stns_add_p(myparms)<br
+\>  myparms<-stns_p(mykey="Munn",mysrc="pi")<br>
+\> stns_add_p(myparms,mystation="Munn_Woods")<br>
+
+<div style="background-color: #f2f2f2; padding: 12px 16px; border-radius: 4px; margin: 1em 0;">
+
+**Note**: When adding a "pi" station in an interactive session you will prompted by the console to open a SQLite database associated with the BirdNET-PI station. 
+
+</div>
+
+
+```{r , echo=FALSE}
+
+  myparms<-stns_p(mykey="Munn",mysrc="bw",myid=3327)
+  stns_add_p(myparms)
+  myparms<-stns_p(mykey="Munn",mysrc="pi")
+  mystns<-stns_db()
+  newRow=data.frame(
+    Stn_key="Munn",
+    Station="Munn_Woods",	
+    Src="pi",
+    id=1,
+    Lat=42.0253,	
+    Lon=-93.6747,
+    GeoF=0.1,	
+    Sublocs=FALSE,
+    TZone="America/Chicago",	
+    dtFirst="2024-02-28",	
+    dtLast=NA	,
+    State="Iowa",	
+    Country="United States",	
+    Continent="North America",	
+    Bw_name=NA)
+    mystns=rbind(mystns,newRow)
+    dir.create("Aviary/Munn_Woods/Munn_Woods-pi")
+    fs::dir_tree("Aviary")
+```
+
+  * **B) Inspect the output**<br>
+
+\> mystns<-stns_db()<br>
+\> knitr::kable(mystns)
+<hr style="border: 3px solid #777; margin: 20px 0;"></hr>
+
+```{r , echo=FALSE}
+knitr::kable(mystns)
+```
+<hr style="border: 3px solid #777; margin: 20px 0;"></hr>
+
+
+```{r cleanup, include=FALSE}
+# 1. Reset root.dir so knitr stops trying to use vignette_dir
+knitr::opts_knit$set(root.dir = NULL)
+
+# 2. Move out of vignette_dir before deleting it
+setwd(tempdir())
+
+# 3. Now safely delete the temporary vignette folder
+unlink(vignette_dir, recursive = TRUE)
+
+
+#unlink(vignette_dir, recursive = TRUE)
+```
+<br>
+
+- ### Step 4: Ready to download some data
+
+<br>
+<br>
+

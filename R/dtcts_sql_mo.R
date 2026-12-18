@@ -1,7 +1,6 @@
 ###--- Index for functions adding stations to stations database file
 # 1) DTCTS_SQL_MO_P: Extract month of detection data from a Birdnet-PI SQLite database using parameter list
 # 2) DTCTS_SQL_MO: Extract month of detection data from a Birdnet-PI SQLite database using individual arguments
-# 3) DTCTS_SQL: Get detection data from BirdNET-PI SQLite database
 ###---
 
 ###-----------------------
@@ -53,7 +52,7 @@ dtcts_sql_mo_p<-function(myparms,mydbfile=""){
 #' myBirds=dtcts_sql_mo(2024,2,dbFile)
 #' str(myBirds)
 dtcts_sql_mo<-function(myyr,mymo,mydbfile=""){
-  myBirds=dtcts_sql(mydbfile)
+  myBirds=dwn_sql(mydbfile)
   ##-------
   ##--- set start and end dates accounting for different dates months end on.
   ##-------
@@ -73,54 +72,5 @@ dtcts_sql_mo<-function(myyr,mymo,mydbfile=""){
     return(0)
   }
 theBirds=myBirds
-}
-
-###-----------------------
-###-- DTCTS_SQL: Get detection data from BirdNET-PI SQLite database
-###-----------------------
-
-#' Get detection data from BirdNET-PI SQLite database
-#'
-#' Loads detection database for a BirdNET-PI station
-#'
-#' @param mydbfile File name of BirdNET-PI database.  Default of "" results in an open file dialog
-#'
-#' @importFrom RSQLite dbConnect dbDisconnect SQLite dbReadTable dbExistsTable
-#'
-#' @returns Bird detection data from an SQLite database
-#' @export
-#'
-#' @examples
-#' dbFile=system.file("extdata/Munn-example.db", package = "brdstns")
-#' myDtcts=dtcts_sql(dbFile)
-#' str(myDtcts)
-dtcts_sql<-function(mydbfile=""){
-  #----------------------------
-  # 1. Set up file path to load SQLite database for station
-  #----------------------------
-  if(mydbfile==""){
-    mydbfile=file.choose()
-    # con <- dbConnect(SQLite(), file.choose() )
-  }
-  if(!file.exists(mydbfile)){
-    print("Database file not found!")
-    return(0)
-  }
-  #----------------------------
-  # 2. Connect to the SQLite database
-  #----------------------------
-  con <- dbConnect(SQLite(),mydbfile)
-  #----------------------------
-  # 3. Read the entire table into a data frame
-  #----------------------------
-  if(dbExistsTable(con, "detections")){
-    theDat <- dbReadTable(con, "detections")
-  } else {
-    cat('\nThe bird "detections" table was not found in the database.\n')
-    dbDisconnect(con)
-    return(0)
-  }
-  dbDisconnect(con)
-  myBirds=theDat
 }
 
