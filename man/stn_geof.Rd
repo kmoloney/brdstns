@@ -26,3 +26,9 @@ The geof value for the station
 \description{
 Gets the geof value for a specific station
 }
+\examples{
+mystns=system.file("extdata/stations.csv", package = "brdstns")
+stn_geof("Munn","pi",mystns,mssgs=TRUE)
+
+
+}

@@ -6,3 +6,4 @@ aviary
 inst/doc
 Aviary
 docs
+R/createSQLexample.R

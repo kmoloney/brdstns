@@ -2,37 +2,85 @@
 % Please edit documentation in R/dtcts_paths.R
 \name{dtcts_fldr_fnm}
 \alias{dtcts_fldr_fnm}
-\title{Set filename with path}
+\title{Filename with relative path}
 \usage{
-dtcts_fldr_fnm(myparms, sbfldr = "", root = "data", extn = ".csv", stnf = "")
+dtcts_fldr_fnm(myparms, sbfldr = "", extn = ".csv", setDir = FALSE)
 }
 \arguments{
-\item{myparms}{List of station parameters set with 'bw_parmlist()'}
+\item{myparms}{A \code{list} containing parameters for functions accessing data for physical bird listening stations.  See help for '\code{\link[=stns_p]{stns_p()}}' for information on the contents of the parameter list.
+Two key value parameters that are always required are listed below.  For some functions additional parameters are required and will be listed in the details section.
+\itemize{
+\item \strong{\code{mykey}}: A \code{character} vector providing a short name for a specific physical bird listening station. Used as a KEY value for the '\emph{stations.csv}' database file in conjunction with the '\emph{mysrc}' value.
+\item \strong{\code{mysrc}}: A short \code{character} vector of the data source type for a station. Used as a KEY value for the '\emph{stations.csv}' database file in conjunction with the '\emph{mykey}' value. \emph{Possible values are:}
+\itemize{
+\item \emph{"pi"}:  A BirdNET-PI station with a data source obtained directly from the on-board SQLite database file. This will require read access to the SQLite database file.
+\item \emph{"bw"}:  A BirdNET-PI station with a data source downloaded using the GraphQL API code functions in this package.
+\item \emph{"puc"}: A PUC station with a data source downloaded using the GraphQL API functions in this package.
+}
+}}
 
-\item{sbfldr}{Subfolder where data will be stored.  This is usually 'data/stnm/stnm-src/sbfldr'}
-
-\item{root}{Root folder for station data.  The default root is the folder 'data' in the working directory.}
+\item{sbfldr}{A `character vector for producing a subfolder or nested subfolders under the main station directory.  This is usually '\if{html}{\out{<dataroot>}}/stnm/stnm-src/sbfldr'}
 
 \item{extn}{File extension for the file containing the data (default of ".csv")}
 
-\item{stnf}{File name and relative path to the staions database with default being 'data/brddat/stations.csv'.
-The default is changed by entering a different file name path.}
+\item{setDir}{A \code{boolean} with default of \code{FALSE}.  When \code{TRUE},  directories in the path will be created recursively, if they don't already exist.}
 }
 \value{
 File name with its relative path
 }
 \description{
-Set filename with path
+Creates a path/filename string for loading and saving downloaded bird listening station data. The default location is the working directory.
+}
+\details{
+\itemize{
+\item \strong{Additional required parameters for} '\emph{myparms}' (see \code{\link[=stns_p]{stns_p()}})\strong{:}
+\itemize{
+\item \strong{myyr} - A \code{numeric} that selects a year of data to processs. Must be a whole number between 1999 and 2026.
+\item \strong{mymo} - A \code{numeric} that selects a month of data to process. Must be a whole number between 1 and 12.
+}
+}
 }
 \examples{
-myparms=stns_p("Cedar_Cottage","puc",myyr=2026,mymo=9)
+
+\dontshow{
+##--------------------------
+##-- setup temp directory
+##--------------------------
+old_wd <- getwd()
+tmp_dir <- tempfile("example_")
+dir.create(tmp_dir)
+setwd(tmp_dir)
+mystns=system.file("extdata/Aviary", package = "brdstns")
+fs::dir_copy(system.file("extdata/Aviary", package = "brdstns"), "Aviary", overwrite = TRUE)
+}
+##--------------------------
+##-- Construct filename and path
+##--------------------------
+myparms=stns_p("Cedar","puc",myyr=2026,mymo=9)
+dtcts_fldr_fnm(myparms,sbfldr="archives")
+
+##--------------------------
+##-- Construct file name and path
+##--   Stations database file
+##--   "stations.csv"
+##--   in non-default location.
+##--------------------------
 mystns=system.file("extdata/stations.csv", package = "brdstns")
-dtcts_fldr_fnm(myparms,sbfldr="archives",stnf=mystns)
+myparms=stns_p("Cedar","puc",myyr=2026,mymo=9)
+myparms$mystnsf=mystns
+dtcts_fldr_fnm(myparms,sbfldr="archives",extn=".rds")
+
+\dontshow{
+unlink("Aviary", recursive = TRUE)
+setwd(old_wd)
+unlink(tmp_dir, recursive = TRUE)
+}
+
 }
 \seealso{
 \itemize{
-\item \code{\link[=dtcts_fldr]{dtcts_fldr()}}
-\item \code{\link[=dtcts_fnm]{dtcts_fnm()}}
-\item \code{\link[=stns_p]{stns_p()}}
+\item \code{\link[=stn_fldr]{stn_fldr()}} - function called by this function that sets the relative path to the file.
+\item \code{\link[=dtcts_fnm]{dtcts_fnm()}} - function called by this function that sets the file name for detection data.
+\item \code{\link[=stns_p]{stns_p()}}  -  information on the structure of the \code{myparms} parameter list.
 }
 }

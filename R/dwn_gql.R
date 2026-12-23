@@ -23,11 +23,17 @@
 #' @returns dataframe of downlaoded data
 #'
 #' @seealso
-# #' - [dtcts_qvars()]
 #' - [stn_id()] - for more info on station ids
 #' @export
 #'
 #' @examples
+#' stnf=system.file("extdata/stations.csv", package = "brdstns")
+#' myparms=stns_p(mykey = "Munn", mysrc ="bw",myyr=2025,mymo=11,mystnsf=stnf)
+#'myIDs=c(stn_id_p(myparms,mssgs=FALSE))
+#'q_vars=dtcts_qvars_mo(myparms$myyr,myparms$mymo,myIDs)
+#' if (interactive()) {
+#'dwn_gql(myQ=.dtcts_q,myvars=q_vars)->myDtctsOut
+#' }
 dwn_gql<-function(myQ,myvars){
   ###----
   ###---- Intiate connection
@@ -63,7 +69,6 @@ dwn_gql<-function(myQ,myvars){
   }
   ###----End loop
  print(paste("Page:", pgnm))
-#  myData<- dtcts_dfset_gql(testT)
   cat(paste0('\n Downloaded ',nrow(testT),' detections. \n'))
   return(testT)
 }
@@ -88,7 +93,7 @@ dwn_gql<-function(myQ,myvars){
 #'
 #' @returns Data frame of raw download with corrected time stamp
 #'
-#' @examples
+#'@noRd
 gql_tm_crrct<-function(dtfrm)
 {
   #  dtfrm = testData

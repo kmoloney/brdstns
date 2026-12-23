@@ -137,7 +137,7 @@ stn_dwn_gql<-function(stnid){
 #' @importFrom tidygeocoder reverse_geocode
 #' @importFrom RSQLite SQLite
 #'
-#' @returns
+#' @returns Dataframe of one row containing station description based on the station's SQLite database information.
 #' @export
 #'
 #' @examples

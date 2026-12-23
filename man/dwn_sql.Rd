@@ -7,7 +7,7 @@
 dwn_sql(mydbfile = "")
 }
 \arguments{
-\item{mydbfile}{File name of BirdNET-PI database.  Default of "" results in an open file dialog}
+\item{mydbfile}{File name and path of a BirdNET-PI SQLite database.  The default value of an empty string \code{""} results in an '\code{open.file()}' dialogue.}
 }
 \value{
 Bird detection data from an SQLite database

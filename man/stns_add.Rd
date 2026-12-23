@@ -26,7 +26,7 @@ The number can be found either in the Birdweather.app on a phone or tablet or on
 \item For \strong{"pi"}: This should be set to 0 for a new station, the default; 'stns_add_p()' will provide the next available integer for pi stations starting with '1' for the first "pi" station added.
 }}
 
-\item{mystation}{A \code{character} vector providing a full name for the station if it differs from '\code{myparms$mykey}'}
+\item{mystation}{A \code{character} vector providing a full name for the station if it differs from '\code{myparms$mykey}'. The default is to set the full station name to '\code{myparms$mykey}'.}
 
 \item{mystnsf}{A \code{character} vector of the path to the stations' database. The default is "Aviary/brddat/stations.csv". See \code{\link[=stns_db]{stns_db()}} for more information.}
 
@@ -34,6 +34,9 @@ The number can be found either in the Birdweather.app on a phone or tablet or on
 
 \item{myquery}{A \code{boolean} with a default of '\code{TRUE}'. When the value is '\code{TRUE}' the function will prompt for permission to create a new '\emph{stations.csv}' file if one doesn't currently exist.
 A value of '\code{FALSE}' should only be used when creating examples in the source code.}
+}
+\value{
+One row dataframe containing station information.
 }
 \description{
 A station is added to stations' database using inidividual arguments. (see \code{\link[=stns_add_p]{stns_add_p()}})for the equivalent function using a parameter list).  Parameters must include the KEY values 'myparms$stnkey' and 'myparms$src'.
@@ -65,7 +68,7 @@ print(head(df[,1:11]), row.names = FALSE, right = FALSE)
 print("Secondary data:")
 print(head(df[,12:15]), row.names = FALSE, right = FALSE)
 \dontshow{
-unlink("Aviary")
+unlink("Aviary", recursive = TRUE)
 setwd(old_wd)
 unlink(tmp_dir, recursive = TRUE)
 }

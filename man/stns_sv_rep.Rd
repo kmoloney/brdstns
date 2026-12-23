@@ -23,3 +23,9 @@ Report
 \description{
 Report changes in data column values
 }
+\examples{
+orig <- data.frame(Lat =42.0253,Lon = -93.6747)
+new <- data.frame(Lat =43.9999,Lon = -93.8000)
+stns_sv_rep(orig,new,"Munn","pi","Coordinates")
+
+}

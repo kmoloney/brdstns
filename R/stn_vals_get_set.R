@@ -328,6 +328,10 @@ stn_dtLast_set<-function(mykey,mysrc,mydtLast,stnsf="",mssgs=TRUE,mychoice=0){
 #' @export
 #'
 #' @examples
+#' myfile <- system.file("extdata/stations.csv", package = "brdstns")
+#' myparms=stns_p("Munn","pi",mystnsf=myfile)
+#' stn_id_p(myparms)
+#'
 stn_id_p<-function(myparms,mssgs=TRUE){
   stn_id(myparms$mykey,myparms$mysrc,stnsf=myparms$mystnsf,mssgs=mssgs)
 }
@@ -389,6 +393,10 @@ stn_id<-function(mykey,mysrc,stnsf="",mssgs=TRUE){
 #' @export
 #'
 #' @examples
+#' mystns=system.file("extdata/stations.csv", package = "brdstns")
+#' stn_geof("Munn","pi",mystns,mssgs=TRUE)
+#'
+#'
 stn_geof<-function(mykey,mysrc,stnsf="",mssgs=FALSE){
   stn_dfentry(mykey,mysrc,stnsf,mssgs=FALSE)->myInfo
   if(is.numeric(myInfo))return(0)

@@ -4,7 +4,13 @@
 #' - The CSV file is saved in an "archives-csv" subfolder.
 #' - The RSD file is saved in an "archives" subfolder
 #'
-#' @param myparms List of parameters defining data to be saved as well as raw file of monthly data
+#' @inheritParams stns_add_p
+#'
+# #' @param myparms List of parameters defining data to be saved as well as raw file of monthly data
+#' @details
+#' - **Additional required parameters for '*myparms*'** (see [stns_p()])**:**
+#'    - **myyr** - An `integer` that selects a year of data to processs.
+#'    - **mymo** - An `integer` that selects a month of data to process.
 #'
 #' @returns Parameter list as pass through
 #'
@@ -19,14 +25,14 @@ dtcts_to_arch_mo <-function(myparms){
     ##---------------------
     ##---save download as ".csv"
     ##---------------------
-  svpath=dtcts_fldr(myparms,sbfldr="archives-csv",root=myparms$myroot)
+  svpath=stn_fldr(myparms,sbfldr="archives-csv")
   svfilenm=dtcts_fldr_fnm(myparms,sbfldr = "archives-csv",extn=".csv")
   utils::write.csv(myBirds,svfilenm, row.names = FALSE)
   print(paste("Archive file saved to: ",svfilenm, sep=""))
   ##---------------------
   ##---save download as ".csv"
   ##---------------------
-  svpathRDS=dtcts_fldr(myparms,sbfldr="archives",root=myparms$myroot)
+  svpathRDS=stn_fldr(myparms,sbfldr="archives")
   svfilenmRDS=dtcts_fldr_fnm(myparms,sbfldr = "archives",extn=".rds")
   saveRDS(myBirds, svfilenmRDS)
   print(paste("Archive file saved to: ",svfilenmRDS, sep=""))

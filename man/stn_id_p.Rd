@@ -17,6 +17,12 @@ Station ID
 \description{
 A station's ID is pulled from \emph{'stations.csv'}, the stations database file, using a parameter list as the argument.  Required parameters in the list for this function are the stations KEY value \emph{'mykey'} and its SOURCE \emph{'mysrc'}
 }
+\examples{
+myfile <- system.file("extdata/stations.csv", package = "brdstns")
+myparms=stns_p("Munn","pi",mystnsf=myfile)
+stn_id_p(myparms)
+
+}
 \seealso{
 \itemize{
 \item \code{\link[=stn_id]{stn_id()}} same function using explicit arguments instead of using parameter list argument

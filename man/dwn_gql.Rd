@@ -19,6 +19,15 @@ dataframe of downlaoded data
 \description{
 Detections are downloaded over a series of dates determined by the 'vars' passed as an argument
 }
+\examples{
+stnf=system.file("extdata/stations.csv", package = "brdstns")
+myparms=stns_p(mykey = "Munn", mysrc ="bw",myyr=2025,mymo=11,mystnsf=stnf)
+myIDs=c(stn_id_p(myparms,mssgs=FALSE))
+q_vars=dtcts_qvars_mo(myparms$myyr,myparms$mymo,myIDs)
+if (interactive()) {
+dwn_gql(myQ=.dtcts_q,myvars=q_vars)->myDtctsOut
+}
+}
 \seealso{
 \itemize{
 \item \code{\link[=stn_id]{stn_id()}} - for more info on station ids

@@ -7,18 +7,60 @@
 dtcts_gql_mo(myparms)
 }
 \arguments{
-\item{myparms}{List of parameter values to determine station, src and timeframe of data to download.
-Required parameters in list are "station name", "station source", "Year" and "Month". See 'bw_plst_set()' for more information.}
+\item{myparms}{A \code{list} containing parameters for functions accessing data for physical bird listening stations.  See help for '\code{\link[=stns_p]{stns_p()}}' for information on the contents of the parameter list.
+Two key value parameters that are always required are listed below.  For some functions additional parameters are required and will be listed in the details section.
+\itemize{
+\item \strong{\code{mykey}}: A \code{character} vector providing a short name for a specific physical bird listening station. Used as a KEY value for the '\emph{stations.csv}' database file in conjunction with the '\emph{mysrc}' value.
+\item \strong{\code{mysrc}}: A short \code{character} vector of the data source type for a station. Used as a KEY value for the '\emph{stations.csv}' database file in conjunction with the '\emph{mykey}' value. \emph{Possible values are:}
+\itemize{
+\item \emph{"pi"}:  A BirdNET-PI station with a data source obtained directly from the on-board SQLite database file. This will require read access to the SQLite database file.
+\item \emph{"bw"}:  A BirdNET-PI station with a data source downloaded using the GraphQL API code functions in this package.
+\item \emph{"puc"}: A PUC station with a data source downloaded using the GraphQL API functions in this package.
+}
+}}
 }
 \value{
 Dataframe with retreived monthly data
 }
 \description{
-Downloads data from Birdweather.com databases for BirdNET-Pi and PUC stations
+Downloads data for bird listening stations from Birdweather.com databases for BirdNET-Pi and PUC stations.
+}
+\details{
+\itemize{
+\item \strong{Additional required parameters for} '\emph{myparms}' (see \code{\link[=stns_p]{stns_p()}})\strong{:}
+\itemize{
+\item \strong{myyr} - An \code{numeric} that selects a year of data to processs. Must be a whole number between 1999 and 2026.
+\item \strong{mymo} - An \code{numeric} that selects a month of data to process. Must be a whole number between 1 and 12.
+}
+}\if{html}{\out{
+<div style="background-color: #f2f2f2; padding:30px 16px; border-radius: 4px; margin: 1em 0; ">
+* <span style="font-weight: bold;">Note:</span>
+ For this function <span style="font-style: italic;">'mysrc'</span> connot be = "pi".
+</div>
+}}
 }
 \examples{
+##------------------------------------
+##-- Example setting up parameters to obtain data
+##--    for a "bw" bird listening station.
+##------------------------------------
+mystns=system.file("extdata/stations.csv", package = "brdstns")
+myparms=stns_p(mykey = "Munn", mysrc ="bw",myyr=2026,mymo=11,mystnsf=mystns)
+str(myparms)
 
-myparms=stns_p(mykey = "Munn", mysrc ="bw",myyr=2026,mymo=11)
+\dontrun{
+##------------------------------------
+##-- Example Not Run
+##------------------------------------
+##-- The example code below can be copy/pasted into the console and run.
+##-- It will download data from birdweather.com using the
+##-- GrapQL API.  This takes some time as it is a full month of data.
+##------------------------------------
+stnf=system.file("extdata/stations.csv", package = "brdstns")
+myparms=stns_p(mykey = "Munn", mysrc ="bw",myyr=2025,mymo=12,mystnsf=stnf)
+dtcts_gql_mo(myparms)->myDtctsOut
+str(myDtctsOut$brdfrm[1,])
+}
 
 }
 \seealso{

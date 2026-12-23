@@ -30,7 +30,12 @@
 #' str(myparms$brdfrm)
 #'
 dtcts_sql_mo_p<-function(myparms,mydbfile=""){
-  myparms$brdfrm=dtcts_sql_mo(myparms$myyr,myparms$mymo,mydbfile)
+   if(myparms$mymo==0 || myparms$myyr==0){
+   cat('\nA value for `myparms$mymo` and `myparms$myyr` must be set in the parameter list.\n')
+   cat("\n")
+   return(0)
+ }
+  myparms$brdfrm=dtcts_sql_mo(myparms$myyr,myparms$mymo,mydbfile=mydbfile)
  myparms=myparms
 }
 ###-----------------------
@@ -52,7 +57,7 @@ dtcts_sql_mo_p<-function(myparms,mydbfile=""){
 #' myBirds=dtcts_sql_mo(2024,2,dbFile)
 #' str(myBirds)
 dtcts_sql_mo<-function(myyr,mymo,mydbfile=""){
-  myBirds=dwn_sql(mydbfile)
+  myBirds=dwn_sql(mydbfile=mydbfile)
   ##-------
   ##--- set start and end dates accounting for different dates months end on.
   ##-------
@@ -71,6 +76,7 @@ dtcts_sql_mo<-function(myyr,mymo,mydbfile=""){
     cat('\n No detections found for the time frame selected.\n')
     return(0)
   }
+  myBirds= myBirds[order(myBirds$Date[]), ]
 theBirds=myBirds
 }
 

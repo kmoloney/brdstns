@@ -13,6 +13,9 @@ A data string for the location to store bird station data
 \usage{
 stnsroot
 }
+\value{
+Package default which is 'Aviary'
+}
 \description{
 Default root directory for storing bird listening station data output
 }

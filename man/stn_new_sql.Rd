@@ -17,6 +17,9 @@ stn_new_sql(mykey, mysrc, mystation = "", stnsf = "", myfile = "")
 
 \item{myfile}{File path of database to load.}
 }
+\value{
+Dataframe of one row containing station description based on the station's SQLite database information.
+}
 \description{
 Get SQLite station info from db file
 }

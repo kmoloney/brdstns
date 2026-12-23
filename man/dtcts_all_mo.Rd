@@ -4,25 +4,69 @@
 \alias{dtcts_all_mo}
 \title{Download a month of listening station data}
 \usage{
-dtcts_all_mo(myparms)
+dtcts_all_mo(myparms, mydbfile = "")
 }
 \arguments{
-\item{myparms}{Parameter list for selecting station, data src, year and month for download}
+\item{myparms}{A \code{list} containing parameters for functions accessing data for physical bird listening stations.  See help for '\code{\link[=stns_p]{stns_p()}}' for information on the contents of the parameter list.
+Two key value parameters that are always required are listed below.  For some functions additional parameters are required and will be listed in the details section.
+\itemize{
+\item \strong{\code{mykey}}: A \code{character} vector providing a short name for a specific physical bird listening station. Used as a KEY value for the '\emph{stations.csv}' database file in conjunction with the '\emph{mysrc}' value.
+\item \strong{\code{mysrc}}: A short \code{character} vector of the data source type for a station. Used as a KEY value for the '\emph{stations.csv}' database file in conjunction with the '\emph{mykey}' value. \emph{Possible values are:}
+\itemize{
+\item \emph{"pi"}:  A BirdNET-PI station with a data source obtained directly from the on-board SQLite database file. This will require read access to the SQLite database file.
+\item \emph{"bw"}:  A BirdNET-PI station with a data source downloaded using the GraphQL API code functions in this package.
+\item \emph{"puc"}: A PUC station with a data source downloaded using the GraphQL API functions in this package.
+}
+}}
+
+\item{mydbfile}{File name and path of a BirdNET-PI SQLite database.  The default value of an empty string \code{""} results in an '\code{open.file()}' dialogue.}
 }
 \value{
-Parameter list with downloaded data attached
+Parameter list with downloaded data attached to '\emph{\code{myparms$brdfrm}}'
 }
 \description{
-Calls functions to query PUC or BirdNET-Pi database for one month of data
+Calls functions to query a PUC or BirdNET-Pi database for one month of data.
+BirdNET-PI can be sourced either directly from an SQLite database (\code{src} = \emph{"pi"}) or from birdweather.com (\code{src} = \emph{"bw"}).
+PUC data is obtained from birdweather.com (\code{src} = "puc").
+}
+\details{
+\itemize{
+\item \strong{Additional required parameters for} '\emph{myparms}' (see \code{\link[=stns_p]{stns_p()}})\strong{:}
+\itemize{
+\item \strong{myyr} - A \code{numeric} that selects a year of data to processs. Must be a whole number between 1999 and 2026.
+\item \strong{mymo} - A \code{numeric} that selects a month of data to process. Must be a whole number between 1 and 12.
+}
+}
 }
 \examples{
+##------------------------------------
+##-- Example retrieving data from an internal SQLite database
+##--    for a "pi" bird listening station.
+##------------------------------------
+stnf=system.file("extdata/stations.csv", package = "brdstns")
+myparms=stns_p(mykey = "Munn", mysrc ="pi",myyr=2025,mymo=12,mystnsf=stnf)
+mydbf=system.file("extdata/Munn_2025_sub.db", package = "brdstns")
+dtcts_all_mo(myparms,mydbfile=mydbf)->myDtctsOut
+str(myDtctsOut$brdfrm[1,])
 
-myparms=stns_p(mykey = "Munn", mysrc ="bw",myyr=2026,mymo=11)
+\dontrun{
+##------------------------------------
+##-- Example Not Run
+##------------------------------------
+##-- The example code below can be copy/pasted into the console and run.
+##-- It will download data from birdweather.com using the
+##-- GrapQL API.  This takes some time as it is a full month of data.
+##------------------------------------
+stnf=system.file("extdata/stations.csv", package = "brdstns")
+myparms=stns_p(mykey = "Munn", mysrc ="bw",myyr=2025,mymo=12,mystnsf=stnf)
+dtcts_all_mo(myparms)->myDtctsOut
+str(myDtctsOut$brdfrm[1,])}
+
 }
 \seealso{
 \itemize{
-\item \code{\link[=stns_p]{stns_p()}} for information on list structure and how to set 'myparms'
-\item \code{\link[=dtcts_sql_mo_p]{dtcts_sql_mo_p()}} for downloading a month of data from native BirdNET-Pi databases
-\item \code{\link[=dtcts_gql_mo]{dtcts_gql_mo()}} for downloading a month of data from \href{https://birdweather.com}{Birdweather.com} databases
+\item \code{\link[=stns_p]{stns_p()}} - A \code{function} creating a parameter list structure that is used as the argument for \emph{'myparms'}.
+\item \code{\link[=dtcts_sql_mo_p]{dtcts_sql_mo_p()}} -  A \code{function} for downloading a month of data from native BirdNET-Pi databases; called by this function when \code{myparms$mysrc}="pi".
+\item \code{\link[=dtcts_gql_mo]{dtcts_gql_mo()}} - A \code{function} for downloading a month of data from \href{https://birdweather.com}{Birdweather.com} databases; called by this function when \code{myparms$mysrc}="bw" or "puc".
 }
 }

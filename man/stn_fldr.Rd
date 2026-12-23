@@ -2,36 +2,119 @@
 % Please edit documentation in R/stn_paths.R
 \name{stn_fldr}
 \alias{stn_fldr}
-\title{Create folder path for data file storage}
+\title{Folder path for storing a bird listening station's data.}
 \usage{
-stn_fldr(myroot = "Aviary", stn = "", sfx = "", sbfldr = "")
+stn_fldr(myparms, sbfldr = "", setDir = FALSE)
 }
 \arguments{
-\item{myroot}{Starting directory for path  holding data for the project with the root being the working directory}
-
-\item{stn}{Bird detection station name}
-
-\item{sfx}{The suffix represents the source of the station data data:
+\item{myparms}{A \code{list} containing parameters for functions accessing data for physical bird listening stations.  See help for '\code{\link[=stns_p]{stns_p()}}' for information on the contents of the parameter list.
+Two key value parameters that are always required are listed below.  For some functions additional parameters are required and will be listed in the details section.
 \itemize{
-\item *"pi": * BirdNET-Pi data obtained directly from its SQLite database
-\item *"bw": *  BirdNET-Pi data obtained by download from Birdweather.com
-\item *"puc": *  PUC data obtained by download from Birdweather.com
+\item \strong{\code{mykey}}: A \code{character} vector providing a short name for a specific physical bird listening station. Used as a KEY value for the '\emph{stations.csv}' database file in conjunction with the '\emph{mysrc}' value.
+\item \strong{\code{mysrc}}: A short \code{character} vector of the data source type for a station. Used as a KEY value for the '\emph{stations.csv}' database file in conjunction with the '\emph{mykey}' value. \emph{Possible values are:}
+\itemize{
+\item \emph{"pi"}:  A BirdNET-PI station with a data source obtained directly from the on-board SQLite database file. This will require read access to the SQLite database file.
+\item \emph{"bw"}:  A BirdNET-PI station with a data source downloaded using the GraphQL API code functions in this package.
+\item \emph{"puc"}: A PUC station with a data source downloaded using the GraphQL API functions in this package.
+}
 }}
 
-\item{sbfldr}{Subfolder for holding data, e.g., "downloads", "archives", etc.}
+\item{sbfldr}{A `character vector for producing a subfolder or nested subfolders under the main station directory.  This is usually '\if{html}{\out{<dataroot>}}/stnm/stnm-src/sbfldr'}
+
+\item{setDir}{A \code{boolean} with default of \code{FALSE}.  When \code{TRUE},  directories in the path will be created recursively, if they don't already exist.}
 }
 \value{
-Path to a data folder
+Folder path for a station's data in the form \code{"<dataroot>/station/station-src/"}
 }
 \description{
-Produces a relative path name under the working directory based on root path ("myroot"), station name ("stn"),
-station type ("sfx"), and subfolder ("sbfldr"), i.e., "myroot/stn/stn-sfx/sbfldr"
+Creates a relative path for a folder to contain downloaded bird listening station data and subsequent data transformations, and output of analyses.
+The path is built off of the station name and data source.
+The default root of the path is  'Aviary', the \verb{<dataroot>}, under the current working directory. The default folder location can be changed through the parameter list built using \code{\link[=stns_p]{stns_p()}}.Subfolders can be added to the main folder path.
 }
 \examples{
-stn_fldr(myroot="myroot",stn="stn",sfx="sfx",sbfldr="sbfldr")
-stn_fldr(stn = "Munn",sbfldr = "archives", sfx = "bw")
-stn_fldr(stn = "Munn",sbfldr = "archives")
-stn_fldr(stn = "Munn")
-stn_fldr()
+\dontshow{
+##--------------------------
+##-- setup temp directory
+##--------------------------
+old_wd <- getwd()
+tmp_dir <- tempfile("example_")
+dir.create(tmp_dir)
+setwd(tmp_dir)
+mystns=system.file("extdata/Aviary", package = "brdstns")
+fs::dir_copy(system.file("extdata/Aviary", package = "brdstns"), "Aviary", overwrite = TRUE)
+}
+##--------------------------
+##-- Initial directory structure
+##--------------------------
+fs::dir_tree()
+##--------------------------
+##--Folder for station registered
+##-- in stations database at
+##-- standard location.
+##--  Create directory.
+##--------------------------
+myparm=stns_p("Cedar","puc")
+stn_fldr(myparm,setDir=TRUE)->thepath
+cat('The path: "',thepath,'"',sep="")
+fs::dir_tree()
+##--------------------------
+##-- Get path for new station, but
+##-- don't create the directory
+##--------------------------
+myparm=stns_p("Trailridge","bw")
+stn_fldr(myparm,sbfldr="archive")->thepath
+cat('The path: "',thepath,'"',sep="")
+fs::dir_tree()
+##--------------------------
+##-- Create the directory
+##--------------------------
+stn_fldr(myparm,setDir=TRUE)->thepath
+cat('The path: "',thepath,'"',sep="")
+fs::dir_tree()
+##--------------------------
+##-- New station with subfolder
+##-- with directory structure saved
+##--------------------------
+myparm=stns_p("Munn","bw")
+stn_fldr(myparm,sbfldr="detections",setDir=TRUE)->thepath
+cat('The path: "',thepath,'"',sep="")
+fs::dir_tree()
+##--------------------------
+##-- Stations database
+##-- in non-default location.
+##-- No directory created.
+##--------------------------
+mystns=system.file("extdata/stations.csv", package = "brdstns")
+myparm=stns_p("Munn","pi",mystnsf=mystns)
+stn_fldr(myparm)->thepath
+cat('The path: "',thepath,'"',sep="")
+fs::dir_tree()
+##--------------------------
+##-- Unregistered station.
+##-- No directory created.
+##--------------------------
+myparm=stns_p("Unknown","puc")
+stn_fldr(myparm)->thepath
+cat('The path: "',thepath,'"',sep="")
 
+\dontshow{
+unlink("Aviary", recursive = TRUE)
+setwd(old_wd)
+unlink(tmp_dir, recursive = TRUE)
+
+##--------------------------
+##-- remove temp directory
+##--------------------------
+
+}
+
+
+}
+\seealso{
+\itemize{
+\item \code{\link[=dtcts_fnm]{dtcts_fnm()}} - related function that provides a filename for a downloaded datafile.
+\item \code{\link[=dtcts_fldr_fnm]{dtcts_fldr_fnm()}} - a convenience function that sets a file name and path by linking together \code{\link[=stn_fldr]{stn_fldr()}} and \code{\link[=dtcts_fnm]{dtcts_fnm()}}.
+\item \code{\link[=stns_p]{stns_p()}} - for information on the function used to produce the parameter list argument.
+\item \code{\link[=stns_db]{stns_db()}} - for information on the stations.csv database which provides the station name for path building.
+}
 }

@@ -49,7 +49,6 @@ Constructs a list of parameters to pass to brdstns routines for managing the sta
 \details{
 \subsection{Parameters in list not set directly through function arguments}{
 \itemize{
-\item \emph{bbdat:} A \code{boolean} variable set to \code{FALSE} by default indicating any dataframe pointed to by brdfrm is raw download data
 \item \emph{ltype:} A \code{character} vector indicating the type of parameter list, in this case one used by the brdstns package and set to a value of \emph{"stns"}.  It is used purely for informational value.
 }
 }
@@ -67,7 +66,7 @@ myparms<-stns_p("Munn","pi",mystnsf=mystns,mssgs=TRUE)
 #-----------
 #-- Change various parameters from their defaults
 #-----------
-myparms<-stns_p("Munn","pi",myyr=2026,mymo=9,mystnsf=mystns,mssgs=TRUE)
+myparms<-stns_p("Munn","pi",myyr=2026,mymo="9",mystnsf=mystns,mssgs=TRUE)
 myparms<-stns_p("Munn","pi",myyr=2026,mymo=9,mystnsf=mystns,mssgs=TRUE)
 myparms<-stns_p("Munn","pi",myyr=2026,mymo=9,myroot="data",mssgs=TRUE)
 myparms<-stns_p("Munn","bw",myyr=2026,mymo=9,myroot="data",mssgs=TRUE)

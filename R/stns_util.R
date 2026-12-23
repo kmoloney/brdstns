@@ -69,7 +69,7 @@ moStr <- function(num_mo){
 
 #' Path to stations database file
 #'
-#' Sets and returns the path to the stations database file.  The default path is *'Aviary/brddat/staions.csv'*.
+#' Sets and returns the path to the stations database file.  The default path is *'Aviary/brddat/stations.csv'*.
 #'
 #' @param stnsf User chosen path to stations database file. The default file path is *"Aviary/brddat/staions.csv"*. See 'stns_p()' for more information
 #' @param root User chosen root for the stations database file.  It produces the path path *'**root**/brddat/staions.csv'*
@@ -165,8 +165,12 @@ stns_sv<-function(mystns,mychoice,mssg="Updated XX not saved",stnsf=""){
 #' @param mycolmn A `character` vector with the name of the data column(s) being changed.
 #'
 #' @returns Report
-#'
+#' @export
 #' @examples
+#' orig <- data.frame(Lat =42.0253,Lon = -93.6747)
+#' new <- data.frame(Lat =43.9999,Lon = -93.8000)
+#' stns_sv_rep(orig,new,"Munn","pi","Coordinates")
+#'
 stns_sv_rep<-function(orig,new,mykey,mysrc,mycolmn=""){
 
   myrep=rbind(orig,new)

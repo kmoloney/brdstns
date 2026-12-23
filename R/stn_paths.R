@@ -2,13 +2,128 @@
 ###########################################################
 ###--- Index for stations utility files
 ###########################################################
-# 1)STN_FLDR: Create a folder path
-# 2) STN_FNM: Create a filename with option to include path
+# 1) STN_FLDR: Construct a path name to archive a station's downloaded detections file
+# 2) STN_FLDR_BLD: Create a folder path
+# 3) STN_FNM_BLD: Create a filename with option to include path
 ###########################################################
 
+### FUNCTION IS GOOD
+###-----------------------
+###-- STN_FLDR: Construct a path name to archive a station's downloaded detections file
+###-----------------------
+
+#' Folder path for storing a bird listening station's data.
+#'
+#' Creates a relative path for a folder to contain downloaded bird listening station data and subsequent data transformations, and output of analyses.
+#' The path is built off of the station name and data source.
+#' The default root of the path is  'Aviary', the `<dataroot>`, under the current working directory. The default folder location can be changed through the parameter list built using [stns_p()].Subfolders can be added to the main folder path.
+#'
+#' @inheritParams dtcts_fnm
+#' @param sbfldr A `character vector for producing a subfolder or nested subfolders under the main station directory.  This is usually '<dataroot>/stnm/stnm-src/sbfldr'
+#' @param setDir A `boolean` with default of `FALSE`.  When `TRUE`,  directories in the path will be created recursively, if they don't already exist.
+#'
+#' @importFrom fs dir_copy dir_tree
+#'
+#' @returns Folder path for a station's data in the form `"<dataroot>/station/station-src/"`
+#' @export
+#'
+#' @seealso
+#' - [dtcts_fnm()] - related function that provides a filename for a downloaded datafile.
+#' - [dtcts_fldr_fnm()] - a convenience function that sets a file name and path by linking together [stn_fldr()] and [dtcts_fnm()].
+#' - [stns_p()] - for information on the function used to produce the parameter list argument.
+#' - [stns_db()] - for information on the stations.csv database which provides the station name for path building.
+#'
+#' @examples
+#' \dontshow{
+#' ##--------------------------
+#' ##-- setup temp directory
+#' ##--------------------------
+#' old_wd <- getwd()
+#' tmp_dir <- tempfile("example_")
+#' dir.create(tmp_dir)
+#' setwd(tmp_dir)
+#' mystns=system.file("extdata/Aviary", package = "brdstns")
+#' fs::dir_copy(system.file("extdata/Aviary", package = "brdstns"), "Aviary", overwrite = TRUE)
+#' }
+#' ##--------------------------
+#' ##-- Initial directory structure
+#' ##--------------------------
+#' fs::dir_tree()
+#' ##--------------------------
+#' ##--Folder for station registered
+#' ##-- in stations database at
+#' ##-- standard location.
+#' ##--  Create directory.
+#' ##--------------------------
+#' myparm=stns_p("Cedar","puc")
+#' stn_fldr(myparm,setDir=TRUE)->thepath
+#' cat('The path: "',thepath,'"',sep="")
+#' fs::dir_tree()
+#' ##--------------------------
+#' ##-- Get path for new station, but
+#' ##-- don't create the directory
+#' ##--------------------------
+#' myparm=stns_p("Trailridge","bw")
+#' stn_fldr(myparm,sbfldr="archive")->thepath
+#' cat('The path: "',thepath,'"',sep="")
+#' fs::dir_tree()
+#' ##--------------------------
+#' ##-- Create the directory
+#' ##--------------------------
+#' stn_fldr(myparm,setDir=TRUE)->thepath
+#' cat('The path: "',thepath,'"',sep="")
+#' fs::dir_tree()
+#' ##--------------------------
+#' ##-- New station with subfolder
+#' ##-- with directory structure saved
+#' ##--------------------------
+#' myparm=stns_p("Munn","bw")
+#' stn_fldr(myparm,sbfldr="detections",setDir=TRUE)->thepath
+#' cat('The path: "',thepath,'"',sep="")
+#' fs::dir_tree()
+#' ##--------------------------
+#' ##-- Stations database
+#' ##-- in non-default location.
+#' ##-- No directory created.
+#' ##--------------------------
+#' mystns=system.file("extdata/stations.csv", package = "brdstns")
+#' myparm=stns_p("Munn","pi",mystnsf=mystns)
+#' stn_fldr(myparm)->thepath
+#' cat('The path: "',thepath,'"',sep="")
+#' fs::dir_tree()
+#' ##--------------------------
+#' ##-- Unregistered station.
+#' ##-- No directory created.
+#' ##--------------------------
+#' myparm=stns_p("Unknown","puc")
+#' stn_fldr(myparm)->thepath
+#' cat('The path: "',thepath,'"',sep="")
+#'
+#' \dontshow{
+#' unlink("Aviary", recursive = TRUE)
+#' setwd(old_wd)
+#' unlink(tmp_dir, recursive = TRUE)
+#'
+#' ##--------------------------
+#' ##-- remove temp directory
+#' ##--------------------------
+#'
+#' }
+#'
+#'
+stn_fldr<-function(myparms,
+                   sbfldr="",setDir=FALSE){
+  thestn  = stn_station_p(myparms)
+  thepath = stn_fldr_bld(myroot = myparms$myroot,stn =thestn, sfx =myparms$mysrc, sbfldr =sbfldr)
+  if(!file.exists(thepath) & setDir){
+    dir.create(thepath,recursive = TRUE,showWarnings = FALSE)
+    print(paste("New data directory created: ",thepath,sep=""))
+  }
+  return(thepath)
+}
 
 ###-----------------------
-###-- STN_FLDR: Create a folder path
+###-- STN_FLDR_BLD: Create a folder path
 ###-----------------------
 #' Create folder path for data file storage
 #'
@@ -27,13 +142,13 @@
 #' @export
 #'
 #' @examples
-#' stn_fldr(myroot="myroot",stn="stn",sfx="sfx",sbfldr="sbfldr")
-#' stn_fldr(stn = "Munn",sbfldr = "archives", sfx = "bw")
-#' stn_fldr(stn = "Munn",sbfldr = "archives")
-#' stn_fldr(stn = "Munn")
-#' stn_fldr()
+#' stn_fldr_bld(myroot="myroot",stn="stn",sfx="sfx",sbfldr="sbfldr")
+#' stn_fldr_bld(stn = "Munn",sbfldr = "archives", sfx = "bw")
+#' stn_fldr_bld(stn = "Munn",sbfldr = "archives")
+#' stn_fldr_bld(stn = "Munn")
+#' stn_fldr_bld()
 #'
-stn_fldr <- function (myroot = "Aviary",stn = "", sfx = "", sbfldr = "")
+stn_fldr_bld <- function (myroot = "Aviary",stn = "", sfx = "", sbfldr = "")
 {
   fldr_path = myroot
   if(sfx != "") sfx = paste("-",sfx, sep = "")
@@ -58,7 +173,7 @@ stn_fldr <- function (myroot = "Aviary",stn = "", sfx = "", sbfldr = "")
 }
 
 ###-----------------------
-###-- STN_FNM: Create a filename with option to include path
+###-- STN_FNM_BLD: Create a filename with option to include path
 ###-----------------------
 
 
@@ -79,11 +194,11 @@ stn_fldr <- function (myroot = "Aviary",stn = "", sfx = "", sbfldr = "")
 #' @export
 #'
 #' @examples
-#' stn_fnm(pth="pth",stn="stn", sfx = "sfx",hdr = "hdr",extn=".ext")
-#' stn_fnm("data/Munn/Munn-pi/archives","Munn", sfx = "pi",hdr = "2024-05-12-detections")
-#' stn_fnm(stn = "Munn", sfx = "pi",hdr = "2024-05-12-detections")
+#' stn_fnm_bld(pth="pth",stn="stn", sfx = "sfx",hdr = "hdr",extn=".ext")
+#' stn_fnm_bld("data/Munn/Munn-pi/archives","Munn", sfx = "pi",hdr = "2024-05-12-detections")
+#' stn_fnm_bld(stn = "Munn", sfx = "pi",hdr = "2024-05-12-detections")
 #'
-stn_fnm <- function ( pth = "", hdr = "",stn ="", sfx = "", extn = ".csv")
+stn_fnm_bld <- function ( pth = "", hdr = "",stn ="", sfx = "", extn = ".csv")
 {
   if(sfx != "")sfx = paste("-",sfx,sep="")
   if(hdr != "")hdr = paste(hdr,"-",sep="")

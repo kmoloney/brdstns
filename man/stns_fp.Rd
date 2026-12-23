@@ -15,7 +15,7 @@ stns_fp(stnsf = "", root = "")
 Path to stations database file.
 }
 \description{
-Sets and returns the path to the stations database file.  The default path is \emph{'Aviary/brddat/staions.csv'}.
+Sets and returns the path to the stations database file.  The default path is \emph{'Aviary/brddat/stations.csv'}.
 }
 \examples{
 stns_fp()

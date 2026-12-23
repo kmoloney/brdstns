@@ -1,5 +1,19 @@
 ## Cleared second pass should be close to ready
 
+###########################################################
+###--- Index for stations parameter list functions
+###########################################################
+# 1) STNST_P: Create a list of arguments for database management and downloads
+# 2) P_MO_CHK: parameter `plist$mymo` is set appropriately
+# 3) DTCTS_FNM: Construct the name for an archive of a station's downloaded detections file
+###########################################################
+
+
+###-----------------------
+###-- STNST_P: Create a list of arguments for database management and downloads
+###-----------------------
+
+
 #' Create a list of arguments for database management and downloads
 #'
 #' Constructs a list of parameters to pass to brdstns routines for managing the stations' database file and downloading data.
@@ -23,7 +37,6 @@
 #' @details
 #'
 #' #### Parameters in list not set directly through function arguments
-#' - *bbdat:* A `boolean` variable set to `FALSE` by default indicating any dataframe pointed to by brdfrm is raw download data
 #' - *ltype:* A `character` vector indicating the type of parameter list, in this case one used by the brdstns package and set to a value of *"stns"*.  It is used purely for informational value.
 #'
 #' @seealso
@@ -53,7 +66,7 @@
 #' #-----------
 #' #-- Change various parameters from their defaults
 #' #-----------
-#' myparms<-stns_p("Munn","pi",myyr=2026,mymo=9,mystnsf=mystns,mssgs=TRUE)
+#' myparms<-stns_p("Munn","pi",myyr=2026,mymo="9",mystnsf=mystns,mssgs=TRUE)
 #' myparms<-stns_p("Munn","pi",myyr=2026,mymo=9,mystnsf=mystns,mssgs=TRUE)
 #' myparms<-stns_p("Munn","pi",myyr=2026,mymo=9,myroot="data",mssgs=TRUE)
 #' myparms<-stns_p("Munn","bw",myyr=2026,mymo=9,myroot="data",mssgs=TRUE)
@@ -78,6 +91,19 @@ stns_p<-function(
   }
   if(mystnsf==""){
     mystnsf=stns_fp(stnsf=mystnsf,myroot)
+
+  }
+  if(myyr!=0){
+
+    if(!p_yr_chk(myyr)){
+
+      return(0)
+      }
+  }
+  if(mymo!=0){
+    if(!p_mo_chk(mymo)){
+      return(0)
+    }
   }
   mydat=list(mykey = mykey,
              mysrc =mysrc,
@@ -87,8 +113,95 @@ stns_p<-function(
              brdfrm=brdfrm,
              myroot=myroot,
              mystnsf=mystnsf,
-             bbdat=FALSE,
              ltype="stns")
   if(mssgs)utils::str(mydat)
   mydat=mydat
 }
+
+
+
+
+###-----------------------
+###- P_MO_CHK: parameter `plist$mymo` is set appropriately
+###-----------------------
+#' Check to determine if a value for month in a `stn_p` list is acceptable.
+#'
+#' Parameter values for `plist$mymo` must be a whole number: \{1,...,12\}.
+#'
+#' @inheritParams stns_p
+#'
+#' @returns A `boolean` indicating whether the `plist$mymo` parameter value contains a valid month.
+#' @export
+#'
+#' @examples
+#' ##-----------------------
+#' ##-- Set an acceptable value
+#' ##-----------------------
+#' p_mo_chk(9)->myresult
+#'
+#'
+#' ##-----------------------
+#' ##-- Set an unacceptable value
+#' ##-----------------------
+#' p_mo_chk("1")
+p_mo_chk<-function(mymo){
+ # mymo=plist$mymo
+  if(is.character(mymo)) {
+    status=FALSE
+    cat('\nAn acceptable numeric value for \'plist$mymo\' is required to be in the parameter list passed to the function.\n')
+
+  } else {
+  if(mymo<1 || mymo>12 || (!mymo %% 1 == 0)){
+    cat('\nAn acceptable value for \'plist$mymo\' is required to be in the parameter list passed to the function.\n')
+    status=FALSE
+  } else {
+    status=TRUE
+  }
+  }
+  invisible(status)
+}
+
+
+
+###-----------------------
+###- P_YR_CHK: parameter `plist$myyr` is set appropriately
+###-----------------------
+#' Check to determine if the parameter value for year in a `stn_p` parmeter list is acceptable.
+#'
+#' Parameter values for `plist$myyr` must a whole number: \{1999,...,<*current year*>\}. A `character` vector representing a year is not acceptable.
+#'
+#' @importFrom lubridate year
+#'
+#' @inheritParams stns_p
+#'
+#' @returns A `boolean` indicating whether the `plist$myyr` parameter value contains a valid month.
+#' @export
+#'
+#' @examples
+#' ##-----------------------
+#' ##-- Set an acceptable value
+#' ##-----------------------
+#' p_yr_chk(2026)->myresult
+#'
+#' ##-----------------------
+#' ##-- Set an unacceptable value
+#' ##-----------------------
+#' p_yr_chk("1998")
+p_yr_chk<-function(myyr){
+#  myyr=plist$myyr
+  status=TRUE
+  if(is.character(myyr)) {
+    status=FALSE
+    cat('\nAn acceptable numeric value for \'plist$myyr\' is required to be in the parameter list passed to the function.\n')
+
+    } else {
+      if(myyr<1999 || myyr>year(Sys.Date()) || (!myyr %% 1 == 0)){
+       cat('\nAn acceptable numeric value for \'plist$myyr\' is required to be in the parameter list passed to the function.\n')
+       status=FALSE
+     } else {
+       status=TRUE
+      }
+    }
+  invisible(status)
+}
+

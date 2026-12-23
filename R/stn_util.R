@@ -41,7 +41,6 @@
 #'
 #' @returns variables for station query
 #' @noRd
-#' @examples
 stn_gql_argset<-function(stnid){
   vars=list(id=stnid)
 }
@@ -108,8 +107,8 @@ stn_gql_dfset<-function(mydwn){
 
 
 #' Query for obtaining station data from birdweather.com
+#' @returns query for obtaining station data
 #' @noRd
-#' @returns
 #'
 stn_gql_q<-function(){
   myq='query station($id: ID!) {
@@ -207,12 +206,6 @@ stn_dirset<-function(mystns,root=""){
 ###-- ID_NEWPI*: Sets ID for new station to the current "pi" station max ID +1
 ###------------------------------------
 
-#' Get ID number for pi
-#'
-#' @returns old pi max id plus one
-#'
-#' @noRd
-#'
 #' Get ID number for pi
 #'
 #' @returns old pi max id plus one

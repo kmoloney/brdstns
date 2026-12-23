@@ -21,7 +21,7 @@
 #' - For **"puc"** and **"bw"**: When adding a new station a value for this parameter must be entered that is associated with the ID number given to the station by the administrators at Birdweather.com.
 #'   The number can be found either in the Birdweather.app on a phone or tablet or online at  [Birdweather.com](https://app.birdweather.com).
 #' - For **"pi"**: This should be set to 0 for a new station, the default; 'stns_add_p()' will provide the next available integer for pi stations starting with '1' for the first "pi" station added.
-#' @param mystation A `character` vector providing a full name for the station if it differs from '`myparms$mykey`'
+#' @param mystation A `character` vector providing a full name for the station if it differs from '`myparms$mykey`'. The default is to set the full station name to '`myparms$mykey`'.
 #' @param mystnsf A `character` vector of the path to the stations' database. The default is "Aviary/brddat/stations.csv". See [stns_db()] for more information.
 #' @param root Root directory for saving data, default is 'Aviary' and should be kept in most cases.
 #' @param myquery A `boolean` with a default of '`TRUE`'. When the value is '`TRUE`' the function will prompt for permission to create a new '*stations.csv*' file if one doesn't currently exist.
@@ -29,7 +29,7 @@
 #
 #'
 #'
-#' @returns
+#' @returns One row dataframe containing station information.
 #' @export
 #'
 #' @seealso
@@ -62,7 +62,7 @@
 #' print("Secondary data:")
 #' print(head(df[,12:15]), row.names = FALSE, right = FALSE)
 #' \dontshow{
-#' unlink("Aviary")
+#' unlink("Aviary", recursive = TRUE)
 #' setwd(old_wd)
 #' unlink(tmp_dir, recursive = TRUE)
 #' }
@@ -152,24 +152,25 @@ savestation=newstation
 #' A station is added to stations' database using a parameter list as the main argument (see [stns_p()] for more information).  Parameters must include the KEY values 'myparms$stnkey' and 'myparms$src'.
 #'
 #'
-#' @param myparms Parameter list containing information to interact with data from a specific physical bird listening station.  See help for '[stns_p()]' for information on the contents of the parameter list.
-#'
-#' **Required parameters:**
-#' - `mykey`: A `character` vector providing a short name for a specific physical bird listening station. Used as a KEY value for the '*stations.csv*' database file in conjunction with the '*mysrc*' value.
-#' - `mysrc`: A short `character` vector of the data source type for a station. Used as a KEY value for the '*stations.csv*' database file in conjunction with the '*mykey*' value. *Possible values are:*
-#'   - **"pi"**:  A BirdNET-PI station with a data source obtained directly from the on-board SQLite database file. This will require read access to the SQLite database file.
-#'   - **"bw"**:  A BirdNET-PI station with a data source downloaded using the GraphQL API code functions in this package.
-#'   - **"puc"**: A PUC station with a data source downloaded using the GraphQL API functions in this package.
-#' - `myid`: An `integer` that is a unique id number for a specific physical bird listening station.
+#' @param myparms A `list` containing parameters for functions accessing data for physical bird listening stations.  See help for '[stns_p()]' for information on the contents of the parameter list.
+#' Two key value parameters that are always required are listed below.  For some functions additional parameters are required and will be listed in the details section.
+#' - **`mykey`**: A `character` vector providing a short name for a specific physical bird listening station. Used as a KEY value for the '*stations.csv*' database file in conjunction with the '*mysrc*' value.
+#' - **`mysrc`**: A short `character` vector of the data source type for a station. Used as a KEY value for the '*stations.csv*' database file in conjunction with the '*mykey*' value. *Possible values are:*
+#'   - *"pi"*:  A BirdNET-PI station with a data source obtained directly from the on-board SQLite database file. This will require read access to the SQLite database file.
+#'   - *"bw"*:  A BirdNET-PI station with a data source downloaded using the GraphQL API code functions in this package.
+#'   - *"puc"*: A PUC station with a data source downloaded using the GraphQL API functions in this package.
+#' @details
+#' **Additional required parameters for '`myparms`'**
+#' - **`myid`**: An `integer` that is a unique id number for a specific physical bird listening station.
 #'   - For **"puc"** and **"bw"**: When adding a new station a value for this parameter must be entered that is associated with the ID number given to the station by the administrators at Birdweather.com.
 #'   The number can be found either in the Birdweather.app on a phone or tablet or online at  [Birdweather.com](https://app.birdweather.com).
 #'   - For **"pi"**: This should be set to 0 for a new station, the default; 'stns_add_p()' will provide the next available integer for pi stations starting with '1' for the first "pi" station added.
 #'
-#'  **Optional parameters:**
+#'  **Optional parameters for '`myparms`'**
 #' - `myroot`:  `character` vector providing the root location for data storage. The default is `Aviary`.
-#' -  `mystnsf`: The default value is *'myroot'"/brddat/stations.csv"*. This can be changed if a different location for storing the 'stations.csv' file is being used.
+#' - `mystnsf`: The default value is *`"<myroot>/brddat/stations.csv"`*. This can be changed if a different location for storing the 'stations.csv' file is being used.
 #'
-#' @param mystation A `character` vector providing a full name for the station if it differs from '`myparms$mykey`'
+#' @param mystation A `character` vector providing a full name for the station if it differs from '`myparms$mykey`'. The default is to set the full station name to '`myparms$mykey`'.
 #' @param myquery A `boolean` with a default of '`TRUE`'. When the value is '`TRUE`' the function will prompt for permission to create a new '*stations.csv*' file if one doesn't currently exist.
 #' A value of '`FALSE`' should only be used when creating examples in the source code.
 #'
@@ -213,7 +214,7 @@ savestation=newstation
 #' print(head(df[,12:15]), row.names = FALSE, right = FALSE)
 #'
 #' \dontshow{
-#' unlink("Aviary")
+#' unlink("Aviary", recursive = TRUE)
 #' setwd(old_wd)
 #' unlink(tmp_dir, recursive = TRUE)
 #' }

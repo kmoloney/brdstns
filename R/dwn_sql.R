@@ -7,7 +7,7 @@
 #'
 #' Loads detection database for a BirdNET-PI station
 #'
-#' @param mydbfile File name of BirdNET-PI database.  Default of "" results in an open file dialog
+#' @param mydbfile File name and path of a BirdNET-PI SQLite database.  The default value of an empty string `""` results in an '`open.file()`' dialogue.
 #'
 #' @importFrom RSQLite dbConnect dbDisconnect SQLite dbReadTable dbExistsTable
 #'
