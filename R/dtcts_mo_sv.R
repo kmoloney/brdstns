@@ -8,6 +8,8 @@
 #'
 #' @examples
 #' x =3
+#' y=12
+#'
 dtcts_mo_sv<-function(myparms,mydbfile=""){
   dtcts_mo(myparms,mydbfile="") ->myparms
   dtcts_arch(myparms)

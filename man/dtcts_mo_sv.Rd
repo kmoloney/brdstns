@@ -29,4 +29,6 @@ Save one month of data
 }
 \examples{
 x =3
+y=12
+
 }
