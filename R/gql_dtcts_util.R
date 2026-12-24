@@ -1,13 +1,13 @@
 ## GOOD TO GO
 
 ###--- Index for functions downloading detections using GraphQL
-# 1) DTCTS_DFSET_GQL: Sets dataframe column names for GraphQL downloads
+# 1) DTCTS_GQL_DFSET: Sets dataframe column names for GraphQL downloads
 # 2) DTCTS_Q: GraphQL query structure for downloading detection data
 # 3) DTCTS_QVARS: Sets variables for GraphQL query downloading detection data
 ###---
 
 ###-----------------------
-###-- DTCTS_Q: GraphQL query structure for downloading detection data
+###-- DTCTS_GQL_DFSET: Sets dataframe column names for GraphQL downloads
 ###-----------------------
 
 ###----
@@ -18,7 +18,7 @@
 #' @returns Corrected dataframe
 #  @export
 #' @noRd
-.dtcts_dfset_gql<-function(testT){
+.dtcts_gql_dfset<-function(testT){
   myBirds <- data.frame(
     Timestamp=testT$timestamp,
     Common.Name=testT$species$commonName,

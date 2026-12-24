@@ -32,9 +32,9 @@
 #'myIDs=c(stn_id_p(myparms,mssgs=FALSE))
 #'q_vars=dtcts_qvars_mo(myparms$myyr,myparms$mymo,myIDs)
 #' if (interactive()) {
-#'dwn_gql(myQ=.dtcts_q,myvars=q_vars)->myDtctsOut
+#'gql_dwn(myQ=.dtcts_q,myvars=q_vars)->myDtctsOut
 #' }
-dwn_gql<-function(myQ,myvars){
+gql_dwn<-function(myQ,myvars){
   ###----
   ###---- Intiate connection
   ###----

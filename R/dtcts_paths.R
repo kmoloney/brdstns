@@ -109,21 +109,21 @@ dtcts_fldr_fnm<-function(myparms,
 #' - [stns_db()] -  information on the stations database structure
 #'
 #' @examples
-#' \dontshow{
-#' ##--------------------------
-#' ##-- setup temp directory
-#' ##--------------------------
-#' old_wd <- getwd()
-#' tmp_dir <- tempfile("example_")
-#' dir.create(tmp_dir)
-#' setwd(tmp_dir)
-#' mystns=system.file("extdata/Aviary", package = "brdstns")
-#' fs::dir_copy(system.file("extdata/Aviary", package = "brdstns"), "Aviary", overwrite = TRUE)
-#' }
+
 #' ##--------------------------
 #' ##-- Filename
 #' ##--------------------------
 #' myparms=stns_p("Cedar","puc",myyr=2026,mymo=9)
+#' dtcts_fnm(myparms)
+#' ##--------------------------
+#' #---- No Month in parameter list
+#' ##--------------------------
+#' myparms=stns_p("Cedar","puc",myyr=2026)
+#' dtcts_fnm(myparms)
+#' ##--------------------------
+#' #---- No Year in parameter list
+#' ##--------------------------
+#' myparms=stns_p("Cedar","puc")
 #' dtcts_fnm(myparms)
 #' ##--------------------------
 #' ##-- Filename with stations.csv file in non-default location
@@ -133,25 +133,21 @@ dtcts_fldr_fnm<-function(myparms,
 #' dtcts_fnm(myparms,extn=".rds")
 #' dtcts_fnm(myparms,mypath="data/subfldr",extn=".rds")
 #'
-#' \dontshow{
-#' unlink("Aviary", recursive = TRUE)
-#' setwd(old_wd)
-#' unlink(tmp_dir, recursive = TRUE)
-#'
-#' ##--------------------------
-#' ##-- remove temp directory
-#' ##--------------------------
-#'
-#' }
-#'
-#'
+
 dtcts_fnm<-function(myparms,mypath="",myinsert="detections",extn=".csv"){
-  if(myparms$mymo==0 || myparms$myyr==0){
-    cat('\nA value for `myparms$myyr` and `myparms$mymo` must be set in the parameter list.\n')
-    cat("\n")
-    return(0)
+   if(myparms$mymo==0){
+    if(myparms$myyr!=0) {
+      thehdr=paste (myparms$myyr,myinsert,sep = "-")
+        } else {
+      thehdr=paste ("0000",myinsert,sep = "-")
+      }
   }
-  thehdr=paste (myparms$myyr,moStr(myparms$mymo),myinsert,sep = "-")
+  if(myparms$mymo!=0) {
+    if(myparms$myyr==0)  { thehdr=paste ("0000",myinsert,sep = "-")
+    } else {
+    thehdr=paste (myparms$myyr,moStr(myparms$mymo),myinsert,sep = "-")
+    }
+  }
   thestn=stn_station_p(myparms)
   mysfx=myparms$mysrc
   fname=stn_fnm_bld(pth=mypath,hdr=thehdr,stn=thestn,sfx=mysfx,extn=extn)

@@ -1,12 +1,12 @@
 ### GOOD TO GO
 ########################################
 ###--- Index for functions downloading detections using GraphQL
-# 1) DTCTS_GQL_MO: Download one month of detection data from online GraphQL databases
+# 1) GQL_DTCTS_MO: Download one month of detection data from online GraphQL databases
 # 2) DTCTS_QVARS_MO: Sets variables for GraphQL query downloading a month of detection data
 ########################################
 
 ###-----------------------
-###-- DTCTS_GQL_MO: Download one month of detection data from online GraphQL databases
+###-- GQL_DTCTS_MO: Download one month of detection data from online GraphQL databases
 ###---------------
 
 
@@ -54,13 +54,13 @@
 #
 #' stnf=system.file("extdata/stations.csv", package = "brdstns")
 #' myparms=stns_p(mykey = "Munn", mysrc ="bw",myyr=2025,mymo=12,mystnsf=stnf)
-#' dtcts_gql_mo(myparms)->myDtctsOut
+#' gql_dtcts_mo(myparms)->myDtctsOut
 #' str(myDtctsOut$brdfrm[1,])
 #' }
 #'
 
 
-dtcts_gql_mo<-function(myparms){
+gql_dtcts_mo<-function(myparms){
   ##------------------
   ##--- check parameter list for month and year
   ##------------------
@@ -78,8 +78,8 @@ dtcts_gql_mo<-function(myparms){
   ##--- download data and put into dataframe format for download data
   ##------------------
   print("Downloading data from Birdweather...")
-  dwn_gql(myQ=.dtcts_q,myvars=q_vars) -> myBirds
-  myBirds<- .dtcts_dfset_gql(myBirds)
+  gql_dwn(myQ=.dtcts_q,myvars=q_vars) -> myBirds
+  myBirds<- .dtcts_gql_dfset(myBirds)
   ##------------------
   ##--- correct timestamps
   ##------------------

@@ -1,10 +1,13 @@
-###--- Index for functions adding stations to stations database file
-# 1) DTCTS_SQL_MO_P: Extract month of detection data from a Birdnet-PI SQLite database using parameter list
-# 2) DTCTS_SQL_MO: Extract month of detection data from a Birdnet-PI SQLite database using individual arguments
-###---
+### GOOD TO GO
+###########################################################
+###--- Index for functions downloading a month of SQLite data
+###########################################################
+# 1) SQL_DTCTS_MO_P: Extract month of detection data from a Birdnet-PI SQLite database using parameter list
+# 2) SQL_DTCTS_MO: Extract month of detection data from a Birdnet-PI SQLite database using individual arguments
+###########################################################
 
 ###-----------------------
-###-- DTCTS_SQL_MO_P: Extract month of detection data from a Birdnet-PI SQLite database using parameter list
+###-- SQL_DTCTS_MO_P: Extract month of detection data from a Birdnet-PI SQLite database using parameter list
 ###-----------------------
 
 #' Extract month of detection data from a Birdnet-PI SQLite database using parameter list
@@ -24,22 +27,31 @@
 #' @export
 #'
 #' @examples
+#' ##--------------------------
+#' ##-- Get a month of data
+#' ## -- Note: example database is not a full month
+#' ##--------------------------
 #' dbFile=system.file("extdata/Munn-example.db", package = "brdstns")
 #' myparms=stns_p("Munn","pi",myyr=2024,mymo=2)
-#' myparms=dtcts_sql_mo_p(myparms,mydbfile=dbFile)
-#' str(myparms$brdfrm)
+#' myparms=sql_dtcts_mo_p(myparms,mydbfile=dbFile)
+#' str(myparms, max.level = 1,digits.d=7)
 #'
-dtcts_sql_mo_p<-function(myparms,mydbfile=""){
+#' ##--------------------------
+#' ##-- Display two arbitrarily chosen detections
+#' ##--------------------------
+#' myBirds=myparms$brdfrm
+#' str(myBirds[c(25,42),], max.level = 1,digits.d=7, vec.len = 2)
+sql_dtcts_mo_p<-function(myparms,mydbfile=""){
    if(myparms$mymo==0 || myparms$myyr==0){
    cat('\nA value for `myparms$mymo` and `myparms$myyr` must be set in the parameter list.\n')
    cat("\n")
    return(0)
  }
-  myparms$brdfrm=dtcts_sql_mo(myparms$myyr,myparms$mymo,mydbfile=mydbfile)
+  myparms$brdfrm=sql_dtcts_mo(myparms$myyr,myparms$mymo,mydbfile=mydbfile)
  myparms=myparms
 }
 ###-----------------------
-###-- DTCTS_SQL_MO: Extract month of detection data from a Birdnet-PI SQLite database using individual arguments
+###-- SQL_DTCTS_MO: Extract month of detection data from a Birdnet-PI SQLite database using individual arguments
 ###-----------------------
 
 #' Extract month of detection data from a Birdnet-PI SQLite database using individual arguments
@@ -53,11 +65,18 @@ dtcts_sql_mo_p<-function(myparms,mydbfile=""){
 #' @export
 #'
 #' @examples
+#' ##--------------------------
+#' ##-- Get a month of data
+#' ##--------------------------
 #' dbFile=system.file("extdata/Munn-example.db", package = "brdstns")
-#' myBirds=dtcts_sql_mo(2024,2,dbFile)
-#' str(myBirds)
-dtcts_sql_mo<-function(myyr,mymo,mydbfile=""){
-  myBirds=dwn_sql(mydbfile=mydbfile)
+#' myBirds=sql_dtcts_mo(2024,2,dbFile)
+#' str(myBirds, max.level = 3,digits.d=7, vec.len = 2)
+#' ##--------------------------
+#' ##-- Display two arbitrarily chosen detections
+#' ##--------------------------
+#' str(myBirds[c(25,42),], max.level = 1,digits.d=7, vec.len = 2)
+sql_dtcts_mo<-function(myyr,mymo,mydbfile=""){
+  myBirds=sql_dwn(mydbfile=mydbfile)
   ##-------
   ##--- set start and end dates accounting for different dates months end on.
   ##-------

@@ -1,6 +1,6 @@
 
 ###-----------------------
-###-- DWN_SQL: Get detection data from BirdNET-PI SQLite database
+###-- SQL_DWN: Get detection data from BirdNET-PI SQLite database
 ###-----------------------
 
 #' Get detection data from BirdNET-PI SQLite database
@@ -16,9 +16,9 @@
 #'
 #' @examples
 #' dbFile=system.file("extdata/Munn-example.db", package = "brdstns")
-#' myDtcts=dwn_sql(dbFile)
+#' myDtcts=sql_dwn(dbFile)
 #' str(myDtcts)
-dwn_sql<-function(mydbfile=""){
+sql_dwn<-function(mydbfile=""){
   #----------------------------
   # 1. Set up file path to load SQLite database for station
   #----------------------------

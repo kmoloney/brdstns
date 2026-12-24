@@ -19,23 +19,23 @@
 #' @export
 #'
 #' @examples
-#'myparms=stns_p("Munn","bw",myyr=2026,mymo=03)
-dtcts_to_arch_mo <-function(myparms){
+#' myparms=stns_p("Munn","bw",myyr=2024,mymo=3)
+dtcts_arch <-function(myparms){
   myBirds=myparms$brdfrm
     ##---------------------
     ##---save download as ".csv"
     ##---------------------
   svpath=stn_fldr(myparms,sbfldr="archives-csv")
-  svfilenm=dtcts_fldr_fnm(myparms,sbfldr = "archives-csv",extn=".csv")
+  svfilenm=dtcts_fldr_fnm(myparms,sbfldr = "archives-csv",extn=".csv",setDir=TRUE)
   utils::write.csv(myBirds,svfilenm, row.names = FALSE)
   print(paste("Archive file saved to: ",svfilenm, sep=""))
   ##---------------------
   ##---save download as ".csv"
   ##---------------------
   svpathRDS=stn_fldr(myparms,sbfldr="archives")
-  svfilenmRDS=dtcts_fldr_fnm(myparms,sbfldr = "archives",extn=".rds")
+  svfilenmRDS=dtcts_fldr_fnm(myparms,sbfldr = "archives",extn=".rds",setDir=TRUE)
   saveRDS(myBirds, svfilenmRDS)
   print(paste("Archive file saved to: ",svfilenmRDS, sep=""))
-  return(myparms)
+  invisible(myparms)
 }
 

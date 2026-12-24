@@ -43,21 +43,20 @@ The constructed file name is of the form: \emph{"\code{myr}-\code{mymo}-\code{my
 }
 }
 \examples{
-\dontshow{
-##--------------------------
-##-- setup temp directory
-##--------------------------
-old_wd <- getwd()
-tmp_dir <- tempfile("example_")
-dir.create(tmp_dir)
-setwd(tmp_dir)
-mystns=system.file("extdata/Aviary", package = "brdstns")
-fs::dir_copy(system.file("extdata/Aviary", package = "brdstns"), "Aviary", overwrite = TRUE)
-}
 ##--------------------------
 ##-- Filename
 ##--------------------------
 myparms=stns_p("Cedar","puc",myyr=2026,mymo=9)
+dtcts_fnm(myparms)
+##--------------------------
+#---- No Month in parameter list
+##--------------------------
+myparms=stns_p("Cedar","puc",myyr=2026)
+dtcts_fnm(myparms)
+##--------------------------
+#---- No Year in parameter list
+##--------------------------
+myparms=stns_p("Cedar","puc")
 dtcts_fnm(myparms)
 ##--------------------------
 ##-- Filename with stations.csv file in non-default location
@@ -66,18 +65,6 @@ mystns=system.file("extdata/stations.csv", package = "brdstns")
 myparms$mystnsf=mystns
 dtcts_fnm(myparms,extn=".rds")
 dtcts_fnm(myparms,mypath="data/subfldr",extn=".rds")
-
-\dontshow{
-unlink("Aviary", recursive = TRUE)
-setwd(old_wd)
-unlink(tmp_dir, recursive = TRUE)
-
-##--------------------------
-##-- remove temp directory
-##--------------------------
-
-}
-
 
 }
 \seealso{

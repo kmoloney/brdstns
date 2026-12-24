@@ -13,10 +13,11 @@
 #'
 #' Calls functions to query a PUC or BirdNET-Pi database for one month of data.
 #' BirdNET-PI can be sourced either directly from an SQLite database (`src` = *"pi"*) or from birdweather.com (`src` = *"bw"*).
-#' PUC data is obtained from birdweather.com (`src` = "puc").
+#' PUC data is obtained from birdweather.com (`src` = "puc"). <br><br>
+#' When `src` = *"pi"*, `mydbfile` can be used to specify a name and path of a BirdNET-PI SQLite database to load. The default value for `mydbfile` of an empty string "" results in an 'open.file()' dialogue.
 #'
 # #' @param myparms Parameter list for selecting station, data src, year and month for download
-#' @inheritParams dwn_sql
+#' @inheritParams sql_dwn
 #' @inheritParams stns_add_p
 #' @returns Parameter list with downloaded data attached to '*`myparms$brdfrm`*'
 #'
@@ -28,8 +29,8 @@
 #'
 #' @seealso
 #' - [stns_p()] - A `function` creating a parameter list structure that is used as the argument for *'myparms'*.
-#' - [dtcts_sql_mo_p()] -  A `function` for downloading a month of data from native BirdNET-Pi databases; called by this function when `myparms$mysrc`="pi".
-#' - [dtcts_gql_mo()] - A `function` for downloading a month of data from [Birdweather.com](https://birdweather.com) databases; called by this function when `myparms$mysrc`="bw" or "puc".
+#' - [sql_dtcts_mo_p()] -  A `function` for downloading a month of data from native BirdNET-Pi databases; called by this function when `myparms$mysrc`="pi".
+#' - [gql_dtcts_mo()] - A `function` for downloading a month of data from [Birdweather.com](https://birdweather.com) databases; called by this function when `myparms$mysrc`="bw" or "puc".
 #' @export
 #'
 #' @examples
@@ -40,9 +41,9 @@
 #' stnf=system.file("extdata/stations.csv", package = "brdstns")
 #' myparms=stns_p(mykey = "Munn", mysrc ="pi",myyr=2025,mymo=12,mystnsf=stnf)
 #' mydbf=system.file("extdata/Munn_2025_sub.db", package = "brdstns")
-#' dtcts_all_mo(myparms,mydbfile=mydbf)->myDtctsOut
-#' str(myDtctsOut$brdfrm[1,])
-#'
+#' dtcts_mo(myparms,mydbfile=mydbf)->myDtctsOut
+#' str(myDtctsOut, max.level = 1,digits.d=7, vec.len = 2)
+#' str(myDtctsOut$brdfrm[c(38,56),],digits.d=7, vec.len = 2)
 #'\dontrun{
 #' ##------------------------------------
 #' ##-- Example Not Run
@@ -54,21 +55,21 @@
 #
 #' stnf=system.file("extdata/stations.csv", package = "brdstns")
 #' myparms=stns_p(mykey = "Munn", mysrc ="bw",myyr=2025,mymo=12,mystnsf=stnf)
-#' dtcts_all_mo(myparms)->myDtctsOut
+#' dtcts_mo(myparms)->myDtctsOut
 #' str(myDtctsOut$brdfrm[1,])}
 #'
 
-dtcts_all_mo<-function(myparms,mydbfile=""){
+dtcts_mo<-function(myparms,mydbfile=""){
  if(myparms$mymo==0 || myparms$myyr==0){
    cat('\nA value for `myparms$mymo` and `myparms$myyr` must be set in the parameter list.\n')
    cat("\n")
    return(0)
  }
    if(myparms$mysrc=="pi"){
-    dtcts_sql_mo_p(myparms,mydbfile=mydbfile) ->myparms
+    sql_dtcts_mo_p(myparms,mydbfile=mydbfile) ->myparms
   }
   if(myparms$mysrc=="bw" || myparms$mysrc=="puc") {
-    dtcts_gql_mo(myparms) ->myparms
+    gql_dtcts_mo(myparms) ->myparms
   }
   invisible(myparms)
 }
