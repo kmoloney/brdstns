@@ -1,6 +1,6 @@
 Package: brdstns
 Title: Downloads Bird Listening Station Detection Data for BirdNET-PI and PUC
-Version: 0.7.4
+Version: 0.8.0
 Authors@R: 
    person("Kirk A.", "Moloney", , "kirquito@gmail.com", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0003-1406-9757"))
