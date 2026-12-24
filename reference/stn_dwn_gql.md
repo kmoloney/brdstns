@@ -60,7 +60,7 @@ str(newStn)
 #>  $ coords.lon           : num 151
 #>  $ timezone             : chr "Australia/Sydney"
 #>  $ earliestDetectionAt  : chr "2024-05-18T11:51:38+10:00"
-#>  $ latestDetectionAt    : chr "2026-12-25T10:13:02+11:00"
+#>  $ latestDetectionAt    : chr "2026-12-25T10:24:17+11:00"
 #>  $ state                : chr "New South Wales"
 #>  $ country              : chr "Australia"
 #>  $ continent            : chr "Oceania"
