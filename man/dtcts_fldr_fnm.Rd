@@ -41,40 +41,18 @@ Creates a path/filename string for loading and saving downloaded bird listening 
 }
 }
 \examples{
+##--------------------------
+##-- using "stations.csv" from non-standard location for examples
+##-- if file is standard location the default for `mystnsf` entry in the parameter
+##-- list 'myparms' can be used and not called as an argument in `stns_p`
 
-\dontshow{
-##--------------------------
-##-- setup temp directory
-##--------------------------
-old_wd <- getwd()
-tmp_dir <- tempfile("example_")
-dir.create(tmp_dir)
-setwd(tmp_dir)
-mystns=system.file("extdata/Aviary", package = "brdstns")
-fs::dir_copy(mystns, "Aviary", overwrite = TRUE)
-}
+mystns=system.file("extdata/stations.csv", package = "brdstns")
 ##--------------------------
 ##-- Construct filename and path
 ##--------------------------
-myparms=stns_p("Cedar","puc",myyr=2026,mymo=9)
+myparms=stns_p("Cedar","puc",myyr=2026,mymo=9,mystnsf=mystns)
 dtcts_fldr_fnm(myparms,sbfldr="archives")
 
-##--------------------------
-##-- Construct file name and path
-##--   Stations database file
-##--   "stations.csv"
-##--   in non-default location.
-##--------------------------
-mystns=system.file("extdata/stations.csv", package = "brdstns")
-myparms=stns_p("Cedar","puc",myyr=2026,mymo=9)
-myparms$mystnsf=mystns
-dtcts_fldr_fnm(myparms,sbfldr="archives",extn=".rds")
-
-\dontshow{
-unlink("Aviary", recursive = TRUE)
-setwd(old_wd)
-unlink(tmp_dir, recursive = TRUE)
-}
 
 }
 \seealso{
