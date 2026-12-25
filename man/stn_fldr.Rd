@@ -41,7 +41,7 @@ tmp_dir <- tempfile("example_")
 dir.create(tmp_dir)
 setwd(tmp_dir)
 mystns=system.file("extdata/Aviary", package = "brdstns")
-fs::dir_copy(system.file("extdata/Aviary", package = "brdstns"), "Aviary", overwrite = TRUE)
+fs::dir_copy(mystns, "Aviary", overwrite = TRUE)
 }
 ##--------------------------
 ##-- Initial directory structure
