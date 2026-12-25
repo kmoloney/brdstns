@@ -19,6 +19,8 @@
 #' @inheritParams dtcts_fnm
 #' @inheritParams stn_fldr
 #'
+#' @importFrom fs dir_copy
+#'
 #' @details
 #' - **Additional required parameters for** '*myparms*' (see [stns_p()])**:**
 #'    - **myyr** - A `numeric` that selects a year of data to processs. Must be a whole number between 1999 and `r format(Sys.Date(), "%Y")`.

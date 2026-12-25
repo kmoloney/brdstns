@@ -21,10 +21,6 @@
 #'
 #' @seealso [stns_p()]
 #' @noRd
-# #' @export
-# #'
-# #' @examples
-# #' myparms=stns_p("Munn","bw",myyr=2024,mymo=3)
 dtcts_arch <-function(myparms,svCSV=TRUE,svRDS=TRUE){
   myBirds=myparms$brdfrm
     ##---------------------
