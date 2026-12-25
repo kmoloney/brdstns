@@ -86,31 +86,17 @@ File name with its relative path
 ## Examples
 
 ``` r
+##--------------------------
+##-- using "stations.csv" from non-standard location for examples
+##-- if file is standard location the default for `mystnsf` entry in the parameter
+##-- list 'myparms' can be used and not called as an argument in `stns_p`
 
-#> Error: `path` must be a directory
+mystns=system.file("extdata/stations.csv", package = "brdstns")
 ##--------------------------
 ##-- Construct filename and path
 ##--------------------------
-myparms=stns_p("Cedar","puc",myyr=2026,mymo=9)
-#> [1] "Station file Aviary/brddat/stations.csv was not found"
+myparms=stns_p("Cedar","puc",myyr=2026,mymo=9,mystnsf=mystns)
 dtcts_fldr_fnm(myparms,sbfldr="archives")
-#> [1] Station file 'Aviary/brddat/stations.csv' not found. 
-#> [1] Setting station name to "Cedar" using the station key value 'myparms$mykey' 
-#> [1] Station file 'Aviary/brddat/stations.csv' not found. 
-#> [1] Setting station name to "Cedar" using the station key value 'myparms$mykey' 
-#> [1] "Aviary/Cedar/Cedar-puc/archives/2026-09-detections-Cedar-puc.csv"
-
-##--------------------------
-##-- Construct file name and path
-##--   Stations database file
-##--   "stations.csv"
-##--   in non-default location.
-##--------------------------
-mystns=system.file("extdata/stations.csv", package = "brdstns")
-myparms=stns_p("Cedar","puc",myyr=2026,mymo=9)
-#> [1] "Station file Aviary/brddat/stations.csv was not found"
-myparms$mystnsf=mystns
-dtcts_fldr_fnm(myparms,sbfldr="archives",extn=".rds")
-#> [1] "Aviary/Cedar_Cottage/Cedar_Cottage-puc/archives/2026-09-detections-Cedar_Cottage-puc.rds"
+#> [1] "Aviary/Cedar_Cottage/Cedar_Cottage-puc/archives/2026-09-detections-Cedar_Cottage-puc.csv"
 
 ```

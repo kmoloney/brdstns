@@ -37,7 +37,7 @@ str(newStn)
 #>  $ coords.lon           : num -74.3
 #>  $ timezone             : chr "America/New_York"
 #>  $ earliestDetectionAt  : chr "2024-03-18T20:27:28-04:00"
-#>  $ latestDetectionAt    : chr "2026-12-25T12:37:04-05:00"
+#>  $ latestDetectionAt    : chr "2026-12-25T12:52:29-05:00"
 #>  $ state                : chr "New Jersey"
 #>  $ country              : chr "United States"
 #>  $ continent            : chr "North America"
