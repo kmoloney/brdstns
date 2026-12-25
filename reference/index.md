@@ -2,9 +2,6 @@
 
 ## All functions
 
-- [`dtcts_arch()`](https://kmoloney.github.io/brdstns/reference/dtcts_arch.md)
-  : Saves a month of raw bird song data to archive folders
-
 - [`dtcts_fldr_fnm()`](https://kmoloney.github.io/brdstns/reference/dtcts_fldr_fnm.md)
   : Filename with relative path
 

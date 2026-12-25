@@ -72,7 +72,7 @@ str(newstation)
 #>  $ Sublocs  : logi FALSE
 #>  $ TZone    : chr "America/Chicago"
 #>  $ dtFirst  : chr "2024-03-11"
-#>  $ dtLast   : chr "2026-12-24"
+#>  $ dtLast   : chr "2026-12-25"
 #>  $ State    : chr "Iowa"
 #>  $ Country  : chr "United States"
 #>  $ Continent: chr "North America"

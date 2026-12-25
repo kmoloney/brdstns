@@ -127,8 +127,8 @@ print(head(df[,1:11]), row.names = FALSE, right = FALSE)
 #>  Trailridge Trail_Ridge bw  19977 42.02544 -93.67442 0.1  FALSE  
 #>  Munn       Munn_Woods  bw   3327 42.02524 -93.67468 0.1  FALSE  
 #>  TZone           dtFirst    dtLast    
-#>  America/Chicago 2025-12-22 2026-12-24
-#>  America/Chicago 2024-03-11 2026-12-24
+#>  America/Chicago 2025-12-22 2026-12-25
+#>  America/Chicago 2024-03-11 2026-12-25
 print("Secondary data:")
 #> [1] "Secondary data:"
 print(head(df[,12:15]), row.names = FALSE, right = FALSE)

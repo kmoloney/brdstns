@@ -160,7 +160,7 @@ give permission to add a new directory.
 
 | Stn_key | Station | Src | id | Lat | Lon | GeoF | Sublocs | TZone | dtFirst | dtLast | State | Country | Continent | Bw_name |
 |:---|:---|:---|---:|---:|---:|---:|:---|:---|:---|:---|:---|:---|:---|:---|
-| Cedar | Cedar_Cottage | puc | 3471 | 40.6566 | -74.328 | 0.1 | FALSE | America/New_York | 2024-03-18 | 2026-12-24 | New Jersey | United States | North America | Cedar Cottage |
+| Cedar | Cedar_Cottage | puc | 3471 | 40.6566 | -74.328 | 0.1 | FALSE | America/New_York | 2024-03-18 | 2026-12-25 | New Jersey | United States | North America | Cedar Cottage |
 
 - ### Step 3: add additional stations
 
@@ -195,8 +195,8 @@ BirdNET-PI station.
 
 | Stn_key | Station | Src | id | Lat | Lon | GeoF | Sublocs | TZone | dtFirst | dtLast | State | Country | Continent | Bw_name |
 |:---|:---|:---|---:|---:|---:|---:|:---|:---|:---|:---|:---|:---|:---|:---|
-| Cedar | Cedar_Cottage | puc | 3471 | 40.65660 | -74.32800 | 0.1 | FALSE | America/New_York | 2024-03-18 | 2026-12-24 | New Jersey | United States | North America | Cedar Cottage |
-| Munn | Munn_Woods | bw | 3327 | 42.02524 | -93.67468 | 0.1 | FALSE | America/Chicago | 2024-03-11 | 2026-12-24 | Iowa | United States | North America | BirdNET-Pi - Munn Woods |
+| Cedar | Cedar_Cottage | puc | 3471 | 40.65660 | -74.32800 | 0.1 | FALSE | America/New_York | 2024-03-18 | 2026-12-25 | New Jersey | United States | North America | Cedar Cottage |
+| Munn | Munn_Woods | bw | 3327 | 42.02524 | -93.67468 | 0.1 | FALSE | America/Chicago | 2024-03-11 | 2026-12-25 | Iowa | United States | North America | BirdNET-Pi - Munn Woods |
 | Munn | Munn_Woods | pi | 1 | 42.02530 | -93.67470 | 0.1 | FALSE | America/Chicago | 2024-02-28 | NA | Iowa | United States | North America | NA |
 
 ------------------------------------------------------------------------

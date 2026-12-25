@@ -139,8 +139,8 @@ print(head(df[,1:11]), row.names = FALSE, right = FALSE)
 #>  Trailridge Munn    bw  19977 42.02544 -93.67442 0.1  FALSE   America/Chicago
 #>  Munn       Munn    puc  6886 42.02517 -93.67448 0.1  FALSE   America/Chicago
 #>  dtFirst    dtLast    
-#>  2025-12-22 2026-12-24
-#>  2024-08-20 2026-12-24
+#>  2025-12-22 2026-12-25
+#>  2024-08-20 2026-12-25
 print("Secondary data:")
 #> [1] "Secondary data:"
 print(head(df[,12:15]), row.names = FALSE, right = FALSE)

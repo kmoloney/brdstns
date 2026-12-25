@@ -37,7 +37,7 @@ str(newStn)
 #>  $ coords.lon           : num -74.3
 #>  $ timezone             : chr "America/New_York"
 #>  $ earliestDetectionAt  : chr "2024-03-18T20:27:28-04:00"
-#>  $ latestDetectionAt    : chr "2026-12-24T19:42:58-05:00"
+#>  $ latestDetectionAt    : chr "2026-12-25T12:27:08-05:00"
 #>  $ state                : chr "New Jersey"
 #>  $ country              : chr "United States"
 #>  $ continent            : chr "North America"
@@ -60,7 +60,7 @@ str(newStn)
 #>  $ coords.lon           : num 151
 #>  $ timezone             : chr "Australia/Sydney"
 #>  $ earliestDetectionAt  : chr "2024-05-18T11:51:38+10:00"
-#>  $ latestDetectionAt    : chr "2026-12-25T11:38:15+11:00"
+#>  $ latestDetectionAt    : chr "2026-12-25T20:28:13+11:00"
 #>  $ state                : chr "New South Wales"
 #>  $ country              : chr "Australia"
 #>  $ continent            : chr "Oceania"
