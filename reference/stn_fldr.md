@@ -83,7 +83,7 @@ Folder path for a station's data in the form
 ## Examples
 
 ``` r
-#> Error: [ENOENT] Failed to copy '/brddat/stations.csv' to 'Aviary/brddat/stations.csv': no such file or directory
+#> Error: [ENOENT] Failed to copy '' to 'Aviary/brddat/stations.csv': no such file or directory
 ##--------------------------
 ##-- Initial directory structure
 ##--------------------------
