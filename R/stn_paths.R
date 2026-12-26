@@ -43,7 +43,10 @@
 #' dir.create(tmp_dir)
 #' setwd(tmp_dir)
 #' mystns=system.file("extdata/Aviary", package = "brdstns")
-#' fs::dir_copy(mystns, "Aviary", overwrite = TRUE)
+#' dir.create("Aviary")
+#' dir.create("Aviary/brddat")
+#' myfile=paste(mystns,"/brddat/stations.csv",sep="")
+#' fs::file_copy(myfile, "Aviary/brddat/", overwrite = TRUE)
 #' }
 #' ##--------------------------
 #' ##-- Initial directory structure
