@@ -40,11 +40,10 @@ old_wd <- getwd()
 tmp_dir <- tempfile("example_")
 dir.create(tmp_dir)
 setwd(tmp_dir)
-mystns=system.file("extdata/Aviary", package = "brdstns")
+myfile=system.file("extdata/Aviary/brddat/stations.csv", package = "brdstns")
 dir.create("Aviary")
 dir.create("Aviary/brddat")
-myfile=paste(mystns,"/brddat/stations.csv",sep="")
-fs::file_copy(myfile, "Aviary/brddat/", overwrite = TRUE)
+fs::file_copy(myfile, "Aviary/brddat/stations.csv", overwrite = TRUE)
 }
 ##--------------------------
 ##-- Initial directory structure
