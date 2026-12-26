@@ -90,12 +90,14 @@ Two key value parameters that are always required are listed below.  For some fu
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error:</span> `path` must be a directory</span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error:</span> [ENOENT] Failed to copy '/brddat/stations.csv' to 'Aviary/brddat/stations.csv': no such file or directory</span>
 <span class="r-in"><span><span class="co">##--------------------------</span></span></span>
 <span class="r-in"><span><span class="co">##-- Initial directory structure</span></span></span>
 <span class="r-in"><span><span class="co">##--------------------------</span></span></span>
 <span class="r-in"><span><span class="fu">fs</span><span class="fu">::</span><span class="fu"><a href="https://fs.r-lib.org/reference/dir_tree.html" class="external-link">dir_tree</a></span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #0000BB; font-weight: bold;">.</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> └── <span style="color: #0000BB; font-weight: bold;">Aviary</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     └── <span style="color: #0000BB; font-weight: bold;">brddat</span></span>
 <span class="r-in"><span><span class="co">##--------------------------</span></span></span>
 <span class="r-in"><span><span class="co">##--Folder for station registered</span></span></span>
 <span class="r-in"><span><span class="co">##-- in stations database at</span></span></span>
@@ -113,8 +115,9 @@ Two key value parameters that are always required are listed below.  For some fu
 <span class="r-in"><span><span class="fu">fs</span><span class="fu">::</span><span class="fu"><a href="https://fs.r-lib.org/reference/dir_tree.html" class="external-link">dir_tree</a></span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #0000BB; font-weight: bold;">.</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> └── <span style="color: #0000BB; font-weight: bold;">Aviary</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     └── <span style="color: #0000BB; font-weight: bold;">Cedar</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         └── <span style="color: #0000BB; font-weight: bold;">Cedar-puc</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     ├── <span style="color: #0000BB; font-weight: bold;">Cedar</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     │   └── <span style="color: #0000BB; font-weight: bold;">Cedar-puc</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     └── <span style="color: #0000BB; font-weight: bold;">brddat</span></span>
 <span class="r-in"><span><span class="co">##--------------------------</span></span></span>
 <span class="r-in"><span><span class="co">##-- Get path for new station, but</span></span></span>
 <span class="r-in"><span><span class="co">##-- don't create the directory</span></span></span>
@@ -129,8 +132,9 @@ Two key value parameters that are always required are listed below.  For some fu
 <span class="r-in"><span><span class="fu">fs</span><span class="fu">::</span><span class="fu"><a href="https://fs.r-lib.org/reference/dir_tree.html" class="external-link">dir_tree</a></span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #0000BB; font-weight: bold;">.</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> └── <span style="color: #0000BB; font-weight: bold;">Aviary</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     └── <span style="color: #0000BB; font-weight: bold;">Cedar</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         └── <span style="color: #0000BB; font-weight: bold;">Cedar-puc</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     ├── <span style="color: #0000BB; font-weight: bold;">Cedar</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     │   └── <span style="color: #0000BB; font-weight: bold;">Cedar-puc</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     └── <span style="color: #0000BB; font-weight: bold;">brddat</span></span>
 <span class="r-in"><span><span class="co">##--------------------------</span></span></span>
 <span class="r-in"><span><span class="co">##-- Create the directory</span></span></span>
 <span class="r-in"><span><span class="co">##--------------------------</span></span></span>
@@ -145,8 +149,9 @@ Two key value parameters that are always required are listed below.  For some fu
 <span class="r-out co"><span class="r-pr">#&gt;</span> └── <span style="color: #0000BB; font-weight: bold;">Aviary</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     ├── <span style="color: #0000BB; font-weight: bold;">Cedar</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     │   └── <span style="color: #0000BB; font-weight: bold;">Cedar-puc</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     └── <span style="color: #0000BB; font-weight: bold;">Trailridge</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         └── <span style="color: #0000BB; font-weight: bold;">Trailridge-bw</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     ├── <span style="color: #0000BB; font-weight: bold;">Trailridge</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     │   └── <span style="color: #0000BB; font-weight: bold;">Trailridge-bw</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     └── <span style="color: #0000BB; font-weight: bold;">brddat</span></span>
 <span class="r-in"><span><span class="co">##--------------------------</span></span></span>
 <span class="r-in"><span><span class="co">##-- New station with subfolder</span></span></span>
 <span class="r-in"><span><span class="co">##-- with directory structure saved</span></span></span>
@@ -167,8 +172,9 @@ Two key value parameters that are always required are listed below.  For some fu
 <span class="r-out co"><span class="r-pr">#&gt;</span>     ├── <span style="color: #0000BB; font-weight: bold;">Munn</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     │   └── <span style="color: #0000BB; font-weight: bold;">Munn-bw</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     │       └── <span style="color: #0000BB; font-weight: bold;">detections</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     └── <span style="color: #0000BB; font-weight: bold;">Trailridge</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         └── <span style="color: #0000BB; font-weight: bold;">Trailridge-bw</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     ├── <span style="color: #0000BB; font-weight: bold;">Trailridge</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     │   └── <span style="color: #0000BB; font-weight: bold;">Trailridge-bw</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     └── <span style="color: #0000BB; font-weight: bold;">brddat</span></span>
 <span class="r-in"><span><span class="co">##--------------------------</span></span></span>
 <span class="r-in"><span><span class="co">##-- Stations database</span></span></span>
 <span class="r-in"><span><span class="co">##-- in non-default location.</span></span></span>
@@ -187,8 +193,9 @@ Two key value parameters that are always required are listed below.  For some fu
 <span class="r-out co"><span class="r-pr">#&gt;</span>     ├── <span style="color: #0000BB; font-weight: bold;">Munn</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     │   └── <span style="color: #0000BB; font-weight: bold;">Munn-bw</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     │       └── <span style="color: #0000BB; font-weight: bold;">detections</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     └── <span style="color: #0000BB; font-weight: bold;">Trailridge</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         └── <span style="color: #0000BB; font-weight: bold;">Trailridge-bw</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     ├── <span style="color: #0000BB; font-weight: bold;">Trailridge</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     │   └── <span style="color: #0000BB; font-weight: bold;">Trailridge-bw</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     └── <span style="color: #0000BB; font-weight: bold;">brddat</span></span>
 <span class="r-in"><span><span class="co">##--------------------------</span></span></span>
 <span class="r-in"><span><span class="co">##-- Unregistered station.</span></span></span>
 <span class="r-in"><span><span class="co">##-- No directory created.</span></span></span>

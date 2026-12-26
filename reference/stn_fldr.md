@@ -83,12 +83,14 @@ Folder path for a station's data in the form
 ## Examples
 
 ``` r
-#> Error: `path` must be a directory
+#> Error: [ENOENT] Failed to copy '/brddat/stations.csv' to 'Aviary/brddat/stations.csv': no such file or directory
 ##--------------------------
 ##-- Initial directory structure
 ##--------------------------
 fs::dir_tree()
 #> .
+#> └── Aviary
+#>     └── brddat
 ##--------------------------
 ##--Folder for station registered
 ##-- in stations database at
@@ -106,8 +108,9 @@ cat('The path: "',thepath,'"',sep="")
 fs::dir_tree()
 #> .
 #> └── Aviary
-#>     └── Cedar
-#>         └── Cedar-puc
+#>     ├── Cedar
+#>     │   └── Cedar-puc
+#>     └── brddat
 ##--------------------------
 ##-- Get path for new station, but
 ##-- don't create the directory
@@ -122,8 +125,9 @@ cat('The path: "',thepath,'"',sep="")
 fs::dir_tree()
 #> .
 #> └── Aviary
-#>     └── Cedar
-#>         └── Cedar-puc
+#>     ├── Cedar
+#>     │   └── Cedar-puc
+#>     └── brddat
 ##--------------------------
 ##-- Create the directory
 ##--------------------------
@@ -138,8 +142,9 @@ fs::dir_tree()
 #> └── Aviary
 #>     ├── Cedar
 #>     │   └── Cedar-puc
-#>     └── Trailridge
-#>         └── Trailridge-bw
+#>     ├── Trailridge
+#>     │   └── Trailridge-bw
+#>     └── brddat
 ##--------------------------
 ##-- New station with subfolder
 ##-- with directory structure saved
@@ -160,8 +165,9 @@ fs::dir_tree()
 #>     ├── Munn
 #>     │   └── Munn-bw
 #>     │       └── detections
-#>     └── Trailridge
-#>         └── Trailridge-bw
+#>     ├── Trailridge
+#>     │   └── Trailridge-bw
+#>     └── brddat
 ##--------------------------
 ##-- Stations database
 ##-- in non-default location.
@@ -180,8 +186,9 @@ fs::dir_tree()
 #>     ├── Munn
 #>     │   └── Munn-bw
 #>     │       └── detections
-#>     └── Trailridge
-#>         └── Trailridge-bw
+#>     ├── Trailridge
+#>     │   └── Trailridge-bw
+#>     └── brddat
 ##--------------------------
 ##-- Unregistered station.
 ##-- No directory created.
