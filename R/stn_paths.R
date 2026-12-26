@@ -42,7 +42,7 @@
 #' tmp_dir <- tempfile("example_")
 #' dir.create(tmp_dir)
 #' setwd(tmp_dir)
-#' myfile=system.file("extdata/Aviary/brddat/stations.csv", package = "brdstns")
+#' myfile=system.file("extdata/stations.csv", package = "brdstns")
 #' dir.create("Aviary/brddat", recursive = TRUE)
 #' fs::file_copy(myfile, "Aviary/brddat/stations.csv", overwrite = TRUE)
 #' }
