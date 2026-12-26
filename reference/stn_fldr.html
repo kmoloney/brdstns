@@ -90,14 +90,14 @@ Two key value parameters that are always required are listed below.  For some fu
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error:</span> [ENOENT] Failed to copy '' to 'Aviary/brddat/stations.csv': no such file or directory</span>
-<span class="r-in"><span><span class="co">##--------------------------</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co">##--------------------------</span></span></span>
 <span class="r-in"><span><span class="co">##-- Initial directory structure</span></span></span>
 <span class="r-in"><span><span class="co">##--------------------------</span></span></span>
 <span class="r-in"><span><span class="fu">fs</span><span class="fu">::</span><span class="fu"><a href="https://fs.r-lib.org/reference/dir_tree.html" class="external-link">dir_tree</a></span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #0000BB; font-weight: bold;">.</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> └── <span style="color: #0000BB; font-weight: bold;">Aviary</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     └── <span style="color: #0000BB; font-weight: bold;">brddat</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         └── stations.csv</span>
 <span class="r-in"><span><span class="co">##--------------------------</span></span></span>
 <span class="r-in"><span><span class="co">##--Folder for station registered</span></span></span>
 <span class="r-in"><span><span class="co">##-- in stations database at</span></span></span>
@@ -105,76 +105,69 @@ Two key value parameters that are always required are listed below.  For some fu
 <span class="r-in"><span><span class="co">##--  Create directory.</span></span></span>
 <span class="r-in"><span><span class="co">##--------------------------</span></span></span>
 <span class="r-in"><span><span class="va">myparm</span><span class="op">=</span><span class="fu"><a href="stns_p.html">stns_p</a></span><span class="op">(</span><span class="st">"Cedar"</span>,<span class="st">"puc"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Station file Aviary/brddat/stations.csv was not found"</span>
 <span class="r-in"><span><span class="fu">stn_fldr</span><span class="op">(</span><span class="va">myparm</span>,setDir<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span><span class="op">-&gt;</span><span class="va">thepath</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] Station file 'Aviary/brddat/stations.csv' not found. </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] Setting station name to "Cedar" using the station key value 'myparms$mykey' </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "New data directory created: Aviary/Cedar/Cedar-puc"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "New data directory created: Aviary/Cedar_Cottage/Cedar_Cottage-puc"</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">'The path: "'</span>,<span class="va">thepath</span>,<span class="st">'"'</span>,sep<span class="op">=</span><span class="st">""</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> The path: "Aviary/Cedar/Cedar-puc"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> The path: "Aviary/Cedar_Cottage/Cedar_Cottage-puc"</span>
 <span class="r-in"><span><span class="fu">fs</span><span class="fu">::</span><span class="fu"><a href="https://fs.r-lib.org/reference/dir_tree.html" class="external-link">dir_tree</a></span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #0000BB; font-weight: bold;">.</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> └── <span style="color: #0000BB; font-weight: bold;">Aviary</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     ├── <span style="color: #0000BB; font-weight: bold;">Cedar</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     │   └── <span style="color: #0000BB; font-weight: bold;">Cedar-puc</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     ├── <span style="color: #0000BB; font-weight: bold;">Cedar_Cottage</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     │   └── <span style="color: #0000BB; font-weight: bold;">Cedar_Cottage-puc</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     └── <span style="color: #0000BB; font-weight: bold;">brddat</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         └── stations.csv</span>
 <span class="r-in"><span><span class="co">##--------------------------</span></span></span>
 <span class="r-in"><span><span class="co">##-- Get path for new station, but</span></span></span>
 <span class="r-in"><span><span class="co">##-- don't create the directory</span></span></span>
 <span class="r-in"><span><span class="co">##--------------------------</span></span></span>
 <span class="r-in"><span><span class="va">myparm</span><span class="op">=</span><span class="fu"><a href="stns_p.html">stns_p</a></span><span class="op">(</span><span class="st">"Trailridge"</span>,<span class="st">"bw"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Station file Aviary/brddat/stations.csv was not found"</span>
 <span class="r-in"><span><span class="fu">stn_fldr</span><span class="op">(</span><span class="va">myparm</span>,sbfldr<span class="op">=</span><span class="st">"archive"</span><span class="op">)</span><span class="op">-&gt;</span><span class="va">thepath</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] Station file 'Aviary/brddat/stations.csv' not found. </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] Setting station name to "Trailridge" using the station key value 'myparms$mykey' </span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">'The path: "'</span>,<span class="va">thepath</span>,<span class="st">'"'</span>,sep<span class="op">=</span><span class="st">""</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> The path: "Aviary/Trailridge/Trailridge-bw/archive"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> The path: "Aviary/Trail_Ridge/Trail_Ridge-bw/archive"</span>
 <span class="r-in"><span><span class="fu">fs</span><span class="fu">::</span><span class="fu"><a href="https://fs.r-lib.org/reference/dir_tree.html" class="external-link">dir_tree</a></span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #0000BB; font-weight: bold;">.</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> └── <span style="color: #0000BB; font-weight: bold;">Aviary</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     ├── <span style="color: #0000BB; font-weight: bold;">Cedar</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     │   └── <span style="color: #0000BB; font-weight: bold;">Cedar-puc</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     ├── <span style="color: #0000BB; font-weight: bold;">Cedar_Cottage</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     │   └── <span style="color: #0000BB; font-weight: bold;">Cedar_Cottage-puc</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     └── <span style="color: #0000BB; font-weight: bold;">brddat</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         └── stations.csv</span>
 <span class="r-in"><span><span class="co">##--------------------------</span></span></span>
 <span class="r-in"><span><span class="co">##-- Create the directory</span></span></span>
 <span class="r-in"><span><span class="co">##--------------------------</span></span></span>
 <span class="r-in"><span><span class="fu">stn_fldr</span><span class="op">(</span><span class="va">myparm</span>,setDir<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span><span class="op">-&gt;</span><span class="va">thepath</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] Station file 'Aviary/brddat/stations.csv' not found. </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] Setting station name to "Trailridge" using the station key value 'myparms$mykey' </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "New data directory created: Aviary/Trailridge/Trailridge-bw"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "New data directory created: Aviary/Trail_Ridge/Trail_Ridge-bw"</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">'The path: "'</span>,<span class="va">thepath</span>,<span class="st">'"'</span>,sep<span class="op">=</span><span class="st">""</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> The path: "Aviary/Trailridge/Trailridge-bw"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> The path: "Aviary/Trail_Ridge/Trail_Ridge-bw"</span>
 <span class="r-in"><span><span class="fu">fs</span><span class="fu">::</span><span class="fu"><a href="https://fs.r-lib.org/reference/dir_tree.html" class="external-link">dir_tree</a></span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #0000BB; font-weight: bold;">.</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> └── <span style="color: #0000BB; font-weight: bold;">Aviary</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     ├── <span style="color: #0000BB; font-weight: bold;">Cedar</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     │   └── <span style="color: #0000BB; font-weight: bold;">Cedar-puc</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     ├── <span style="color: #0000BB; font-weight: bold;">Trailridge</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     │   └── <span style="color: #0000BB; font-weight: bold;">Trailridge-bw</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     ├── <span style="color: #0000BB; font-weight: bold;">Cedar_Cottage</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     │   └── <span style="color: #0000BB; font-weight: bold;">Cedar_Cottage-puc</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     ├── <span style="color: #0000BB; font-weight: bold;">Trail_Ridge</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     │   └── <span style="color: #0000BB; font-weight: bold;">Trail_Ridge-bw</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     └── <span style="color: #0000BB; font-weight: bold;">brddat</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         └── stations.csv</span>
 <span class="r-in"><span><span class="co">##--------------------------</span></span></span>
 <span class="r-in"><span><span class="co">##-- New station with subfolder</span></span></span>
 <span class="r-in"><span><span class="co">##-- with directory structure saved</span></span></span>
 <span class="r-in"><span><span class="co">##--------------------------</span></span></span>
 <span class="r-in"><span><span class="va">myparm</span><span class="op">=</span><span class="fu"><a href="stns_p.html">stns_p</a></span><span class="op">(</span><span class="st">"Munn"</span>,<span class="st">"bw"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Station file Aviary/brddat/stations.csv was not found"</span>
 <span class="r-in"><span><span class="fu">stn_fldr</span><span class="op">(</span><span class="va">myparm</span>,sbfldr<span class="op">=</span><span class="st">"detections"</span>,setDir<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span><span class="op">-&gt;</span><span class="va">thepath</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] Station file 'Aviary/brddat/stations.csv' not found. </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] Setting station name to "Munn" using the station key value 'myparms$mykey' </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "New data directory created: Aviary/Munn/Munn-bw/detections"</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">'The path: "'</span>,<span class="va">thepath</span>,<span class="st">'"'</span>,sep<span class="op">=</span><span class="st">""</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> The path: "Aviary/Munn/Munn-bw/detections"</span>
 <span class="r-in"><span><span class="fu">fs</span><span class="fu">::</span><span class="fu"><a href="https://fs.r-lib.org/reference/dir_tree.html" class="external-link">dir_tree</a></span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #0000BB; font-weight: bold;">.</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> └── <span style="color: #0000BB; font-weight: bold;">Aviary</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     ├── <span style="color: #0000BB; font-weight: bold;">Cedar</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     │   └── <span style="color: #0000BB; font-weight: bold;">Cedar-puc</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     ├── <span style="color: #0000BB; font-weight: bold;">Cedar_Cottage</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     │   └── <span style="color: #0000BB; font-weight: bold;">Cedar_Cottage-puc</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     ├── <span style="color: #0000BB; font-weight: bold;">Munn</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     │   └── <span style="color: #0000BB; font-weight: bold;">Munn-bw</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     │       └── <span style="color: #0000BB; font-weight: bold;">detections</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     ├── <span style="color: #0000BB; font-weight: bold;">Trailridge</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     │   └── <span style="color: #0000BB; font-weight: bold;">Trailridge-bw</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     ├── <span style="color: #0000BB; font-weight: bold;">Trail_Ridge</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     │   └── <span style="color: #0000BB; font-weight: bold;">Trail_Ridge-bw</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     └── <span style="color: #0000BB; font-weight: bold;">brddat</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         └── stations.csv</span>
 <span class="r-in"><span><span class="co">##--------------------------</span></span></span>
 <span class="r-in"><span><span class="co">##-- Stations database</span></span></span>
 <span class="r-in"><span><span class="co">##-- in non-default location.</span></span></span>
@@ -188,23 +181,24 @@ Two key value parameters that are always required are listed below.  For some fu
 <span class="r-in"><span><span class="fu">fs</span><span class="fu">::</span><span class="fu"><a href="https://fs.r-lib.org/reference/dir_tree.html" class="external-link">dir_tree</a></span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #0000BB; font-weight: bold;">.</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> └── <span style="color: #0000BB; font-weight: bold;">Aviary</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     ├── <span style="color: #0000BB; font-weight: bold;">Cedar</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     │   └── <span style="color: #0000BB; font-weight: bold;">Cedar-puc</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     ├── <span style="color: #0000BB; font-weight: bold;">Cedar_Cottage</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     │   └── <span style="color: #0000BB; font-weight: bold;">Cedar_Cottage-puc</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     ├── <span style="color: #0000BB; font-weight: bold;">Munn</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     │   └── <span style="color: #0000BB; font-weight: bold;">Munn-bw</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     │       └── <span style="color: #0000BB; font-weight: bold;">detections</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     ├── <span style="color: #0000BB; font-weight: bold;">Trailridge</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     │   └── <span style="color: #0000BB; font-weight: bold;">Trailridge-bw</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     ├── <span style="color: #0000BB; font-weight: bold;">Trail_Ridge</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     │   └── <span style="color: #0000BB; font-weight: bold;">Trail_Ridge-bw</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     └── <span style="color: #0000BB; font-weight: bold;">brddat</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         └── stations.csv</span>
 <span class="r-in"><span><span class="co">##--------------------------</span></span></span>
 <span class="r-in"><span><span class="co">##-- Unregistered station.</span></span></span>
 <span class="r-in"><span><span class="co">##-- No directory created.</span></span></span>
 <span class="r-in"><span><span class="co">##--------------------------</span></span></span>
 <span class="r-in"><span><span class="va">myparm</span><span class="op">=</span><span class="fu"><a href="stns_p.html">stns_p</a></span><span class="op">(</span><span class="st">"Unknown"</span>,<span class="st">"puc"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Station file Aviary/brddat/stations.csv was not found"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Warning: A station with KEY of "Unknown" and a source of "puc" was not found in the stations database</span>
 <span class="r-in"><span><span class="fu">stn_fldr</span><span class="op">(</span><span class="va">myparm</span><span class="op">)</span><span class="op">-&gt;</span><span class="va">thepath</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] Station file 'Aviary/brddat/stations.csv' not found. </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] Setting station name to "Unknown" using the station key value 'myparms$mykey' </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Station not found in stations file 'Aviary/brddat/stations.csv'"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] Setting station name to "Unknown" using 'myparms$Stn_key' </span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">'The path: "'</span>,<span class="va">thepath</span>,<span class="st">'"'</span>,sep<span class="op">=</span><span class="st">""</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> The path: "Aviary/Unknown/Unknown-puc"</span>
 <span class="r-in"><span></span></span>

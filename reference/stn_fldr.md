@@ -83,7 +83,6 @@ Folder path for a station's data in the form
 ## Examples
 
 ``` r
-#> Error: [ENOENT] Failed to copy '' to 'Aviary/brddat/stations.csv': no such file or directory
 ##--------------------------
 ##-- Initial directory structure
 ##--------------------------
@@ -91,6 +90,7 @@ fs::dir_tree()
 #> .
 #> └── Aviary
 #>     └── brddat
+#>         └── stations.csv
 ##--------------------------
 ##--Folder for station registered
 ##-- in stations database at
@@ -98,76 +98,69 @@ fs::dir_tree()
 ##--  Create directory.
 ##--------------------------
 myparm=stns_p("Cedar","puc")
-#> [1] "Station file Aviary/brddat/stations.csv was not found"
 stn_fldr(myparm,setDir=TRUE)->thepath
-#> [1] Station file 'Aviary/brddat/stations.csv' not found. 
-#> [1] Setting station name to "Cedar" using the station key value 'myparms$mykey' 
-#> [1] "New data directory created: Aviary/Cedar/Cedar-puc"
+#> [1] "New data directory created: Aviary/Cedar_Cottage/Cedar_Cottage-puc"
 cat('The path: "',thepath,'"',sep="")
-#> The path: "Aviary/Cedar/Cedar-puc"
+#> The path: "Aviary/Cedar_Cottage/Cedar_Cottage-puc"
 fs::dir_tree()
 #> .
 #> └── Aviary
-#>     ├── Cedar
-#>     │   └── Cedar-puc
+#>     ├── Cedar_Cottage
+#>     │   └── Cedar_Cottage-puc
 #>     └── brddat
+#>         └── stations.csv
 ##--------------------------
 ##-- Get path for new station, but
 ##-- don't create the directory
 ##--------------------------
 myparm=stns_p("Trailridge","bw")
-#> [1] "Station file Aviary/brddat/stations.csv was not found"
 stn_fldr(myparm,sbfldr="archive")->thepath
-#> [1] Station file 'Aviary/brddat/stations.csv' not found. 
-#> [1] Setting station name to "Trailridge" using the station key value 'myparms$mykey' 
 cat('The path: "',thepath,'"',sep="")
-#> The path: "Aviary/Trailridge/Trailridge-bw/archive"
+#> The path: "Aviary/Trail_Ridge/Trail_Ridge-bw/archive"
 fs::dir_tree()
 #> .
 #> └── Aviary
-#>     ├── Cedar
-#>     │   └── Cedar-puc
+#>     ├── Cedar_Cottage
+#>     │   └── Cedar_Cottage-puc
 #>     └── brddat
+#>         └── stations.csv
 ##--------------------------
 ##-- Create the directory
 ##--------------------------
 stn_fldr(myparm,setDir=TRUE)->thepath
-#> [1] Station file 'Aviary/brddat/stations.csv' not found. 
-#> [1] Setting station name to "Trailridge" using the station key value 'myparms$mykey' 
-#> [1] "New data directory created: Aviary/Trailridge/Trailridge-bw"
+#> [1] "New data directory created: Aviary/Trail_Ridge/Trail_Ridge-bw"
 cat('The path: "',thepath,'"',sep="")
-#> The path: "Aviary/Trailridge/Trailridge-bw"
+#> The path: "Aviary/Trail_Ridge/Trail_Ridge-bw"
 fs::dir_tree()
 #> .
 #> └── Aviary
-#>     ├── Cedar
-#>     │   └── Cedar-puc
-#>     ├── Trailridge
-#>     │   └── Trailridge-bw
+#>     ├── Cedar_Cottage
+#>     │   └── Cedar_Cottage-puc
+#>     ├── Trail_Ridge
+#>     │   └── Trail_Ridge-bw
 #>     └── brddat
+#>         └── stations.csv
 ##--------------------------
 ##-- New station with subfolder
 ##-- with directory structure saved
 ##--------------------------
 myparm=stns_p("Munn","bw")
-#> [1] "Station file Aviary/brddat/stations.csv was not found"
 stn_fldr(myparm,sbfldr="detections",setDir=TRUE)->thepath
-#> [1] Station file 'Aviary/brddat/stations.csv' not found. 
-#> [1] Setting station name to "Munn" using the station key value 'myparms$mykey' 
 #> [1] "New data directory created: Aviary/Munn/Munn-bw/detections"
 cat('The path: "',thepath,'"',sep="")
 #> The path: "Aviary/Munn/Munn-bw/detections"
 fs::dir_tree()
 #> .
 #> └── Aviary
-#>     ├── Cedar
-#>     │   └── Cedar-puc
+#>     ├── Cedar_Cottage
+#>     │   └── Cedar_Cottage-puc
 #>     ├── Munn
 #>     │   └── Munn-bw
 #>     │       └── detections
-#>     ├── Trailridge
-#>     │   └── Trailridge-bw
+#>     ├── Trail_Ridge
+#>     │   └── Trail_Ridge-bw
 #>     └── brddat
+#>         └── stations.csv
 ##--------------------------
 ##-- Stations database
 ##-- in non-default location.
@@ -181,23 +174,24 @@ cat('The path: "',thepath,'"',sep="")
 fs::dir_tree()
 #> .
 #> └── Aviary
-#>     ├── Cedar
-#>     │   └── Cedar-puc
+#>     ├── Cedar_Cottage
+#>     │   └── Cedar_Cottage-puc
 #>     ├── Munn
 #>     │   └── Munn-bw
 #>     │       └── detections
-#>     ├── Trailridge
-#>     │   └── Trailridge-bw
+#>     ├── Trail_Ridge
+#>     │   └── Trail_Ridge-bw
 #>     └── brddat
+#>         └── stations.csv
 ##--------------------------
 ##-- Unregistered station.
 ##-- No directory created.
 ##--------------------------
 myparm=stns_p("Unknown","puc")
-#> [1] "Station file Aviary/brddat/stations.csv was not found"
+#> Warning: A station with KEY of "Unknown" and a source of "puc" was not found in the stations database
 stn_fldr(myparm)->thepath
-#> [1] Station file 'Aviary/brddat/stations.csv' not found. 
-#> [1] Setting station name to "Unknown" using the station key value 'myparms$mykey' 
+#> [1] "Station not found in stations file 'Aviary/brddat/stations.csv'"
+#> [1] Setting station name to "Unknown" using 'myparms$Stn_key' 
 cat('The path: "',thepath,'"',sep="")
 #> The path: "Aviary/Unknown/Unknown-puc"
 
