@@ -2,9 +2,9 @@
 % Please edit documentation in R/dtcts_mo_sv.R
 \name{dtcts_mo_sv}
 \alias{dtcts_mo_sv}
-\title{Save one month of data}
+\title{Save one month of bird listening station data}
 \usage{
-dtcts_mo_sv(myparms, mydbfile = "")
+dtcts_mo_sv(myparms, mydbfile = "", svCSV = TRUE, svRDS = TRUE)
 }
 \arguments{
 \item{myparms}{A \code{list} containing parameters for functions accessing data for physical bird listening stations.  See help for '\code{\link[=stns_p]{stns_p()}}' for information on the contents of the parameter list.
@@ -20,15 +20,72 @@ Two key value parameters that are always required are listed below.  For some fu
 }}
 
 \item{mydbfile}{File name and path of a BirdNET-PI SQLite database.  The default value of an empty string \code{""} results in an '\code{open.file()}' dialogue.}
+
+\item{svCSV}{A \code{boolean}, when TRUE the function will save a ".csv" file of the downloaded data.}
+
+\item{svRDS}{A \code{boolean}, when TRUE the function will save an ".rds" file of the downloaded data.}
 }
 \value{
 myparms with downloaded data attached
 }
 \description{
-Save one month of data
+Calls functions to query a PUC or BirdNET-Pi database for one month of data.
+BirdNET-PI can be sourced either directly from an SQLite database (\code{src} = \emph{"pi"}) or from birdweather.com (\code{src} = \emph{"bw"}).
+PUC data is obtained from birdweather.com (\code{src} = "puc"). \if{html}{\out{<br>}}\if{html}{\out{<br>}}
+When \code{src} = \emph{"pi"}, \code{mydbfile} can be used to specify a name and path of a BirdNET-PI SQLite database to load. The default value for \code{mydbfile} of an empty string "" results in an 'open.file()' dialogue.
+Once data are downloaded they are attached to the \code{myparms} list variable \code{brdfrm}.
+Downloaded data are also saved as a dataframe as ".csv" and ".rsd" files, depending on the settings
+of the \code{svCSV} and \code{svRDS} arguments.
+\itemize{
+\item A CSV file is saved in an "archives-csv" subfolder.
+\item An RSD file is saved in an "archives" subfolder
+}
 }
 \examples{
-x =3
-y=12
+\dontshow{
+##--------------------------
+##-- setup temp directory
+##--------------------------
+old_wd <- getwd()
+tmp_dir <- tempfile("example_")
+dir.create(tmp_dir)
+setwd(tmp_dir)
+dir.create("Aviary/brddat", recursive = TRUE)
+myfile=system.file("extdata/Munn_2025_sub.db", package = "brdstns")
+mystns=system.file("extdata/stations.csv", package = "brdstns")
+fs::file_copy(mystns, "Aviary/brddat/stations.csv", overwrite = TRUE)
+}
+
+##--------------------------
+##-- Aviary parameter list and data directories before downloading and saving data
+##--------------------------
+fs::dir_tree()
+myparms=stns_p("Munn","pi",myyr=2025,mymo=6)
+str(myparms, max.level = 1,digits.d=7, vec.len = 2)
+##--------------------------
+##-- Aviary parameter list after downloading data
+##--------------------------
+dtcts_mo_sv(myparms,mydbfile=myfile)->myparms
+str(myparms, max.level = 1,digits.d=7, vec.len = 2)
+##--------------------------
+##-- Aviary data directories after saving example download
+##--------------------------
+fs::dir_tree()
+myBirds=myparms$brdfrm
+##--------------------------
+##-- Two arbitrarily chosen rows of the downloaded data (in column form)
+##--------------------------
+str(myBirds[c(25,39),], max.level = 1,digits.d=7, vec.len = 2)
+
+\dontshow{
+unlink("Aviary", recursive = TRUE)
+setwd(old_wd)
+unlink(tmp_dir, recursive = TRUE)
+
+##--------------------------
+##-- remove temp directory
+##--------------------------
+
+}
 
 }

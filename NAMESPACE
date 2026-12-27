@@ -61,7 +61,8 @@ importFrom(RSQLite,
 )
 importFrom(fs,
   dir_copy,
-  dir_tree
+  dir_tree,
+  file_copy
 )
 importFrom(ghql,
   GraphqlClient,

@@ -9,8 +9,8 @@
 #' - The RSD file is saved in an "archives" subfolder
 #'
 #' @inheritParams stns_add_p
-#' @param svCSV A `boolean` when TRUE the function will save a ".csv" file of the download data.
-#' @param svRDS A `boolean` when TRUE the function will save an ".rds" file of the download data.
+#' @param svCSV A `boolean`, when TRUE the function will save a ".csv" file of the downloaded data.
+#' @param svRDS A `boolean`, when TRUE the function will save an ".rds" file of the downloaded data.
 # #' @param myparms List of parameters defining data to be saved as well as raw file of monthly data
 #' @details
 #' - **Optional parameters for '`myparms`'** (see [stns_p()])**:**
@@ -20,7 +20,7 @@
 #' @returns Parameter list as pass through
 #'
 #' @seealso [stns_p()]
-#' @noRd
+# #' @noRd
 dtcts_arch <-function(myparms,svCSV=TRUE,svRDS=TRUE){
   myBirds=myparms$brdfrm
     ##---------------------
