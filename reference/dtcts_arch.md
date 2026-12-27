@@ -10,7 +10,7 @@ subfolders to the listening station folder as ".csv" and ".rsd" files.
 ## Usage
 
 ``` r
-dtcts_arch(myparms)
+dtcts_arch(myparms, svCSV = TRUE, svRDS = TRUE)
 ```
 
 ## Arguments
@@ -44,26 +44,33 @@ dtcts_arch(myparms)
     - *"puc"*: A PUC station with a data source downloaded using the
       GraphQL API functions in this package.
 
+- svCSV:
+
+  A `boolean`, when TRUE the function will save a ".csv" file of the
+  downloaded data.
+
+- svRDS:
+
+  A `boolean`, when TRUE the function will save an ".rds" file of the
+  downloaded data.
+
 ## Value
 
 Parameter list as pass through
 
 ## Details
 
-- **Additional required parameters for '*myparms*'** (see
+- **Optional parameters for '`myparms`'** (see
   [`stns_p()`](https://kmoloney.github.io/brdstns/reference/stns_p.md))**:**
 
-  - **myyr** - An `integer` that selects a year of data to processs.
+  - `myyr` - An `integer` that selects a year of data to processs. It is
+    used in construcing the file name for the saved file. Can be used
+    even if `mymo`=0
 
-  - **mymo** - An `integer` that selects a month of data to process.
+  - `mymo` - An `integer` that selects a month of data to process. It is
+    used in construcing the file name for the saved file and requires a
+    valid value for `myyr`.
 
 ## See also
 
 [`stns_p()`](https://kmoloney.github.io/brdstns/reference/stns_p.md)
-
-## Examples
-
-``` r
-myparms=stns_p("Munn","bw",myyr=2024,mymo=3)
-#> [1] "Station file Aviary/brddat/stations.csv was not found"
-```

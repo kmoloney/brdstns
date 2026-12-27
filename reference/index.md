@@ -2,6 +2,9 @@
 
 ## All functions
 
+- [`dtcts_arch()`](https://kmoloney.github.io/brdstns/reference/dtcts_arch.md)
+  : Saves a month of raw bird song data to archive folders
+
 - [`dtcts_fldr_fnm()`](https://kmoloney.github.io/brdstns/reference/dtcts_fldr_fnm.md)
   : Filename with relative path
 
@@ -12,7 +15,7 @@
   : Download a month of listening station data
 
 - [`dtcts_mo_sv()`](https://kmoloney.github.io/brdstns/reference/dtcts_mo_sv.md)
-  : Save one month of data
+  : Save one month of bird listening station data
 
 - [`dtcts_qvars_mo()`](https://kmoloney.github.io/brdstns/reference/dtcts_qvars_mo.md)
   : Set variables for call to GraphQL
