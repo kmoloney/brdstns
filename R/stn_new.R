@@ -6,7 +6,7 @@
 ##-----------------------
 ##---  STN_GQL
 ##-----------------------
-# 1) STN_NEW_GQL: Download and format a bird listening station information using GraphQL for a "puc" or "bw" station
+# 1) STN_NEW_GQL: Download and format a bird listening station information using GraphQL for a "puc" and "bw" station
 # 2) STN_DWN_GQL: Download bird listening station information for "puc" or "bw"
 ##########################
 ##-----------------------
@@ -21,10 +21,10 @@
 ###---------------------###
 
 ###-----------
-# STN_NEW_GQL: Download and format a bird listening station information using GraphQL for a "puc" or "bw" station
+# STN_NEW_GQL: Download and format a bird listening station information using GraphQL for a "puc" and "bw" stations.
 ###-----------
 
-#' Download and format a bird listening station information using GraphQL
+#' Download, format and add bird listening station information using the GraphQL API for "puc" and "bw" stations.
 #'
 #' Downloads bird listening station data from birdweather.com using the [GraphQL API](https://app.birdweather.com/api/index.html) and formats it for "stations.csv" database. The [stns_add()] function should be used for saving this information to the "stations.csv" database.
 #'
@@ -68,7 +68,7 @@ stn_new_gql<-function(mykey,mysrc,myid,mystation="", stnsf=""){
 # STN_DWN_GQL: Download bird listening station information for "puc" or "bw"
 ###-----------
 
-#' Download bird listening station information for "puc" or "bw"
+#' Download bird listening station information using the GraphQL API for "puc" and "bw" stations.
 #'
 #' The download is done from the [Birdweather.com](https://app.birdweather.com/api/index.html) database files using GraphQL.
 #'
@@ -123,7 +123,7 @@ stn_dwn_gql<-function(stnid){
 ###-----------
 # STN_NEW_SQL: Get SQLite station info from db file
 ###-----------
-#' Get SQLite station info from db file
+#' Download, format and add bird listening station information from an SQLite database for a "pi" station.
 #'
 #' @param mykey station key which is used to pull the full station name from the "stations.csv" file. Usually station name or shortened station name. See 'stn_station_p()' for details.
 # #' @param myid ID obtained from birdweather.com

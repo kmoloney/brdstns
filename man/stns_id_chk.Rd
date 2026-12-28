@@ -2,7 +2,7 @@
 % Please edit documentation in R/stns_chk.R
 \name{stns_id_chk}
 \alias{stns_id_chk}
-\title{Station ID exists}
+\title{Check if station ID exists in the stations database}
 \usage{
 stns_id_chk(myid, stnsf = "")
 }

@@ -2,7 +2,7 @@
 % Please edit documentation in R/dtcts_mo_sv.R
 \name{dtcts_mo_sv}
 \alias{dtcts_mo_sv}
-\title{Save one month of bird listening station data}
+\title{Download and save a month of listening station data}
 \usage{
 dtcts_mo_sv(myparms, mydbfile = "", svCSV = TRUE, svRDS = TRUE)
 }

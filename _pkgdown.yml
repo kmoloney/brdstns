@@ -1,4 +1,142 @@
 url: https://kmoloney.github.io/brdstns/
 template:
   bootstrap: 5
+toc:
+  depth: 3
+includes:
+    in_header: |
+      <style>
+       /* 1. Main section (h2) description font size */
+        .template-reference-index h2 + .section-desc,
+        .template-reference-index h2 + .section-desc p {
+          font-size: 16pt;
+        }
 
+        /* 2. Subtitle (h3) description font size & indentation */
+        .template-reference-index h3 + .section-desc,
+        .template-reference-index h3 + .section-desc p {
+          font-size: 14pt;
+          margin-left: 1.5rem;
+        }
+        /* 1. Indent main-page subtitles (h3) and their descriptions */
+        .template-reference-index h3,
+        .template-reference-index h3 + .section-desc {
+          padding-left: 1.5rem;
+        }
+
+        /* 2. Indent function rows (<dl>) under subtitles */
+        .template-reference-index dl {
+          padding-left: 3rem;
+        }
+
+        /* 3. Keep nested subheadings visible and indented in the right-sidebar TOC */
+        #toc .nav .nav {
+          display: block;
+          padding-left: 1rem;
+        }
+        #toc .nav .nav > li > a {
+          font-size: 0.9em;
+        }
+
+      </style>
+reference:
+
+  - title: "Stations Database Management."
+    desc: "Functions managing and accessing the 'stations.csv' file,
+    which contains information defining each individual bird listening station
+    entered into the database."
+
+  - subtitle: "Database root"
+    desc: "Root folder for storing bird listening stations database files and data.
+    By default the root folder is located in the working directory."
+    contents:
+      - stnsroot
+
+  - subtitle: "Add stations"
+    contents:
+       - stns_add_p
+       - stns_add
+       - stn_dwn_gql
+       - stn_new_gql
+       - stn_new_sql
+
+  - subtitle: "Access stations database"
+  - contents:
+     - stns_db_p
+     - stns_db
+     - stns_db_chk
+     - stns_fp
+
+  - subtitle: "Check database entries"
+  - contents:
+     - stns_id_chk
+     - stns_iso_date
+     - stns_stn_chk_p
+     - stns_stn_chk
+     - stns_stnkey_chk
+
+
+  - title: "Individual Station Information and Access"
+    desc: "Functions for accessing and setting entries
+    for individual listening stations from the stations database."
+  - subtitle: "Get station information"
+    contents:
+      - stn_dfentry
+      - stn_coord
+      - stn_dfrow
+      - stn_dtFirst
+      - stn_dtLast
+      - stn_geof
+      - stn_id_p
+      - stn_id
+      - stn_station_p
+      - stn_station
+      - stn_sublocs_p
+      - stn_sublocs
+
+  - subtitle: "Set station information"
+    contents:
+      - stn_coord_set
+      - stn_dtLast_set
+      - stn_geof_set
+
+
+
+
+  - title: "Getting Detection Data"
+    desc: "Download and save detection data from individual listening stations."
+
+  - subtitle: "Download/save month of data"
+    contents:
+      - dtcts_arch
+      - dtcts_mo
+      - dtcts_mo_sv
+ #     - dtcts_qvars_mo
+
+  - subtitle: "Database queries"
+    contents:
+      - gql_dtcts_mo
+ #     - gql_dwn
+      - sql_dtcts_mo_p
+      - sql_dtcts_mo
+      - sql_dwn
+
+  - title: "Folder and filename paths"
+
+  - subtitle: "Stations database"
+    contents:
+      - stn_fldr
+ #     - stn_fldr_bld
+  #    - stn_fnm_bld
+
+  - subtitle: "Detection data"
+    contents:
+      - dtcts_fldr_fnm
+      - dtcts_fnm
+
+  - title: "Parameter List"
+    desc: "A list of arguments for database management and downloads."
+    contents:
+      - stns_p
+      - p_mo_chk
+      - p_yr_chk

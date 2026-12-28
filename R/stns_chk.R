@@ -12,7 +12,7 @@
 ###-- DB: Stns_chk_db: Check to see if the Stations.csv FILE is found
 ###-----------------------
 
-#' Check for stations database file
+#' Check if stations database file exists
 #'
 #' Checks to determine if the stations database file exists. Default is to check *'Aviary/brddat/stations.csv'*
 #'
@@ -42,7 +42,7 @@ stns_db_chk<-function(stnsf=""){
 ###-- ID: Stns_chk_id: Check to see if ID exists in stations.csv
 ###-----------------------
 
-#' Station ID exists
+#' Check if station ID exists in the stations database
 #'
 #' Check to see if a specific station ID exists in the *'stations.csv'* database file
 #'
@@ -74,7 +74,7 @@ stns_id_chk<-function(myid,stnsf=""){
 ###-- STNKEY: Stns_stnkey_chk: Check to see if station KEY exists in stations.csv
 ###-----------------------
 
-#' Station KEY exists
+#' Check if station KEY exists
 #'
 #' Check to see if a specific station key exists in the *'stations.csv'* database file
 #'
@@ -136,7 +136,7 @@ stns_src_chk<-function(mysrc){
   #-- Stns_chk_stnp: parameter list version
   #---------
 
-#' Station entry exists in stations' database
+#' Check if station entry exists in stations' database using a parameter list as an argument
 #'
 #' Tests for station's existence in *'stations.csv'* based on a specific combination of a station's key *'mykey'* and source *'mysrc'* values. It is a wrapper for the *'stns_stn_chk()'* fucntion that doesn't use a parmeter list as an argument.
 #'
@@ -167,7 +167,7 @@ stns_stn_chk_p<-function(myparms,stnsf=""){
   #---------
 
 
-#' Station entry exists in stations' database
+#' Check if station entry exists in stations' database using individual arguments
 #'
 #' Tests for station's existence in *'stations.csv'* based on a specific combination of a station's key *'mykey'* and source *'mysrc'* values.
 #'

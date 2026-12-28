@@ -1,4 +1,4 @@
-#' Global root
+#' Global root folder to hold bird listening station information and data
 #'
 #' Default root directory for storing bird listening station data output
 #' @format ## `stnsroot`

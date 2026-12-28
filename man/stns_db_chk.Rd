@@ -2,7 +2,7 @@
 % Please edit documentation in R/stns_chk.R
 \name{stns_db_chk}
 \alias{stns_db_chk}
-\title{Check for stations database file}
+\title{Check if stations database file exists}
 \usage{
 stns_db_chk(stnsf = "")
 }

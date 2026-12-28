@@ -13,7 +13,7 @@
 ###-- Stns_db: individual arguments version for loading stations database file
 ###-----------------------
 
-#' Get listening stations database
+#' Get listening stations database using individual arguments
 #'
 #' Loads information for the bird listening stations that have been added to the "stations.csv " database by the [stns_add()] or [stns_add_p()] functions.
 #'
@@ -107,7 +107,7 @@ stns_db <- function(stnsf="",mssgs=FALSE){
 ###-----------------------
 
 
-#' Get listening stations database (parameter list version)
+#' Get listening station database using a parameter list as an argument
 #'
 #' Loads information for the bird listening stations that have been added to the "stations.csv " database by the [stns_add()] or [stns_add_p()] functions.
 #'

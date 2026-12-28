@@ -2,7 +2,7 @@
 % Please edit documentation in R/stn_vals_get_set.R
 \name{stn_station_p}
 \alias{stn_station_p}
-\title{Get full station name using parameter list as argument}
+\title{Get the full listening station name from the stations database using a parameter list as the argument}
 \usage{
 stn_station_p(myparms, stnsf = "")
 }

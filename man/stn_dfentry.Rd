@@ -2,7 +2,7 @@
 % Please edit documentation in R/stn_vals_get_set.R
 \name{stn_dfentry}
 \alias{stn_dfentry}
-\title{Retrieves row of a stations database entry for a bird listening station}
+\title{Get a listening station's database entry as a single row dataframe from the stations database}
 \usage{
 stn_dfentry(mykey, mysrc, stnsf = "", mssgs = TRUE)
 }

@@ -2,7 +2,7 @@
 % Please edit documentation in R/stn_vals_get_set.R
 \name{stn_id_p}
 \alias{stn_id_p}
-\title{Get ID value for a bird listening station}
+\title{Get the ID value for a bird listening station from the stations database using a parameter list as an argument}
 \usage{
 stn_id_p(myparms, mssgs = TRUE)
 }

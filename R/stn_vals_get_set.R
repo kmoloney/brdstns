@@ -32,7 +32,7 @@
 ###-- STN_COORD: Get LAT/LON Coordinates for a station
 ###--------------------
 
-#' Gets gps coordinates for a station
+#' Gets Lat/Lon coordinates for a listening station
 #'
 #' Gets coordinates for a bird listening station from the "stations.csv" filed and returns them as a list.
 #'
@@ -60,7 +60,7 @@ stn_coord<-function(mykey,mysrc,stnsf=""){
 ###-- STN_COORD_SET: function to new Lat/Lon values for a station in "stations.csv"
 ###--------------------
 
-#' Change Lat/Lon Coordinates
+#' Set Lat/Lon Coordinates for a listening station
 #'
 #' Changes Lat/Lon coordinates for a listening station in the "stations.csv" stations' database and saves the results to disk.
 #'
@@ -187,7 +187,7 @@ stn_dtFirst<-function(mykey,mysrc,stnsf="",mssgs=FALSE){
 ###--------------------
 
 
-#' Get last detection date for a data station from the indicated source.
+#' Get the last detection date for a bird listening station listed in the stations database
 #'
 #' The last date is initially obtained from the information available at the time of adding the station. It will be updated when data is downloaded from a later date.
 #'
@@ -220,7 +220,7 @@ stn_dtLast<-function(mykey,mysrc,stnsf="",mssgs=FALSE){
 ###-- STN_dtLAST_SET: function to set latest detection date for a station in "stations.csv".
 ##----------------
 
-#' Change the last date recorded for a station
+#' Set the last date recorded for a listening station in the stations database
 #'
 #' Changes the last date available for a listening station in the "stations.csv" stations' database and saves the results to disk. See [stns_db] for more information.
 #'
@@ -313,7 +313,7 @@ stn_dtLast_set<-function(mykey,mysrc,mydtLast,stnsf="",mssgs=TRUE,mychoice=0){
 ##-- Stn_id_p & Stn_id: Retrieves stations ID from 'stations.csv' file
 ##-----------------------
 
-#' Get ID value for a bird listening station
+#' Get the ID value for a bird listening station from the stations database using a parameter list as an argument
 #'
 #'  A station's ID is pulled from *'stations.csv'*, the stations database file, using a parameter list as the argument.  Required parameters in the list for this function are the stations KEY value *'mykey'* and its SOURCE *'mysrc'*
 #'
@@ -341,7 +341,7 @@ stn_id_p<-function(myparms,mssgs=TRUE){
 ###--------------------
 
 
-#' Get ID value for a bird listening station
+#' Get the ID value for a bird listening station from the stations database using indivdual arguments
 #'
 #' A station's ID is pulled from *'stations.csv'*, the stations database file, using the station's KEY *'mykey'* and SOURCE *'mysrc'* values.
 #'
@@ -379,7 +379,7 @@ stn_id<-function(mykey,mysrc,stnsf="",mssgs=TRUE){
 #-- STN_GEOF: Individual arguments version
 #---------------
 
-#' Gets the geof value for a specific station
+#' Get the geofence value for a listening station from the stations database
 #'
 #' @param mykey  A `character` vector providing a short name for a specific physical bird listening station. Used as a KEY value for database searches.
 #' @param mysrc  A short `character` vector of the data source type being used. *Possible values are:*
@@ -410,7 +410,7 @@ stn_geof<-function(mykey,mysrc,stnsf="",mssgs=FALSE){
 ###-- STN_GEOF_SET: function to set new GeoF value for a station in "stations.csv"
 ###--------------------
 
-#' Change the geofence for a station
+#' Set the geofence value for a listening station in the stations database
 #'
 #' Changes the GeoF value for a listening station in the "stations.csv" stations' database and saves the results to disk. See [stns_db] for more information.
 #'
@@ -495,7 +495,7 @@ stn_geof_set<-function(mykey,mysrc,mygeof=-2,stnsf="",mssgs=TRUE,mychoice=0){
 ###-- STN_DFROW: function to retrieve row number of a station in "stations.csv"
 ###--------------------
 
-#' Get row number of station
+#' Get the row number of a listening station in the stations database
 #'
 #' Retrieves the row of a station's from the stations data base file
 #'
@@ -531,7 +531,7 @@ stn_dfrow<-function(mykey,mysrc, stnsf=""){
 ###############################
 
 
-#' Retrieves row of a stations database entry for a bird listening station
+#' Get a listening station's database entry as a single row dataframe from the stations database
 #'
 #' Station entry is retrieved for a unique combination of station KEY *'mykey'* and SRC *'mysrc'*.
 #'brdstns package.
@@ -574,7 +574,7 @@ stn_dfentry<-function(mykey,mysrc,stnsf="",mssgs=TRUE){
 ###-- STN_STATION_P: Extracts a full station name using parameter list
 ###-----------------------
 
-#' Get full station name using parameter list as argument
+#' Get the full listening station name from the stations database using a parameter list as the argument
 #'
 #' Extracts a full station name from a locally stored "station.csv" database file using values for the key ('*Stn_key*') and src ('*Src*') associated with the unique station
 #'
@@ -633,7 +633,7 @@ stn_station_p <- function(myparms,stnsf=""){
 ###-- STN_STATION: extract a station's full name from stations.csv
 ###--------------------
 
-#' Get full station name
+#' Get the full listening station name from the stations database using individual arguments
 #'
 #' Extracts a full station name from a locally stored "station.csv" database file using values for the key ('*Stn_key*') and src ('*Src*') associated with the unique station
 #'
@@ -669,7 +669,7 @@ stn_station<-function(mykey,mysrc,myroot="",stnsf=""){
 #-- Sublocs: Parameterized version
 #---------------
 
-#' Get `sublocs` setting for station
+#' Get the sublocation setting for a listening station using a parameter list as the argument
 #'
 #' The sublocs setting indicates whether or not a listening station has detections from multiple locations.
 #' \[**Note**: In a future implementation this will indicate the existence of a locations database file that
@@ -702,7 +702,7 @@ stn_sublocs_p<-function(myparms,mssgs=TRUE){
 #-- Sublocs: Individual arguments version
 #---------------
 
-#' Get `sublocs` setting for station
+#'  Get the sublocation setting for a listening station using individual arguments
 #'
 #' The sublocs setting indicates whether or not a listening station has detections from multiple locations.
 #' \[**Note**: In a future implementation this will indicate the existence of a locations database file that

@@ -2,7 +2,7 @@
 % Please edit documentation in R/stn_vals_get_set.R
 \name{stn_station}
 \alias{stn_station}
-\title{Get full station name}
+\title{Get the full listening station name from the stations database using individual arguments}
 \usage{
 stn_station(mykey, mysrc, myroot = "", stnsf = "")
 }

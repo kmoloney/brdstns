@@ -16,8 +16,8 @@
 #' @param testT Data frome to adjust to correct column headrs and timestamp format for brdbrain data
 #'
 #' @returns Corrected dataframe
-#  @export
 #' @noRd
+#  @export
 .dtcts_gql_dfset<-function(testT){
   myBirds <- data.frame(
     Timestamp=testT$timestamp,

@@ -2,7 +2,7 @@
 % Please edit documentation in R/stn_vals_get_set.R
 \name{stn_dtLast_set}
 \alias{stn_dtLast_set}
-\title{Change the last date recorded for a station}
+\title{Set the last date recorded for a listening station in the stations database}
 \usage{
 stn_dtLast_set(mykey, mysrc, mydtLast, stnsf = "", mssgs = TRUE, mychoice = 0)
 }

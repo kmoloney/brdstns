@@ -8,7 +8,7 @@
 ###-- GQL_DWN: Performs a GraphQL query on the birdweather.com databases
 ###-----------------------
 
-#' Performs a GraphQL query on the birdweather.com databases
+#' Performs a general GraphQL query on the birdweather.com databases
 #'
 #' Detections are downloaded over a series of dates determined by the 'vars' passed as an argument
 #'
@@ -21,19 +21,19 @@
 #' @importFrom jsonlite fromJSON
 #' @importFrom tibble as_tibble
 #' @returns dataframe of downlaoded data
-#'
+#' @noRd
 #' @seealso
 #' - [stn_id()] - for more info on station ids
-#' @export
+# #' @export
 #'
-#' @examples
-#' stnf=system.file("extdata/stations.csv", package = "brdstns")
-#' myparms=stns_p(mykey = "Munn", mysrc ="bw",myyr=2025,mymo=11,mystnsf=stnf)
-#'myIDs=c(stn_id_p(myparms,mssgs=FALSE))
-#'q_vars=dtcts_qvars_mo(myparms$myyr,myparms$mymo,myIDs)
-#' if (interactive()) {
-#'gql_dwn(myQ=.dtcts_q,myvars=q_vars)->myDtctsOut
-#' }
+# #' @examples
+# #' stnf=system.file("extdata/stations.csv", package = "brdstns")
+# #' myparms=stns_p(mykey = "Munn", mysrc ="bw",myyr=2025,mymo=11,mystnsf=stnf)
+# #'myIDs=c(stn_id_p(myparms,mssgs=FALSE))
+# #'q_vars=dtcts_qvars_mo(myparms$myyr,myparms$mymo,myIDs)
+# #' if (interactive()) {
+# #'gql_dwn(myQ=.dtcts_q,myvars=q_vars)->myDtctsOut
+# #' }
 gql_dwn<-function(myQ,myvars){
   ###----
   ###---- Intiate connection

@@ -2,7 +2,7 @@
 % Please edit documentation in R/stns_get.R
 \name{stns_db}
 \alias{stns_db}
-\title{Get listening stations database}
+\title{Get listening stations database using individual arguments}
 \usage{
 stns_db(stnsf = "", mssgs = FALSE)
 }

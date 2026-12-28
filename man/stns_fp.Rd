@@ -2,7 +2,7 @@
 % Please edit documentation in R/stns_util.R
 \name{stns_fp}
 \alias{stns_fp}
-\title{Path to stations database file}
+\title{Set path and filename to stations database file}
 \usage{
 stns_fp(stnsf = "", root = "")
 }

@@ -2,7 +2,7 @@
 % Please edit documentation in R/stns_add.R
 \name{stns_add_p}
 \alias{stns_add_p}
-\title{Add station to stations' database using parameter list as argument}
+\title{Add station to stations' database using a parameter list as an argument}
 \usage{
 stns_add_p(myparms, mystation = "", myquery = TRUE)
 }

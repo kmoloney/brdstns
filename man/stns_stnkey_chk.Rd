@@ -2,7 +2,7 @@
 % Please edit documentation in R/stns_chk.R
 \name{stns_stnkey_chk}
 \alias{stns_stnkey_chk}
-\title{Station KEY exists}
+\title{Check if station KEY exists}
 \usage{
 stns_stnkey_chk(mykey, stnsf = "")
 }

@@ -2,7 +2,7 @@
 % Please edit documentation in R/stn_vals_get_set.R
 \name{stn_geof}
 \alias{stn_geof}
-\title{Gets the geof value for a specific station}
+\title{Get the geofence value for a listening station from the stations database}
 \usage{
 stn_geof(mykey, mysrc, stnsf = "", mssgs = FALSE)
 }
@@ -24,7 +24,7 @@ stn_geof(mykey, mysrc, stnsf = "", mssgs = FALSE)
 The geof value for the station
 }
 \description{
-Gets the geof value for a specific station
+Get the geofence value for a listening station from the stations database
 }
 \examples{
 mystns=system.file("extdata/stations.csv", package = "brdstns")

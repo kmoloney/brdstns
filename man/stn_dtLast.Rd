@@ -2,7 +2,7 @@
 % Please edit documentation in R/stn_vals_get_set.R
 \name{stn_dtLast}
 \alias{stn_dtLast}
-\title{Get last detection date for a data station from the indicated source.}
+\title{Get the last detection date for a bird listening station listed in the stations database}
 \usage{
 stn_dtLast(mykey, mysrc, stnsf = "", mssgs = FALSE)
 }

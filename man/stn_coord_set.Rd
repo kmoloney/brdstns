@@ -2,7 +2,7 @@
 % Please edit documentation in R/stn_vals_get_set.R
 \name{stn_coord_set}
 \alias{stn_coord_set}
-\title{Change Lat/Lon Coordinates}
+\title{Set Lat/Lon Coordinates for a listening station}
 \usage{
 stn_coord_set(
   mykey,

@@ -2,7 +2,7 @@
 % Please edit documentation in R/stn_new.R
 \name{stn_new_sql}
 \alias{stn_new_sql}
-\title{Get SQLite station info from db file}
+\title{Download, format and add bird listening station information from an SQLite database for a "pi" station.}
 \usage{
 stn_new_sql(mykey, mysrc, mystation = "", stnsf = "", myfile = "")
 }
@@ -21,7 +21,7 @@ stn_new_sql(mykey, mysrc, mystation = "", stnsf = "", myfile = "")
 Dataframe of one row containing station description based on the station's SQLite database information.
 }
 \description{
-Get SQLite station info from db file
+Download, format and add bird listening station information from an SQLite database for a "pi" station.
 }
 \examples{
 myname=system.file("extdata/Munn-example.db", package = "brdstns")

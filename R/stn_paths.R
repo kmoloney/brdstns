@@ -12,7 +12,7 @@
 ###-- STN_FLDR: Construct a path name to archive a station's downloaded detections file
 ###-----------------------
 
-#' Folder path for storing a bird listening station's data.
+#' Create a folder path for storing a bird listening station's data based on the station name and source
 #'
 #' Creates a relative path for a folder to contain downloaded bird listening station data and subsequent data transformations, and output of analyses.
 #' The path is built off of the station name and data source.
@@ -138,17 +138,17 @@ stn_fldr<-function(myparms,
 #' - *"pi": * BirdNET-Pi data obtained directly from its SQLite database
 #' - *"bw": *  BirdNET-Pi data obtained by download from Birdweather.com
 #' - *"puc": *  PUC data obtained by download from Birdweather.com
-#'
+#' @noRd
 #' @return Path to a data folder
-#' @export
+# #' @export
 #'
-#' @examples
-#' stn_fldr_bld(myroot="myroot",stn="stn",sfx="sfx",sbfldr="sbfldr")
-#' stn_fldr_bld(stn = "Munn",sbfldr = "archives", sfx = "bw")
-#' stn_fldr_bld(stn = "Munn",sbfldr = "archives")
-#' stn_fldr_bld(stn = "Munn")
-#' stn_fldr_bld()
-#'
+# #' @examples
+# #' stn_fldr_bld(myroot="myroot",stn="stn",sfx="sfx",sbfldr="sbfldr")
+# #' stn_fldr_bld(stn = "Munn",sbfldr = "archives", sfx = "bw")
+# #' stn_fldr_bld(stn = "Munn",sbfldr = "archives")
+# #' stn_fldr_bld(stn = "Munn")
+# #' stn_fldr_bld()
+# #'
 stn_fldr_bld <- function (myroot = "Aviary",stn = "", sfx = "", sbfldr = "")
 {
   fldr_path = myroot
@@ -190,15 +190,15 @@ stn_fldr_bld <- function (myroot = "Aviary",stn = "", sfx = "", sbfldr = "")
 #' @param hdr  Prefix to add to file name
 #' @param sfx  Suffix to add to file name
 #' @param extn File extension type, e.g., ".txt" or ".csv"
-#'
+#' @noRd
 #' @return    File Name including path
-#' @export
+# #' @export
 #'
-#' @examples
-#' stn_fnm_bld(pth="pth",stn="stn", sfx = "sfx",hdr = "hdr",extn=".ext")
-#' stn_fnm_bld("data/Munn/Munn-pi/archives","Munn", sfx = "pi",hdr = "2024-05-12-detections")
-#' stn_fnm_bld(stn = "Munn", sfx = "pi",hdr = "2024-05-12-detections")
-#'
+# #' @examples
+# #' stn_fnm_bld(pth="pth",stn="stn", sfx = "sfx",hdr = "hdr",extn=".ext")
+# #' stn_fnm_bld("data/Munn/Munn-pi/archives","Munn", sfx = "pi",hdr = "2024-05-12-detections")
+# #' stn_fnm_bld(stn = "Munn", sfx = "pi",hdr = "2024-05-12-detections")
+# #'
 stn_fnm_bld <- function ( pth = "", hdr = "",stn ="", sfx = "", extn = ".csv")
 {
   if(sfx != "")sfx = paste("-",sfx,sep="")

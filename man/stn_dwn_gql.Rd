@@ -2,7 +2,7 @@
 % Please edit documentation in R/stn_new.R
 \name{stn_dwn_gql}
 \alias{stn_dwn_gql}
-\title{Download bird listening station information for "puc" or "bw"}
+\title{Download bird listening station information using the GraphQL API for "puc" and "bw" stations.}
 \usage{
 stn_dwn_gql(stnid)
 }

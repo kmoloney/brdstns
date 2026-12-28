@@ -2,7 +2,7 @@
 % Please edit documentation in R/stn_paths.R
 \name{stn_fldr}
 \alias{stn_fldr}
-\title{Folder path for storing a bird listening station's data.}
+\title{Create a folder path for storing a bird listening station's data based on the station name and source}
 \usage{
 stn_fldr(myparms, sbfldr = "", setDir = FALSE)
 }

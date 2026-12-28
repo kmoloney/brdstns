@@ -147,7 +147,7 @@ savestation=newstation
 ###-----------------------
 ###-- Stns_add_p: parameter list version for adding a station to stations database file
 ###-----------------------
-#' Add station to stations' database using parameter list as argument
+#' Add station to stations' database using a parameter list as an argument
 #'
 #' A station is added to stations' database using a parameter list as the main argument (see [stns_p()] for more information).  Parameters must include the KEY values 'myparms$stnkey' and 'myparms$src'.
 #'

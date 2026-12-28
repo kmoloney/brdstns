@@ -2,7 +2,7 @@
 % Please edit documentation in R/stn_vals_get_set.R
 \name{stn_geof_set}
 \alias{stn_geof_set}
-\title{Change the geofence for a station}
+\title{Set the geofence value for a listening station in the stations database}
 \usage{
 stn_geof_set(mykey, mysrc, mygeof = -2, stnsf = "", mssgs = TRUE, mychoice = 0)
 }

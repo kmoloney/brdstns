@@ -2,7 +2,7 @@
 % Please edit documentation in R/dtcts_arch.R
 \name{dtcts_arch}
 \alias{dtcts_arch}
-\title{Saves a month of raw bird song data to archive folders}
+\title{Saves bird detection data to archive folders}
 \usage{
 dtcts_arch(myparms, svCSV = TRUE, svRDS = TRUE)
 }

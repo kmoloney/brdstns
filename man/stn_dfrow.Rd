@@ -2,7 +2,7 @@
 % Please edit documentation in R/stn_vals_get_set.R
 \name{stn_dfrow}
 \alias{stn_dfrow}
-\title{Get row number of station}
+\title{Get the row number of a listening station in the stations database}
 \usage{
 stn_dfrow(mykey, mysrc, stnsf = "")
 }

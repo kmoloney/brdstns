@@ -2,7 +2,7 @@
 % Please edit documentation in R/stns_get.R
 \name{stns_db_p}
 \alias{stns_db_p}
-\title{Get listening stations database (parameter list version)}
+\title{Get listening station database using a parameter list as an argument}
 \usage{
 stns_db_p(myparms, stnsf = "", mssgs = FALSE)
 }

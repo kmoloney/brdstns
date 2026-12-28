@@ -3,7 +3,7 @@
 \docType{data}
 \name{stnsroot}
 \alias{stnsroot}
-\title{Global root}
+\title{Global root folder to hold bird listening station information and data}
 \format{
 \subsection{\code{stnsroot}}{
 

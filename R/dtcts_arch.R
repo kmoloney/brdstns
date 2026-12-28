@@ -1,8 +1,9 @@
+### GOOD TO GO
+
 ########################################
-###--- Index for functions downloading detections using GraphQL
 # 1) DTCTS_ARCH: Saves a month of raw bird song data to archive folders
 ########################################
-#' Saves a month of raw bird song data to archive folders
+#' Saves bird detection data to archive folders
 #'
 #' Downloaded data attached to the 'myparms' list argument is saved in subfolders to the listening station folder as ".csv" and ".rsd" files.
 #' - The CSV file is saved in an "archives-csv" subfolder.

@@ -2,7 +2,7 @@
 % Please edit documentation in R/stn_new.R
 \name{stn_new_gql}
 \alias{stn_new_gql}
-\title{Download and format a bird listening station information using GraphQL}
+\title{Download, format and add bird listening station information using the GraphQL API for "puc" and "bw" stations.}
 \usage{
 stn_new_gql(mykey, mysrc, myid, mystation = "", stnsf = "")
 }

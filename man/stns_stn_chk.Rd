@@ -2,7 +2,7 @@
 % Please edit documentation in R/stns_chk.R
 \name{stns_stn_chk}
 \alias{stns_stn_chk}
-\title{Station entry exists in stations' database}
+\title{Check if station entry exists in stations' database using individual arguments}
 \usage{
 stns_stn_chk(mykey, mysrc, stnsf = "")
 }

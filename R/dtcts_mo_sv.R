@@ -1,4 +1,9 @@
-#' Save one month of bird listening station data
+### GOOD TO GO
+
+########################################
+# 1) DTCTS_MO_SV: Save one month of bird listening station data
+########################################
+#' Download and save a month of listening station data
 #'
 #' Calls functions to query a PUC or BirdNET-Pi database for one month of data.
 #' BirdNET-PI can be sourced either directly from an SQLite database (`src` = *"pi"*) or from birdweather.com (`src` = *"bw"*).

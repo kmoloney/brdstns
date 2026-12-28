@@ -2,7 +2,7 @@
 % Please edit documentation in R/stn_vals_get_set.R
 \name{stn_sublocs}
 \alias{stn_sublocs}
-\title{Get \code{sublocs} setting for station}
+\title{Get the sublocation setting for a listening station using individual arguments}
 \usage{
 stn_sublocs(mykey, mysrc, stnsf = "", mssgs = TRUE)
 }

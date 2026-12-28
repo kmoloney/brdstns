@@ -2,7 +2,7 @@
 % Please edit documentation in R/stn_vals_get_set.R
 \name{stn_coord}
 \alias{stn_coord}
-\title{Gets gps coordinates for a station}
+\title{Gets Lat/Lon coordinates for a listening station}
 \usage{
 stn_coord(mykey, mysrc, stnsf = "")
 }

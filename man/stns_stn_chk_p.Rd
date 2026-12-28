@@ -2,7 +2,7 @@
 % Please edit documentation in R/stns_chk.R
 \name{stns_stn_chk_p}
 \alias{stns_stn_chk_p}
-\title{Station entry exists in stations' database}
+\title{Check if station entry exists in stations' database using a parameter list as an argument}
 \usage{
 stns_stn_chk_p(myparms, stnsf = "")
 }

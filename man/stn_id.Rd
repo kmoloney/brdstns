@@ -2,7 +2,7 @@
 % Please edit documentation in R/stn_vals_get_set.R
 \name{stn_id}
 \alias{stn_id}
-\title{Get ID value for a bird listening station}
+\title{Get the ID value for a bird listening station from the stations database using indivdual arguments}
 \usage{
 stn_id(mykey, mysrc, stnsf = "", mssgs = TRUE)
 }

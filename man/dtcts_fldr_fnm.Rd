@@ -2,7 +2,7 @@
 % Please edit documentation in R/dtcts_paths.R
 \name{dtcts_fldr_fnm}
 \alias{dtcts_fldr_fnm}
-\title{Filename with relative path}
+\title{Constructs the filename and path for a station's data files}
 \usage{
 dtcts_fldr_fnm(myparms, sbfldr = "", extn = ".csv", setDir = FALSE)
 }

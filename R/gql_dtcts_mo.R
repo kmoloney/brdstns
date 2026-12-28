@@ -119,9 +119,10 @@ gql_dtcts_mo<-function(myparms){
 #' @param stns Station(s) id for obtiining data
 #' @importFrom lubridate date
 #' @returns Variable list for making query
-#' @export
-#' @examples
-#' dtcts_qvars_mo(2026,11,c(1))
+# #' @export
+#' @noRd
+# #' @examples
+# #' dtcts_qvars_mo(2026,11,c(1))
 dtcts_qvars_mo<-function(yr,mo,stns){
   first_d=paste(yr,moStr(mo),"01",sep="-")
   #  last_d=paste(yr,moStr(mo+1),"01",sep="-")
