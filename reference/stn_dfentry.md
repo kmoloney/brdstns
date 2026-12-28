@@ -1,4 +1,4 @@
-# Retrieves row of a stations database entry for a bird listening station
+# Get a listening station's database entry as a single row dataframe from the stations database
 
 Station entry is retrieved for a unique combination of station KEY
 *'mykey'* and SRC *'mysrc'*. brdstns package.

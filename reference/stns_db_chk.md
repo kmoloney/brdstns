@@ -1,4 +1,4 @@
-# Check for stations database file
+# Check if stations database file exists
 
 Checks to determine if the stations database file exists. Default is to
 check *'Aviary/brddat/stations.csv'*

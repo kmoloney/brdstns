@@ -1,4 +1,4 @@
-# Save one month of bird listening station data
+# Download and save a month of listening station data
 
 Calls functions to query a PUC or BirdNET-Pi database for one month of
 data. BirdNET-PI can be sourced either directly from an SQLite database

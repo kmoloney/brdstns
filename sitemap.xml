@@ -12,9 +12,7 @@
 <url><loc>https://kmoloney.github.io/brdstns/reference/dtcts_fnm.html</loc></url>
 <url><loc>https://kmoloney.github.io/brdstns/reference/dtcts_mo.html</loc></url>
 <url><loc>https://kmoloney.github.io/brdstns/reference/dtcts_mo_sv.html</loc></url>
-<url><loc>https://kmoloney.github.io/brdstns/reference/dtcts_qvars_mo.html</loc></url>
 <url><loc>https://kmoloney.github.io/brdstns/reference/gql_dtcts_mo.html</loc></url>
-<url><loc>https://kmoloney.github.io/brdstns/reference/gql_dwn.html</loc></url>
 <url><loc>https://kmoloney.github.io/brdstns/reference/index.html</loc></url>
 <url><loc>https://kmoloney.github.io/brdstns/reference/p_mo_chk.html</loc></url>
 <url><loc>https://kmoloney.github.io/brdstns/reference/p_yr_chk.html</loc></url>
@@ -30,8 +28,6 @@
 <url><loc>https://kmoloney.github.io/brdstns/reference/stn_dtLast_set.html</loc></url>
 <url><loc>https://kmoloney.github.io/brdstns/reference/stn_dwn_gql.html</loc></url>
 <url><loc>https://kmoloney.github.io/brdstns/reference/stn_fldr.html</loc></url>
-<url><loc>https://kmoloney.github.io/brdstns/reference/stn_fldr_bld.html</loc></url>
-<url><loc>https://kmoloney.github.io/brdstns/reference/stn_fnm_bld.html</loc></url>
 <url><loc>https://kmoloney.github.io/brdstns/reference/stn_geof.html</loc></url>
 <url><loc>https://kmoloney.github.io/brdstns/reference/stn_geof_set.html</loc></url>
 <url><loc>https://kmoloney.github.io/brdstns/reference/stn_id.html</loc></url>
@@ -54,7 +50,6 @@
 <url><loc>https://kmoloney.github.io/brdstns/reference/stns_stn_chk.html</loc></url>
 <url><loc>https://kmoloney.github.io/brdstns/reference/stns_stn_chk_p.html</loc></url>
 <url><loc>https://kmoloney.github.io/brdstns/reference/stns_stnkey_chk.html</loc></url>
-<url><loc>https://kmoloney.github.io/brdstns/reference/stns_sv_rep.html</loc></url>
 <url><loc>https://kmoloney.github.io/brdstns/reference/stnsroot.html</loc></url>
 </urlset>
 

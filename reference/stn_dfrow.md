@@ -1,4 +1,4 @@
-# Get row number of station
+# Get the row number of a listening station in the stations database
 
 Retrieves the row of a station's from the stations data base file
 

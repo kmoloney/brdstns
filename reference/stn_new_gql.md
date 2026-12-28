@@ -1,4 +1,4 @@
-# Download and format a bird listening station information using GraphQL
+# Download, format and add bird listening station information using the GraphQL API for "puc" and "bw" stations.
 
 Downloads bird listening station data from birdweather.com using the
 [GraphQL API](https://app.birdweather.com/api/index.html) and formats it
@@ -72,7 +72,7 @@ str(newstation)
 #>  $ Sublocs  : logi FALSE
 #>  $ TZone    : chr "America/Chicago"
 #>  $ dtFirst  : chr "2024-03-11"
-#>  $ dtLast   : chr "2026-12-27"
+#>  $ dtLast   : chr "2026-12-28"
 #>  $ State    : chr "Iowa"
 #>  $ Country  : chr "United States"
 #>  $ Continent: chr "North America"

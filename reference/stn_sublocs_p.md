@@ -1,4 +1,4 @@
-# Get `sublocs` setting for station
+# Get the sublocation setting for a listening station using a parameter list as the argument
 
 The sublocs setting indicates whether or not a listening station has
 detections from multiple locations. \[**Note**: In a future

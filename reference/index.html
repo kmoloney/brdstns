@@ -36,8 +36,287 @@
     </div>
 
     <div class="section level2">
-      <h2 id="all-functions">All functions<a class="anchor" aria-label="anchor" href="#all-functions"></a></h2>
+      <h2 id="stations-database-management-">Stations Database Management.<a class="anchor" aria-label="anchor" href="#stations-database-management-"></a></h2>
 
+      <div class="section-desc"><p>Functions managing and accessing the ‘stations.csv’ file, which contains information defining each individual bird listening station entered into the database.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+      <h3 id="database-root">Database root<a class="anchor" aria-label="anchor" href="#database-root"></a></h3>
+      <div class="section-desc"><p>Root folder for storing bird listening stations database files and data. By default the root folder is located in the working directory.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="stnsroot.html">stnsroot</a></code>
+
+        </dt>
+        <dd>Global root folder to hold bird listening station information and data</dd>
+      </dl></div><div class="section level2">
+
+      <h3 id="add-stations">Add stations<a class="anchor" aria-label="anchor" href="#add-stations"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="stns_add_p.html">stns_add_p()</a></code>
+
+        </dt>
+        <dd>Add station to stations' database using a parameter list as an argument</dd>
+
+        <dt>
+
+          <code><a href="stns_add.html">stns_add()</a></code>
+
+        </dt>
+        <dd>Add station to stations' database using individual arguments</dd>
+
+        <dt>
+
+          <code><a href="stn_dwn_gql.html">stn_dwn_gql()</a></code>
+
+        </dt>
+        <dd>Download bird listening station information using the GraphQL API for "puc" and "bw" stations.</dd>
+
+        <dt>
+
+          <code><a href="stn_new_gql.html">stn_new_gql()</a></code>
+
+        </dt>
+        <dd>Download, format and add bird listening station information using the GraphQL API for "puc" and "bw" stations.</dd>
+
+        <dt>
+
+          <code><a href="stn_new_sql.html">stn_new_sql()</a></code>
+
+        </dt>
+        <dd>Download, format and add bird listening station information from an SQLite database for a "pi" station.</dd>
+      </dl></div><div class="section level2">
+
+      <h3 id="access-stations-database">Access stations database<a class="anchor" aria-label="anchor" href="#access-stations-database"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="stns_db_p.html">stns_db_p()</a></code>
+
+        </dt>
+        <dd>Get listening station database using a parameter list as an argument</dd>
+
+        <dt>
+
+          <code><a href="stns_db.html">stns_db()</a></code>
+
+        </dt>
+        <dd>Get listening stations database using individual arguments</dd>
+
+        <dt>
+
+          <code><a href="stns_db_chk.html">stns_db_chk()</a></code>
+
+        </dt>
+        <dd>Check if stations database file exists</dd>
+
+        <dt>
+
+          <code><a href="stns_fp.html">stns_fp()</a></code>
+
+        </dt>
+        <dd>Set path and filename to stations database file</dd>
+      </dl></div><div class="section level2">
+
+      <h3 id="check-database-entries">Check database entries<a class="anchor" aria-label="anchor" href="#check-database-entries"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="stns_id_chk.html">stns_id_chk()</a></code>
+
+        </dt>
+        <dd>Check if station ID exists in the stations database</dd>
+
+        <dt>
+
+          <code><a href="stns_iso_date.html">stns_iso_date()</a></code>
+
+        </dt>
+        <dd>Check if character vector is in proper date format</dd>
+
+        <dt>
+
+          <code><a href="stns_stn_chk_p.html">stns_stn_chk_p()</a></code>
+
+        </dt>
+        <dd>Check if station entry exists in stations' database using a parameter list as an argument</dd>
+
+        <dt>
+
+          <code><a href="stns_stn_chk.html">stns_stn_chk()</a></code>
+
+        </dt>
+        <dd>Check if station entry exists in stations' database using individual arguments</dd>
+
+        <dt>
+
+          <code><a href="stns_stnkey_chk.html">stns_stnkey_chk()</a></code>
+
+        </dt>
+        <dd>Check if station KEY exists</dd>
+      </dl></div><div class="section level2">
+      <h2 id="individual-station-information-and-access">Individual Station Information and Access<a class="anchor" aria-label="anchor" href="#individual-station-information-and-access"></a></h2>
+
+      <div class="section-desc"><p>Functions for accessing and setting entries for individual listening stations from the stations database.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+      <h3 id="get-station-information">Get station information<a class="anchor" aria-label="anchor" href="#get-station-information"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="stn_dfentry.html">stn_dfentry()</a></code>
+
+        </dt>
+        <dd>Get a listening station's database entry as a single row dataframe from the stations database</dd>
+
+        <dt>
+
+          <code><a href="stn_coord.html">stn_coord()</a></code>
+
+        </dt>
+        <dd>Gets Lat/Lon coordinates for a listening station</dd>
+
+        <dt>
+
+          <code><a href="stn_dfrow.html">stn_dfrow()</a></code>
+
+        </dt>
+        <dd>Get the row number of a listening station in the stations database</dd>
+
+        <dt>
+
+          <code><a href="stn_dtFirst.html">stn_dtFirst()</a></code>
+
+        </dt>
+        <dd>Get first detection date for a data station from the indicated source</dd>
+
+        <dt>
+
+          <code><a href="stn_dtLast.html">stn_dtLast()</a></code>
+
+        </dt>
+        <dd>Get the last detection date for a bird listening station listed in the stations database</dd>
+
+        <dt>
+
+          <code><a href="stn_geof.html">stn_geof()</a></code>
+
+        </dt>
+        <dd>Get the geofence value for a listening station from the stations database</dd>
+
+        <dt>
+
+          <code><a href="stn_id_p.html">stn_id_p()</a></code>
+
+        </dt>
+        <dd>Get the ID value for a bird listening station from the stations database using a parameter list as an argument</dd>
+
+        <dt>
+
+          <code><a href="stn_id.html">stn_id()</a></code>
+
+        </dt>
+        <dd>Get the ID value for a bird listening station from the stations database using indivdual arguments</dd>
+
+        <dt>
+
+          <code><a href="stn_station_p.html">stn_station_p()</a></code>
+
+        </dt>
+        <dd>Get the full listening station name from the stations database using a parameter list as the argument</dd>
+
+        <dt>
+
+          <code><a href="stn_station.html">stn_station()</a></code>
+
+        </dt>
+        <dd>Get the full listening station name from the stations database using individual arguments</dd>
+
+        <dt>
+
+          <code><a href="stn_sublocs_p.html">stn_sublocs_p()</a></code>
+
+        </dt>
+        <dd>Get the sublocation setting for a listening station using a parameter list as the argument</dd>
+
+        <dt>
+
+          <code><a href="stn_sublocs.html">stn_sublocs()</a></code>
+
+        </dt>
+        <dd>Get the sublocation setting for a listening station using individual arguments</dd>
+      </dl></div><div class="section level2">
+
+      <h3 id="set-station-information">Set station information<a class="anchor" aria-label="anchor" href="#set-station-information"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="stn_coord_set.html">stn_coord_set()</a></code>
+
+        </dt>
+        <dd>Set Lat/Lon Coordinates for a listening station</dd>
+
+        <dt>
+
+          <code><a href="stn_dtLast_set.html">stn_dtLast_set()</a></code>
+
+        </dt>
+        <dd>Set the last date recorded for a listening station in the stations database</dd>
+
+        <dt>
+
+          <code><a href="stn_geof_set.html">stn_geof_set()</a></code>
+
+        </dt>
+        <dd>Set the geofence value for a listening station in the stations database</dd>
+      </dl></div><div class="section level2">
+      <h2 id="getting-detection-data">Getting Detection Data<a class="anchor" aria-label="anchor" href="#getting-detection-data"></a></h2>
+
+      <div class="section-desc"><p>Download and save detection data from individual listening stations.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+      <h3 id="download-save-month-of-data">Download/save month of data<a class="anchor" aria-label="anchor" href="#download-save-month-of-data"></a></h3>
 
 
       <dl></dl></div><div class="section level2">
@@ -50,21 +329,7 @@
           <code><a href="dtcts_arch.html">dtcts_arch()</a></code>
 
         </dt>
-        <dd>Saves a month of raw bird song data to archive folders</dd>
-
-        <dt>
-
-          <code><a href="dtcts_fldr_fnm.html">dtcts_fldr_fnm()</a></code>
-
-        </dt>
-        <dd>Filename with relative path</dd>
-
-        <dt>
-
-          <code><a href="dtcts_fnm.html">dtcts_fnm()</a></code>
-
-        </dt>
-        <dd>Constructs the name for a station's data files.</dd>
+        <dd>Saves bird detection data to archive folders</dd>
 
         <dt>
 
@@ -78,16 +343,18 @@
           <code><a href="dtcts_mo_sv.html">dtcts_mo_sv()</a></code>
 
         </dt>
-        <dd>Save one month of bird listening station data</dd>
+        <dd>Download and save a month of listening station data</dd>
+      </dl></div><div class="section level2">
 
-        <dt>
+      <h3 id="database-queries">Database queries<a class="anchor" aria-label="anchor" href="#database-queries"></a></h3>
 
-          <code><a href="dtcts_qvars_mo.html">dtcts_qvars_mo()</a></code>
 
-        </dt>
-        <dd>Set variables for call to GraphQL</dd>
+      <dl></dl></div><div class="section level2">
 
-        <dt>
+
+
+
+      <dl><dt>
 
           <code><a href="gql_dtcts_mo.html">gql_dtcts_mo()</a></code>
 
@@ -96,10 +363,84 @@
 
         <dt>
 
-          <code><a href="gql_dwn.html">gql_dwn()</a></code>
+          <code><a href="sql_dtcts_mo_p.html">sql_dtcts_mo_p()</a></code>
 
         </dt>
-        <dd>Performs a GraphQL query on the birdweather.com databases</dd>
+        <dd>Extract month of detection data from a Birdnet-PI SQLite database using parameter list</dd>
+
+        <dt>
+
+          <code><a href="sql_dtcts_mo.html">sql_dtcts_mo()</a></code>
+
+        </dt>
+        <dd>Extract month of detection data from a Birdnet-PI SQLite database using individual arguments</dd>
+
+        <dt>
+
+          <code><a href="sql_dwn.html">sql_dwn()</a></code>
+
+        </dt>
+        <dd>Get detection data from BirdNET-PI SQLite database</dd>
+      </dl></div><div class="section level2">
+      <h2 id="folder-and-filename-paths">Folder and filename paths<a class="anchor" aria-label="anchor" href="#folder-and-filename-paths"></a></h2>
+
+
+
+      <dl></dl></div><div class="section level2">
+
+      <h3 id="stations-database">Stations database<a class="anchor" aria-label="anchor" href="#stations-database"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="stn_fldr.html">stn_fldr()</a></code>
+
+        </dt>
+        <dd>Create a folder path for storing a bird listening station's data based on the station name and source</dd>
+      </dl></div><div class="section level2">
+
+      <h3 id="detection-data">Detection data<a class="anchor" aria-label="anchor" href="#detection-data"></a></h3>
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="dtcts_fldr_fnm.html">dtcts_fldr_fnm()</a></code>
+
+        </dt>
+        <dd>Constructs the filename and path for a station's data files</dd>
+
+        <dt>
+
+          <code><a href="dtcts_fnm.html">dtcts_fnm()</a></code>
+
+        </dt>
+        <dd>Constructs the name for a station's data files.</dd>
+      </dl></div><div class="section level2">
+      <h2 id="parameter-list">Parameter List<a class="anchor" aria-label="anchor" href="#parameter-list"></a></h2>
+
+      <div class="section-desc"><p>A list of arguments for database management and downloads.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="stns_p.html">stns_p()</a></code>
+
+        </dt>
+        <dd>Create a list of arguments for database management and downloads</dd>
 
         <dt>
 
@@ -114,274 +455,9 @@
 
         </dt>
         <dd>Check to determine if the parameter value for year in a <code>stn_p</code> parmeter list is acceptable.</dd>
-
-        <dt>
-
-          <code><a href="sql_dtcts_mo.html">sql_dtcts_mo()</a></code>
-
-        </dt>
-        <dd>Extract month of detection data from a Birdnet-PI SQLite database using individual arguments</dd>
-
-        <dt>
-
-          <code><a href="sql_dtcts_mo_p.html">sql_dtcts_mo_p()</a></code>
-
-        </dt>
-        <dd>Extract month of detection data from a Birdnet-PI SQLite database using parameter list</dd>
-
-        <dt>
-
-          <code><a href="sql_dwn.html">sql_dwn()</a></code>
-
-        </dt>
-        <dd>Get detection data from BirdNET-PI SQLite database</dd>
-
-        <dt>
-
-          <code><a href="stn_coord.html">stn_coord()</a></code>
-
-        </dt>
-        <dd>Gets gps coordinates for a station</dd>
-
-        <dt>
-
-          <code><a href="stn_coord_set.html">stn_coord_set()</a></code>
-
-        </dt>
-        <dd>Change Lat/Lon Coordinates</dd>
-
-        <dt>
-
-          <code><a href="stn_dfentry.html">stn_dfentry()</a></code>
-
-        </dt>
-        <dd>Retrieves row of a stations database entry for a bird listening station</dd>
-
-        <dt>
-
-          <code><a href="stn_dfrow.html">stn_dfrow()</a></code>
-
-        </dt>
-        <dd>Get row number of station</dd>
-
-        <dt>
-
-          <code><a href="stn_dtFirst.html">stn_dtFirst()</a></code>
-
-        </dt>
-        <dd>Get first detection date for a data station from the indicated source</dd>
-
-        <dt>
-
-          <code><a href="stn_dtLast.html">stn_dtLast()</a></code>
-
-        </dt>
-        <dd>Get last detection date for a data station from the indicated source.</dd>
-
-        <dt>
-
-          <code><a href="stn_dtLast_set.html">stn_dtLast_set()</a></code>
-
-        </dt>
-        <dd>Change the last date recorded for a station</dd>
-
-        <dt>
-
-          <code><a href="stn_dwn_gql.html">stn_dwn_gql()</a></code>
-
-        </dt>
-        <dd>Download bird listening station information for "puc" or "bw"</dd>
-
-        <dt>
-
-          <code><a href="stn_fldr.html">stn_fldr()</a></code>
-
-        </dt>
-        <dd>Folder path for storing a bird listening station's data.</dd>
-
-        <dt>
-
-          <code><a href="stn_fldr_bld.html">stn_fldr_bld()</a></code>
-
-        </dt>
-        <dd>Create folder path for data file storage</dd>
-
-        <dt>
-
-          <code><a href="stn_fnm_bld.html">stn_fnm_bld()</a></code>
-
-        </dt>
-        <dd>Create a filename with included path</dd>
-
-        <dt>
-
-          <code><a href="stn_geof.html">stn_geof()</a></code>
-
-        </dt>
-        <dd>Gets the geof value for a specific station</dd>
-
-        <dt>
-
-          <code><a href="stn_geof_set.html">stn_geof_set()</a></code>
-
-        </dt>
-        <dd>Change the geofence for a station</dd>
-
-        <dt>
-
-          <code><a href="stn_id.html">stn_id()</a></code>
-
-        </dt>
-        <dd>Get ID value for a bird listening station</dd>
-
-        <dt>
-
-          <code><a href="stn_id_p.html">stn_id_p()</a></code>
-
-        </dt>
-        <dd>Get ID value for a bird listening station</dd>
-
-        <dt>
-
-          <code><a href="stn_new_gql.html">stn_new_gql()</a></code>
-
-        </dt>
-        <dd>Download and format a bird listening station information using GraphQL</dd>
-
-        <dt>
-
-          <code><a href="stn_new_sql.html">stn_new_sql()</a></code>
-
-        </dt>
-        <dd>Get SQLite station info from db file</dd>
-
-        <dt>
-
-          <code><a href="stn_station.html">stn_station()</a></code>
-
-        </dt>
-        <dd>Get full station name</dd>
-
-        <dt>
-
-          <code><a href="stn_station_p.html">stn_station_p()</a></code>
-
-        </dt>
-        <dd>Get full station name using parameter list as argument</dd>
-
-        <dt>
-
-          <code><a href="stn_sublocs.html">stn_sublocs()</a></code>
-
-        </dt>
-        <dd>Get <code>sublocs</code> setting for station</dd>
-
-        <dt>
-
-          <code><a href="stn_sublocs_p.html">stn_sublocs_p()</a></code>
-
-        </dt>
-        <dd>Get <code>sublocs</code> setting for station</dd>
-
-        <dt>
-
-          <code><a href="stns_add.html">stns_add()</a></code>
-
-        </dt>
-        <dd>Add station to stations' database using individual arguments</dd>
-
-        <dt>
-
-          <code><a href="stns_add_p.html">stns_add_p()</a></code>
-
-        </dt>
-        <dd>Add station to stations' database using parameter list as argument</dd>
-
-        <dt>
-
-          <code><a href="stns_db.html">stns_db()</a></code>
-
-        </dt>
-        <dd>Get listening stations database</dd>
-
-        <dt>
-
-          <code><a href="stns_db_chk.html">stns_db_chk()</a></code>
-
-        </dt>
-        <dd>Check for stations database file</dd>
-
-        <dt>
-
-          <code><a href="stns_db_p.html">stns_db_p()</a></code>
-
-        </dt>
-        <dd>Get listening stations database (parameter list version)</dd>
-
-        <dt>
-
-          <code><a href="stns_fp.html">stns_fp()</a></code>
-
-        </dt>
-        <dd>Path to stations database file</dd>
-
-        <dt>
-
-          <code><a href="stns_id_chk.html">stns_id_chk()</a></code>
-
-        </dt>
-        <dd>Station ID exists</dd>
-
-        <dt>
-
-          <code><a href="stns_iso_date.html">stns_iso_date()</a></code>
-
-        </dt>
-        <dd>Check if character vector is in proper date format</dd>
-
-        <dt>
-
-          <code><a href="stns_p.html">stns_p()</a></code>
-
-        </dt>
-        <dd>Create a list of arguments for database management and downloads</dd>
-
-        <dt>
-
-          <code><a href="stns_stn_chk.html">stns_stn_chk()</a></code>
-
-        </dt>
-        <dd>Station entry exists in stations' database</dd>
-
-        <dt>
-
-          <code><a href="stns_stn_chk_p.html">stns_stn_chk_p()</a></code>
-
-        </dt>
-        <dd>Station entry exists in stations' database</dd>
-
-        <dt>
-
-          <code><a href="stns_stnkey_chk.html">stns_stnkey_chk()</a></code>
-
-        </dt>
-        <dd>Station KEY exists</dd>
-
-        <dt>
-
-          <code><a href="stns_sv_rep.html">stns_sv_rep()</a></code>
-
-        </dt>
-        <dd>Report changes in data column values</dd>
-
-        <dt>
-
-          <code><a href="stnsroot.html">stnsroot</a></code>
-
-        </dt>
-        <dd>Global root</dd>
       </dl></div>
-  </main></div>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside></div>
 
 
     <footer><div class="pkgdown-footer-left">

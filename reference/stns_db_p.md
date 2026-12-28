@@ -1,4 +1,4 @@
-# Get listening stations database (parameter list version)
+# Get listening station database using a parameter list as an argument
 
 Loads information for the bird listening stations that have been added
 to the "stations.csv " database by the

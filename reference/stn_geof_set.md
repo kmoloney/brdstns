@@ -1,4 +1,4 @@
-# Change the geofence for a station
+# Set the geofence value for a listening station in the stations database
 
 Changes the GeoF value for a listening station in the "stations.csv"
 stations' database and saves the results to disk. See

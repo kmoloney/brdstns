@@ -1,4 +1,4 @@
-# Saves a month of raw bird song data to archive folders
+# Saves bird detection data to archive folders
 
 Downloaded data attached to the 'myparms' list argument is saved in
 subfolders to the listening station folder as ".csv" and ".rsd" files.

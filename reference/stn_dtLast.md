@@ -1,4 +1,4 @@
-# Get last detection date for a data station from the indicated source.
+# Get the last detection date for a bird listening station listed in the stations database
 
 The last date is initially obtained from the information available at
 the time of adding the station. It will be updated when data is

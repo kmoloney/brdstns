@@ -1,4 +1,4 @@
-# Folder path for storing a bird listening station's data.
+# Create a folder path for storing a bird listening station's data based on the station name and source
 
 Creates a relative path for a folder to contain downloaded bird
 listening station data and subsequent data transformations, and output

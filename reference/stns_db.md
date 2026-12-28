@@ -1,4 +1,4 @@
-# Get listening stations database
+# Get listening stations database using individual arguments
 
 Loads information for the bird listening stations that have been added
 to the "stations.csv " database by the

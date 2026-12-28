@@ -1,4 +1,4 @@
-# Filename with relative path
+# Constructs the filename and path for a station's data files
 
 Creates a path/filename string for loading and saving downloaded bird
 listening station data. The default location is the working directory.

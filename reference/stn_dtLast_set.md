@@ -1,4 +1,4 @@
-# Change the last date recorded for a station
+# Set the last date recorded for a listening station in the stations database
 
 Changes the last date available for a listening station in the
 "stations.csv" stations' database and saves the results to disk. See

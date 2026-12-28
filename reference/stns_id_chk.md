@@ -1,4 +1,4 @@
-# Station ID exists
+# Check if station ID exists in the stations database
 
 Check to see if a specific station ID exists in the *'stations.csv'*
 database file

@@ -1,4 +1,4 @@
-# Gets gps coordinates for a station
+# Gets Lat/Lon coordinates for a listening station
 
 Gets coordinates for a bird listening station from the "stations.csv"
 filed and returns them as a list.

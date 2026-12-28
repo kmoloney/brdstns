@@ -1,4 +1,4 @@
-# Get full station name using parameter list as argument
+# Get the full listening station name from the stations database using a parameter list as the argument
 
 Extracts a full station name from a locally stored "station.csv"
 database file using values for the key ('*Stn_key*') and src ('*Src*')

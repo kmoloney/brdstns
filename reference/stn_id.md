@@ -1,4 +1,4 @@
-# Get ID value for a bird listening station
+# Get the ID value for a bird listening station from the stations database using indivdual arguments
 
 A station's ID is pulled from *'stations.csv'*, the stations database
 file, using the station's KEY *'mykey'* and SOURCE *'mysrc'* values.

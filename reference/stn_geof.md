@@ -1,6 +1,7 @@
-# Gets the geof value for a specific station
+# Get the geofence value for a listening station from the stations database
 
-Gets the geof value for a specific station
+Get the geofence value for a listening station from the stations
+database
 
 ## Usage
 

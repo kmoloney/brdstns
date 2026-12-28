@@ -1,4 +1,4 @@
-# Station entry exists in stations' database
+# Check if station entry exists in stations' database using individual arguments
 
 Tests for station's existence in *'stations.csv'* based on a specific
 combination of a station's key *'mykey'* and source *'mysrc'* values.

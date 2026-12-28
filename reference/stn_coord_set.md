@@ -1,4 +1,4 @@
-# Change Lat/Lon Coordinates
+# Set Lat/Lon Coordinates for a listening station
 
 Changes Lat/Lon coordinates for a listening station in the
 "stations.csv" stations' database and saves the results to disk.

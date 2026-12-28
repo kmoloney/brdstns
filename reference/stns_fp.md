@@ -1,4 +1,4 @@
-# Path to stations database file
+# Set path and filename to stations database file
 
 Sets and returns the path to the stations database file. The default
 path is *'Aviary/brddat/stations.csv'*.

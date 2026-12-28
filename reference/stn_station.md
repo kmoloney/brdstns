@@ -1,4 +1,4 @@
-# Get full station name
+# Get the full listening station name from the stations database using individual arguments
 
 Extracts a full station name from a locally stored "station.csv"
 database file using values for the key ('*Stn_key*') and src ('*Src*')

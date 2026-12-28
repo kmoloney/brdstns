@@ -1,4 +1,4 @@
-# Station KEY exists
+# Check if station KEY exists
 
 Check to see if a specific station key exists in the *'stations.csv'*
 database file

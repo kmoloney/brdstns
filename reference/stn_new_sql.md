@@ -1,6 +1,7 @@
-# Get SQLite station info from db file
+# Download, format and add bird listening station information from an SQLite database for a "pi" station.
 
-Get SQLite station info from db file
+Download, format and add bird listening station information from an
+SQLite database for a "pi" station.
 
 ## Usage
 
