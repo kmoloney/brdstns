@@ -34,7 +34,8 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="articles/StaionsDatabase.html">Stations Database</a></li>
+<li><a class="dropdown-item" href="articles/DataSources.html">Data Sources</a></li>
+    <li><a class="dropdown-item" href="articles/StationsDatabase.html">Stations Database</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
@@ -52,12 +53,19 @@
 </nav><div class="container template-home">
 <div class="row">
   <main id="main" class="col-md-9"><div class="section level1">
-<div class="page-header"><h1 id="brdstns-try">brdstns try<a class="anchor" aria-label="anchor" href="#brdstns-try"></a>
+<div class="page-header"><h1 id="brdstns-">brdstns <a href="https://kmoloney.github.io/brdstns/"><img src="reference/figures/logo.jpg" alt="brdstns website" style="border: 4px solid #333; margin: 0 1.25rem 1rem 0;" align="right" height="80"></a>
+<a class="anchor" aria-label="anchor" href="#brdstns-"></a>
 </h1></div>
 <!-- badges: start -->
 
 <!-- badges: end -->
-<p>The goal of brdstns is to …</p>
+<div class="section level2">
+<h2 id="package-overview">Package overview<a class="anchor" aria-label="anchor" href="#package-overview"></a>
+</h2>
+<p>  There are a number of publicly available data sources for bird listening stations. The focus of this R-package is to leverage data from stations that listen continuously, analyze songs to indentify species, and have readily availalbe data for exploring bird detections as determined by bird calls heard over time. This includes not only data downloadable from the web through API’s, but also data that can be obtained from at-home devices.</p>
+<p>  The <code>'brdstns'</code> package is one of several packages planned for storing and analyzing these types of data, with this package being the first step: 1) functions in <code>'brdstns'</code> download and store raw bird detection data; 2) functions in <code>'brdbrain'</code> will transform the raw data to provide easier access to temporal, spatial and quality aspects of the data ; 3) functions in <code>'brdsong'</code> will use the data in ‘brdbrain’ format for numerical and graphical analyses investigating patterns of bird community structure and species activiry, as well as listening station performance ; and, finally 4) functions in <code>'brdjlbm'</code> will organize information into a web-site presenting the results over time. The latter will include routines that integrate with a proprietary photo-gallery software package (<em>“jAlbum”</em>) to produce a finished website. The last aspect is less general and more specific to the developer’s workflow. Package #1 is this release. Packages #2-#4 are at a mature stage of development but at this time still need to be built into their respective packages and released.</p>
+<p>Sample output from the finished sequence can be seen on the developer’s web site: <a href="https://kamoloney.org/birdsong/birdnet/" class="external-link">Birdsong</a><br> #<a href="https://birdnet.cornell.edu/birdnet-pi/" class="external-link">BirdNET-PI</a></p>
+</div>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
@@ -67,30 +75,12 @@
 <span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"kmoloney/brdstns"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
-<h2 id="example">Example<a class="anchor" aria-label="anchor" href="#example"></a>
+<h2 id="workflow">Workflow<a class="anchor" aria-label="anchor" href="#workflow"></a>
 </h2>
-<p>This is a basic example which shows you how to solve a common problem:</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/kmoloney/brdstns" class="external-link">brdstns</a></span><span class="op">)</span></span>
-<span><span class="co">## basic example code</span></span>
-<span><span class="va">stnsroot</span></span>
-<span><span class="co">#&gt; [1] "Aviary"</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">stnsroot</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "Aviary"</span></span></code></pre></div>
-<p>What is special about using <code>README.Rmd</code> instead of just <code>README.md</code>? You can include R chunks like so:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">cars</span><span class="op">)</span></span>
-<span><span class="co">#&gt;      speed           dist       </span></span>
-<span><span class="co">#&gt;  Min.   : 4.0   Min.   :  2.00  </span></span>
-<span><span class="co">#&gt;  1st Qu.:12.0   1st Qu.: 26.00  </span></span>
-<span><span class="co">#&gt;  Median :15.0   Median : 36.00  </span></span>
-<span><span class="co">#&gt;  Mean   :15.4   Mean   : 42.98  </span></span>
-<span><span class="co">#&gt;  3rd Qu.:19.0   3rd Qu.: 56.00  </span></span>
-<span><span class="co">#&gt;  Max.   :25.0   Max.   :120.00</span></span></code></pre></div>
-<p>You’ll still need to render <code>README.Rmd</code> regularly, to keep <code>README.md</code> up-to-date. <code>devtools::build_readme()</code> is handy for this.</p>
-<p>You can also embed plots, for example:</p>
-<p><img src="reference/figures/README-pressure-1.png" alt="" width="100%"></p>
-<p>In that case, don’t forget to commit and push the resulting figure files, so they display on GitHub and CRAN.</p>
+<ul>
+<li>
+<strong>Step #1</strong>: Build a database of bird listening stations to track. See the web article <a href="https://kmoloney.github.io/brdstns/articles/StationsDatabase">Stations Database</a> for more details on this process.</li>
+</ul>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">
