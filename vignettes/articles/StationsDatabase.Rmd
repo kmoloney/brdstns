@@ -23,7 +23,7 @@ reg.finalizer(environment(), function(e) {
 print("")
 ```
 
-<div style="font-size: 16px; text-indent: 30px;">
+<div style="font-size: 18px; text-indent: 30px;">
 The stations database file is used to register bird listening stations whose data will be made available for download and analysis. By default the information is stored in the comma delimited file "Aviary/brddat/stations.csv" under the working directory. This file can be modified by a suitable editor or by the functions provided in this package. The default file location can also be changed if desired, using the `'stnsf'` argument for individual functions or through the parameter list created by the function 'stns_p()'. (See the "Parameter list" article for more information.) 
 </div>
 

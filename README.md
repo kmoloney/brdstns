@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# brdstns try
+# brdstns <a href="https://kmoloney.github.io/brdstns/"><img src="man/figures/logo.jpg" alt="brdstns website" style="border: 4px solid #333; margin: 0 1.25rem 1rem 0;" align="right" height="80"/></a>
 
 <!-- badges: start -->
 
@@ -9,7 +9,36 @@
 
 <!-- badges: end -->
 
-The goal of brdstns is to …
+## Package overview
+
+  There are a number of publicly available data sources for bird
+listening stations. The focus of this R-package is to leverage data from
+stations that listen continuously, analyze songs to indentify species,
+and have readily availalbe data for exploring bird detections as
+determined by bird calls heard over time. This includes not only data
+downloadable from the web through API’s, but also data that can be
+obtained from at-home devices.
+
+  The `'brdstns'` package is one of several packages planned for storing
+and analyzing these types of data, with this package being the first
+step: 1) functions in `'brdstns'` download and store raw bird detection
+data; 2) functions in `'brdbrain'` will transform the raw data to
+provide easier access to temporal, spatial and quality aspects of the
+data ; 3) functions in `'brdsong'` will use the data in ‘brdbrain’
+format for numerical and graphical analyses investigating patterns of
+bird community structure and species activiry, as well as listening
+station performance ; and, finally 4) functions in `'brdjlbm'` will
+organize information into a web-site presenting the results over time.
+The latter will include routines that integrate with a proprietary
+photo-gallery software package (*“jAlbum”*) to produce a finished
+website. The last aspect is less general and more specific to the
+developer’s workflow. Package \#1 is this release. Packages \#2-#4 are
+at a mature stage of development but at this time still need to be built
+into their respective packages and released.
+
+Sample output from the finished sequence can be seen on the developer’s
+web site: [Birdsong](https://kamoloney.org/birdsong/birdnet/)<br>
+\#[BirdNET-PI](https://birdnet.cornell.edu/birdnet-pi/)
 
 ## Installation
 
@@ -21,39 +50,9 @@ You can install the development version of brdstns from
 pak::pak("kmoloney/brdstns")
 ```
 
-## Example
+## Workflow
 
-This is a basic example which shows you how to solve a common problem:
-
-``` r
-library(brdstns)
-## basic example code
-stnsroot
-#> [1] "Aviary"
-print(stnsroot)
-#> [1] "Aviary"
-```
-
-What is special about using `README.Rmd` instead of just `README.md`?
-You can include R chunks like so:
-
-``` r
-summary(cars)
-#>      speed           dist       
-#>  Min.   : 4.0   Min.   :  2.00  
-#>  1st Qu.:12.0   1st Qu.: 26.00  
-#>  Median :15.0   Median : 36.00  
-#>  Mean   :15.4   Mean   : 42.98  
-#>  3rd Qu.:19.0   3rd Qu.: 56.00  
-#>  Max.   :25.0   Max.   :120.00
-```
-
-You’ll still need to render `README.Rmd` regularly, to keep `README.md`
-up-to-date. `devtools::build_readme()` is handy for this.
-
-You can also embed plots, for example:
-
-<img src="man/figures/README-pressure-1.png" alt="" width="100%" />
-
-In that case, don’t forget to commit and push the resulting figure
-files, so they display on GitHub and CRAN.
+- **Step \#1**: Build a database of bird listening stations to track.
+  See the web article [Stations
+  Database](https://kmoloney.github.io/brdstns/articles/StationsDatabase)
+  for more details on this process.
