@@ -2,9 +2,10 @@ pandoc: 3.8.3
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
-  articles/DataSources: DataSources.html
-  articles/StationsDatabase: StationsDatabase.html
-last_built: 2026-12-30T18:54Z
+  articles/a_DataSources: a_DataSources.html
+  articles/b_StationsDatabase: b_StationsDatabase.html
+  articles/c_DataDownload: c_DataDownload.html
+last_built: 2027-01-02T19:07Z
 urls:
   reference: https://kmoloney.github.io/brdstns/reference
   article: https://kmoloney.github.io/brdstns/articles
