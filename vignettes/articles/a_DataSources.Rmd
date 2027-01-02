@@ -28,7 +28,7 @@ The core software for BirdNET-Pi devices is open source and is built off of the 
 
 <figure style="float:right; width: 30%; margin: 0 20px 15px 20px; text-align: center;">
 
-<img src="figs/RaspberryPi.jpg" alt="Short accessible description" style="width: 100%;border: 3px solid #000;"/>
+<img src="figs/RaspberryPi.jpg" alt="Short accessible description" style="width: 100%;border: 3px solid #000;"/></img>
 
 <figcaption style="font-size: 1.0em; color: #000; margin-top: 6px; margin-right:10px">
 BirdNET-Pi Station
