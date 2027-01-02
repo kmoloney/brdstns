@@ -56,3 +56,12 @@ pak::pak("kmoloney/brdstns")
   See the web article [Stations
   Database](https://kmoloney.github.io/brdstns/articles/StationsDatabase)
   for more details on this process.
+  <p>
+- **Step \#2**: Download bird detection data and save in an archive
+  folder. See the web article
+  [XXX](https://kmoloney.github.io/brdstns/articles/StationsDatabase)
+  for more details on this process.
+
+## Documentation web site
+
+[brdstns web](https://kmoloney.github.io/brdstns)

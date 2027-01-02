@@ -1,0 +1,15 @@
+---
+title: "Data Download"
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup, echo=FALSE, results='hide'}
+library(brdstns)
+```
+Downloading data from bird listening stations 

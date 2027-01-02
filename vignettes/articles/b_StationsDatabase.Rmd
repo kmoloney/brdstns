@@ -49,50 +49,45 @@ knitr::kable(mystat)
   - *"pi"*:Data from a BirdNET-PI station obtained from its on-board SQLite database file by using the SQLite functions in this package.
 
   - *"bw"*:Data from a BirdNET-PI station obtained by download using the GraphQL API code functions in this package.
- 
-- **id**: An `integer` that is a unique id number for a specific physical bird listening station.
 
-<div style="background-color: #f2f2f2; padding: 12px 16px; border-radius: 4px; margin: 1em 0;">
+ <div style="background-color: #f2f2f2; padding: 12px 16px; border-radius: 4px; margin: 1em 0;">
 
 **Note**: <br>
  \* *"puc"* and *"bw" station ids are set by the maintainers of Birdweather.com and obtained from the birdweather phone/tablet app, [map](https://app.birdweather.com) or [database](https://app.birdweather.com/data).<br>
  \* *"pi"* station ids are set automatically by either [stns_add()] or [stns_add_p()] when adding a pi station to *'stations.csv'", the stations database file.
-
 </div>
+
+  - **id**: An `integer` that is a unique id number for a specific physical bird listening station.
  
--**Lat**: a `number` providing the latitude for the station. 
+  - **Lat**: a `number` providing the latitude for the station. 
 
--**Lon**: a `number` providing the longitude for the station. 
+  - **Lon**: a `number` providing the longitude for the station. 
 
 <div style="background-color: #f2f2f2; padding: 12px 16px; border-radius: 4px; margin: 1em 0;">
-
 **Note**: `Lat` and `Lon` coordinates for BirdNET-PI stations are initially obtained from settings in BirdNET-PI on the Raspberry-PI host device. Coordinates for PUC stations are reported by the onboard GPS. Coordinates in the "stations.csv" file can be changed to more appropriate values when needed using `stn_coord_set()`.
-
 </div>
 
--**GeoF**: a `number` that defines a rectangular geofence around the (Lat,Lon) pair for a station. Any (Lat+-`Geof`,Lon+-`Geof`) is considered to be located at the (Lat,Lon) associated with the station. 
+  - **GeoF**: a `number` that defines a rectangular geofence around the (Lat,Lon) pair for a station. Any (Lat+-`Geof`,Lon+-`Geof`) is considered to be located at the (Lat,Lon) associated with the station. 
 
--**Sublocs**: Boolean set to `TRUE` or `FALSE`. `FALSE` is the default.
+  - **Sublocs**: Boolean set to `TRUE` or `FALSE`. `FALSE` is the default.
 
 <div style="background-color: #f2f2f2; padding: 12px 16px; border-radius: 4px; margin: 1em 0;">
-
 **Note**: Only relevant for stations that report from multiple locations (primarily PUCs). If Subloc is TRUE then there should be an entry in a "locations.csv" file for each separate location to be analyzed with appropriate geofencing. Locations functionality will be implemented in a package not yet released.
-
 </div>
 
--**TZone**: a `character` vector giving the time zone of the station. This is set automatically from the Lat/Lon coordinates when the station is added to the stations database file.
+  - **TZone**: a `character` vector giving the time zone of the station. This is set automatically from the Lat/Lon coordinates when the station is added to the stations database file.
 
--**dtFirst**: a `character` variable with the ISO 8610 date (YYYY-MM-DD) of the first reported observation.
+  - **dtFirst**: a `character` variable with the ISO 8610 date (YYYY-MM-DD) of the first reported observation.
 
--**dtLast**: a `character` variable with the ISO 8610 date (YYYY-MM-DD) of the last reported observation at the time station was added to the database. It may be given a `NA` value if it is a "pi" station.
+  - **dtLast**: a `character` variable with the ISO 8610 date (YYYY-MM-DD) of the last reported observation at the time station was added to the database. It may be given a `NA` value if it is a "pi" station.
 
--**State**: a `character` variable giving the state where the station is located.
+  - **State**: a `character` variable giving the state where the station is located.
 
--**Country**: a `character` variable giving the country where the station is located.
+  - **Country**: a `character` variable giving the country where the station is located.
 
--**Continent**: a `character` variable giving the continent where the station is located (when available).
+  - **Continent**: a `character` variable giving the continent where the station is located (when available).
 
--**Bw_name**: a `character` vector with the name for the station in the Birdweather database.
+  - **Bw_name**: a `character` vector with the name for the station in the Birdweather database.
 
 <div style="background-color: #f2f2f2; padding: 12px 16px; border-radius: 4px; margin: 1em 0;">
 
